@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="央行CS备考">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>2027 央行外汇交易中心·计算机岗移动备考中心</title>
+<style>
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #edf2f8;
+  --border: #dfe6f0;
+  --text: #182230;
+  --text-2: #475569;
+  --text-3: #64748b;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --emerald-border: #a7f3d0;
+  --crimson: #b91c1c;
+  --crimson-soft: #fef2f2;
+  --crimson-border: #fecaca;
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --shadow: 0 4px 20px rgba(15, 23, 42, .06);
+}
+[data-theme="dark"] {
+  --bg: #0d121a;
+  --surface: #151d29;
+  --surface-2: #1d2738;
+  --border: #283449;
+  --text: #e6ecf5;
+  --text-2: #b3c0d4;
+  --text-3: #8393aa;
+  --accent: #60a5fa;
+  --accent-soft: rgba(59,130,246,.15);
+  --accent-border: rgba(96,165,250,.35);
+  --emerald: #34d399;
+  --emerald-soft: rgba(16,185,129,.14);
+  --emerald-border: rgba(52,211,153,.3);
+  --crimson: #f87171;
+  --crimson-soft: rgba(239,68,68,.14);
+  --crimson-border: rgba(248,113,113,.3);
+  --purple: #c4b5fd;
+  --purple-soft: rgba(139,92,246,.15);
+  --amber: #fbbf24;
+  --amber-soft: rgba(245,158,11,.14);
+  --shadow: 0 6px 24px rgba(0, 0, 0, .38);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+  padding-bottom: env(safe-area-inset-bottom, 24px);
+}
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+}
+
+/* Header */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.title-grp h1 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.3;
+}
+.title-grp p {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Countdown Banner */
+.hero-banner {
+  background: linear-gradient(135deg, #1d4ed8, #0f766e);
+  color: #fff;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.hero-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cd-num {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.cd-label { font-size: 13px; opacity: .92; margin-top: 4px; }
+.meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.meta-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.18);
+  backdrop-filter: blur(4px);
+}
+.alert-bar {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(254, 226, 226, .95);
+  color: #991b1b;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* Today Task Card */
+.today-card {
+  background: var(--surface);
+  border: 1.5px solid var(--accent-border);
+  border-radius: 14px;
+  padding: 15px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.today-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.today-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.today-check {
+  border: 1px solid var(--emerald-border);
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.today-check.done {
+  background: var(--emerald);
+  color: #fff;
+  border-color: var(--emerald);
+}
+.today-text {
+  font-size: 14.5px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+.today-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 9px;
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+/* Book Cards */
+.sec-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-3);
+  letter-spacing: .5px;
+  margin: 18px 0 10px;
+}
+.book-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  transition: transform .15s, border-color .15s;
+}
+.book-card:hover { border-color: var(--accent); }
+.book-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.book-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  display: block;
+}
+.book-badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.b-main { background: var(--accent-soft); color: var(--accent); }
+.b-db { background: var(--emerald-soft); color: var(--emerald); }
+.b-be { background: var(--purple-soft); color: var(--purple); }
+.book-desc {
+  margin: 6px 0 10px;
+  font-size: 13.2px;
+  color: var(--text-2);
+}
+.prog-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-3);
+  margin-bottom: 5px;
+}
+.prog-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1d4ed8, #10b981);
+  width: 0%;
+  transition: width .35s ease;
+}
+.book-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* Footer / Utilities */
+.util-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.util-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--text);
+  user-select: none;
+}
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.offline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  font-weight: 600;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top-bar">
+    <div class="title-grp">
+      <h1>🏛️ 2027 央行外汇交易中心 · 随身备考</h1>
+      <p>上海 003 计算机专业技术岗（系统建设 · 信息安全 · 数据治理）</p>
+    </div>
+    <button class="icon-btn" id="theme-btn" type="button">🌙 暗色</button>
+  </header>
+
+  <section class="hero-banner">
+    <div class="hero-top">
+      <div>
+        <div class="cd-num" id="cd-days">-- 天</div>
+        <div class="cd-label">距离 2026年12月27日 笔试开考（120分钟 · 100分 · 合格线60分）</div>
+      </div>
+    </div>
+    <div class="meta-pills">
+      <span class="meta-pill">📍 上海考区</span>
+      <span class="meta-pill">🎯 招3报571 · 5:1进面(前15)</span>
+      <span class="meta-pill">📊 笔试40% + 面试60%</span>
+      <span class="meta-pill">🆕 2027首次单列计算机卷</span>
+    </div>
+    <div class="alert-bar" id="confirm-alert">⚠️ 紧急提醒：笔试确认截止 12月10日 12:00，请务必确认已在 sydwgkzp.cn 点过确认！</div>
+  </section>
+
+  <!-- Smart Today Card -->
+  <section class="today-card" id="today-card">
+    <div class="today-head">
+      <span class="today-tag" id="today-tag">📅 今日复习任务</span>
+      <button class="today-check" id="today-check-btn" type="button">今日未打卡</button>
+    </div>
+    <p class="today-text" id="today-text">正在加载今日计划...</p>
+    <div class="today-actions">
+      <a class="btn-primary" id="today-go" href="./handbook.html#study-plan-table">🚀 开始今日复习</a>
+      <a class="btn-ghost" href="./handbook.html#part-4">⚡ 考前10分钟速记表</a>
+    </div>
+  </section>
+
+  <div class="sec-label">📚 三册联动复习库（点卡片直接进入）</div>
+
+  <!-- Card 1: Main Handbook -->
+  <article class="book-card">
+    <div class="book-head">
+      <a class="book-title" href="./handbook.html">📘 主线：完整备考复习手册（20天在职全科）</a>
+      <span class="book-badge b-main">核心主线</span>
+    </div>
+    <p class="book-desc">计网/数据库/数据结构/OS/信息安全与国密/计组/软工读程 + 支付清算CIPS/数字人民币/CFETS/央行2025年3号令/大模型 + 5大主观题满分范文 + 考前速记总表。</p>
+    <div class="prog-row"><span id="p-main-txt">打卡进度：0 / 20 天</span><span id="p-main-pct">0%</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="p-main-bar"></div></div>
+    <div class="book-links">
+      <a class="btn-primary" href="./handbook.html">打开总手册</a>
+      <a class="btn-ghost" href="./handbook.html#study-plan-table">📅 20天打卡表</a>
+      <a class="btn-ghost" href="./handbook.html#part-3">✍️ 5大主观范文</a>
+      <a class="btn-ghost" href="./handbook.html#part-4">⚡ 速记总表</a>
+    </div>
+  </article>
+
+  <!-- Card 2: DB Zero-to-Hero -->
+  <article class="book-card">
+    <div class="book-head">
+      <a class="book-title" href="./db.html">🗄️ 专题 01：零基础通关数据库（保姆级专攻）</a>
+      <span class="book-badge b-db">零基础必看</span>
+    </div>
+    <p class="book-desc">从防弹版 Excel 讲起：主键外键、手写 SQL、交互式 JOIN 演示器、1NF–BCNF 范式闯关、SVG 图解 B+ 树与回表、ACID/并发异常交互时间轴/MVCC + 28 题自测。</p>
+    <div class="prog-row"><span id="p-db-txt">课程 0/7 · 测验答对 0/28</span><span id="p-db-pct">0%</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="p-db-bar"></div></div>
+    <div class="book-links">
+      <a class="btn-primary" href="./db.html">进入数据库专攻</a>
+      <a class="btn-ghost" href="./db.html#l2-join">🎮 JOIN 演示</a>
+      <a class="btn-ghost" href="./db.html#l5-anomaly">🎬 并发时间轴</a>
+      <a class="btn-ghost" href="./db.html#final-exam">🎯 10题通关测</a>
+    </div>
+  </article>
+
+  <!-- Card 3: Backend Architecture -->
+  <article class="book-card">
+    <div class="book-head">
+      <a class="book-title" href="./backend.html">🏗️ 专题 02：前端/移动端转后端 × 金融架构全景</a>
+      <span class="book-badge b-be">转岗/主观提分</span>
+    </div>
+    <p class="book-desc">专为 Web 前端 &amp; iOS/Android 转后端定制：全景 SVG、网关与 epoll、并发锁与线程池、RPC/FIX 与国密防重放、Redis锁与 MQ、限流熔断 K8s、金融后端五大铁律 + 12 题测验。</p>
+    <div class="prog-row"><span id="p-be-txt">课程 0/8 · 测验答对 0/12</span><span id="p-be-pct">0%</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="p-be-bar"></div></div>
+    <div class="book-links">
+      <a class="btn-primary" href="./backend.html">进入后端全景课</a>
+      <a class="btn-ghost" href="./backend.html#lesson-5">🛡️ 限流熔断演示</a>
+      <a class="btn-ghost" href="./backend.html#lesson-6">🏦 金融五大铁律</a>
+      <a class="btn-ghost" href="./backend.html#final-exam">🎯 12题测验</a>
+    </div>
+  </article>
+
+  <!-- Phone Install Guide & Progress Sync -->
+  <details class="util-box">
+    <summary>📱 手机变成「独立复习 App」&amp; 电脑/手机进度同步</summary>
+    <ul style="padding-left:18px;margin:10px 0">
+      <li><strong>iPhone（Safari）</strong>：点底部中间「分享」图标 ⬆️ → 下滑点<strong>「添加到主屏幕」</strong> → 以后桌面一键全屏打开，地铁断网也能离线刷！</li>
+      <li><strong>Android（Chrome / Edge）</strong>：点右上角菜单 ⋮ → 点<strong>「添加到主屏幕 / 安装应用」</strong>。</li>
+      <li><strong>电脑 ↔ 手机同步打卡进度</strong>：点下方「导出进度码」发到微信文件传输助手，在另一台设备点「导入进度码」即可秒同步。</li>
+    </ul>
+    <div class="today-actions">
+      <button class="btn-ghost" type="button" onclick="exportProgress()">📤 复制进度码</button>
+      <button class="btn-ghost" type="button" onclick="importProgress()">📥 导入进度码</button>
+    </div>
+  </details>
+
+  <div class="status-row">
+    <span class="offline-pill" id="sw-status">⏳ 正在准备离线缓存...</span>
+    <span>进度保存在本地浏览器 · 零广告零联网依赖</span>
+  </div>
+</div>
+
+<script>
+const DAILY_PLAN = {
+  "12.07": { txt: "确认是否完成笔试确认！学完 第1章 计算机网络（1.1–1.3：分层 + 子网划分手算）", href: "./handbook.html#ch-1" },
+  "12.08": { txt: "学完 第1章 计算机网络（1.4–1.5：TCP 握手挥手/拥塞控制 + HTTP/HTTPS）+ 资料分析1篇", href: "./handbook.html#ch-1" },
+  "12.09": { txt: "学完 数据库前半（建议直接看《专题01》第0-3课：SQL + JOIN + 范式）+ 判断10题", href: "./db.html#lesson-0" },
+  "12.10": { txt: "【12:00前确认笔试截止！】学完 数据库后半（《专题01》第4-6课：B+树 + ACID/MVCC + Redis）", href: "./db.html#lesson-4" },
+  "12.11": { txt: "学完 第3章 数据结构（3.1–3.3：复杂度、栈队、二叉树遍历还原、哈夫曼WPL）", href: "./handbook.html#ch-3" },
+  "12.12": { txt: "【周末5h】上午：第3章 图论+八大排序表；下午：第4章 操作系统（调度、PV、死锁/银行家）", href: "./handbook.html#ch-3" },
+  "12.13": { txt: "【周末5h】上午：第4章 内存分页/LRU置换/epoll；下午：第5章 信息安全与国密 SM2/3/4/9", href: "./handbook.html#ch-5" },
+  "12.14": { txt: "学完 第6章 计算机组成原理（原反补移码、Cache 映射、RAID 级别、流水线/DMA）", href: "./handbook.html#ch-6" },
+  "12.15": { txt: "学完 第7章 软件工程（开发模型、白盒/黑盒测试覆盖、UML、设计模式）", href: "./handbook.html#ch-7" },
+  "12.16": { txt: "学完 第7章 程序读程（7.3：C/C++/Java/Python 坑点 + 4道读程手推）", href: "./handbook.html#ch-7" },
+  "12.17": { txt: "学完 第8章 央行支付清算/CIPS、数字人民币与外汇交易中心 CFETS 专属业务", href: "./handbook.html#ch-8" },
+  "12.18": { txt: "学完 第9章 分布式/容灾/K8s（搭配《专题02》后端金融架构全景一起刷透！）", href: "./backend.html#lesson-0" },
+  "12.19": { txt: "【周末5.5h】上午：第10章 央行3号令数据合规 + 第11章 大模型；下午：背主观母题 1–3", href: "./handbook.html#ch-10" },
+  "12.20": { txt: "【周末5.5h】上午：背主观母题 4–5；下午：严格卡 120 分钟全真模拟 + 复盘错题", href: "./handbook.html#essay-4" },
+  "12.21": { txt: "二刷手算题：子网划分 + 二叉树还原 + 范式拆分 + 银行家算法 + LRU 置换", href: "./handbook.html#ch-1" },
+  "12.22": { txt: "二刷必背表：国密 + 等保2.0 + 央行3号令 + 八大排序表 + 数据库隔离级别/MVCC", href: "./handbook.html#part-4" },
+  "12.23": { txt: "二刷背诵 主观母题 1–3 骨架（拆业务 → 选架构 → 点技术 → 兜风险）", href: "./handbook.html#essay-1" },
+  "12.24": { txt: "二刷背诵 主观母题 4–5 骨架 + 央行支付/数字人民币/CFETS 关键词", href: "./handbook.html#essay-4" },
+  "12.25": { txt: "打印准考证！通读 第四篇：考前10分钟一页纸速记总表 + 刷数据库/后端压轴测验", href: "./handbook.html#part-4" },
+  "12.26": { txt: "【考前周六】上午：120分钟节奏演练；下午：仅扫速记总表与5道大题小标题，22:30早睡！", href: "./handbook.html#part-4" },
+  "12.27": { txt: "🎯 考试日！带好身份证、准考证、2B铅笔、黑色签字笔，提前40分钟到场，祝一战上岸！", href: "./handbook.html#part-4" }
+};
+
+function loadJson(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }
+function saveJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+
+// Countdown & Today's Task
+const now = new Date();
+const exam = new Date("2026-12-27T09:00:00+08:00");
+const confirmEnd = new Date("2026-12-10T12:00:00+08:00");
+const diffDays = Math.ceil((exam - now) / (1000 * 60 * 60 * 24));
+document.getElementById("cd-days").textContent = diffDays > 0 ? `${diffDays} 天` : (diffDays === 0 ? "今天开考!" : "已结束");
+if (now > confirmEnd) document.getElementById("confirm-alert").style.display = "none";
+
+const mm = String(now.getMonth() + 1).padStart(2, "0");
+const dd = String(now.getDate()).padStart(2, "0");
+let todayKey = `${mm}.${dd}`;
+if (!DAILY_PLAN[todayKey]) todayKey = "12.07";
+const planInfo = DAILY_PLAN[todayKey];
+document.getElementById("today-tag").textContent = `📅 今日任务（${todayKey}）`;
+document.getElementById("today-text").textContent = planInfo.txt;
+document.getElementById("today-go").href = planInfo.href;
+
+function refreshStats() {
+  // Main 20-day plan
+  const planDone = loadJson("pboc2027_plan_done_v1");
+  const mainCnt = Object.keys(DAILY_PLAN).filter(k => k !== "12.27" && planDone[k]).length;
+  const mainPct = Math.round((mainCnt / 20) * 100);
+  document.getElementById("p-main-txt").textContent = `20天计划已打卡：${mainCnt} / 20 天`;
+  document.getElementById("p-main-pct").textContent = mainPct + "%";
+  document.getElementById("p-main-bar").style.width = mainPct + "%";
+
+  const tBtn = document.getElementById("today-check-btn");
+  if (todayKey === "12.27") {
+    tBtn.style.display = "none";
+  } else {
+    const td = !!planDone[todayKey];
+    tBtn.classList.toggle("done", td);
+    tBtn.textContent = td ? "✓ 今日已打卡" : "点击完成今日打卡";
+  }
+
+  // DB progress
+  const dbL = loadJson("pboc_db_lessons_v1");
+  const dbQ = loadJson("pboc_db_quiz_v1");
+  const dbLCnt = Object.values(dbL).filter(Boolean).length;
+  const dbQAns = { l1q1:"B",l1q2:"C",l1q3:"D",l2q1:"B",l2q2:"C",l2q3:"A",l2q4:"D",l3q1:"A",l3q2:"B",l3q3:"C",l4q1:"C",l4q2:"B",l4q3:"A",l4q4:"D",l5q1:"A",l5q2:"C",l5q3:"B",l5q4:"D",fe1:"C",fe2:"B",fe3:"D",fe4:"A",fe5:"C",fe6:"B",fe7:"D",fe8:"A",fe9:"C",fe10:"B" };
+  let dbRight = 0;
+  for (const [k, v] of Object.entries(dbQAns)) if (dbQ[k] === v) dbRight++;
+  const dbPct = Math.round(((dbLCnt / 7) * 0.6 + (dbRight / 28) * 0.4) * 100);
+  document.getElementById("p-db-txt").textContent = `课程 ${dbLCnt}/7 · 随堂/通关答对 ${dbRight}/28`;
+  document.getElementById("p-db-pct").textContent = Math.min(100, dbPct) + "%";
+  document.getElementById("p-db-bar").style.width = Math.min(100, dbPct) + "%";
+
+  // Backend progress
+  const beL = loadJson("pboc_be_lessons_v1");
+  const beQ = loadJson("pboc_be_quiz_v1");
+  const beLCnt = Object.values(beL).filter(Boolean).length;
+  const beQAns = { be1:"C",be2:"B",be3:"D",be4:"A",be5:"C",be6:"B",be7:"A",be8:"D",be9:"C",be10:"A",be11:"B",be12:"D" };
+  let beRight = 0;
+  for (const [k, v] of Object.entries(beQAns)) if (beQ[k] === v) beRight++;
+  const bePct = Math.round(((beLCnt / 8) * 0.6 + (beRight / 12) * 0.4) * 100);
+  document.getElementById("p-be-txt").textContent = `课程 ${beLCnt}/8 · 测验答对 ${beRight}/12`;
+  document.getElementById("p-be-pct").textContent = Math.min(100, bePct) + "%";
+  document.getElementById("p-be-bar").style.width = Math.min(100, bePct) + "%";
+}
+
+document.getElementById("today-check-btn").addEventListener("click", () => {
+  const planDone = loadJson("pboc2027_plan_done_v1");
+  planDone[todayKey] = !planDone[todayKey];
+  saveJson("pboc2027_plan_done_v1", planDone);
+  refreshStats();
+});
+refreshStats();
+window.addEventListener("pageshow", refreshStats);
+
+// Theme sync
+const htmlEl = document.documentElement;
+const themeBtn = document.getElementById("theme-btn");
+function applyTheme(t) {
+  htmlEl.dataset.theme = t;
+  themeBtn.textContent = t === "dark" ? "☀️ 浅色" : "🌙 暗色";
+  try { localStorage.setItem("pboc2027_theme_v1", t); } catch {}
+}
+applyTheme(localStorage.getItem("pboc2027_theme_v1") || "light");
+themeBtn.addEventListener("click", () => applyTheme(htmlEl.dataset.theme === "dark" ? "light" : "dark"));
+
+// Sync export/import
+const SYNC_KEYS = ["pboc2027_plan_done_v1","pboc2027_mastered_v1","pboc_db_lessons_v1","pboc_db_quiz_v1","pboc_be_lessons_v1","pboc_be_quiz_v1"];
+window.exportProgress = function() {
+  const out = {};
+  SYNC_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v) out[k] = v; });
+  const str = btoa(unescape(encodeURIComponent(JSON.stringify(out))));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(str).then(() => alert("已复制进度码！粘贴发到手机微信即可导入。")).catch(() => prompt("请手动全选复制以下进度码：", str));
+  } else {
+    prompt("请手动全选复制以下进度码：", str);
+  }
+};
+window.importProgress = function() {
+  const str = prompt("请粘贴另一台设备导出的进度码：");
+  if (!str) return;
+  try {
+    const obj = JSON.parse(decodeURIComponent(escape(atob(str.trim()))));
+    SYNC_KEYS.forEach(k => { if (obj[k]) localStorage.setItem(k, obj[k]); });
+    refreshStats();
+    alert("进度导入成功 ✓");
+  } catch {
+    alert("进度码格式有误，请确认完整复制。");
+  }
+};
+
+// Service Worker registration for offline subway reading
+const swEl = document.getElementById("sw-status");
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("./sw.js").then(() => {
+    swEl.textContent = "✅ 已启用离线缓存（地铁无网也能刷）";
+  }).catch(() => {
+    swEl.textContent = "🌐 在线模式运行中";
+  });
+} else {
+  swEl.textContent = "📂 本地预览模式（部署为 HTTPS 后自动开启离线缓存）";
+}
+</script>
+</body>
+</html>

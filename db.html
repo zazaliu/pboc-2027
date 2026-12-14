@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-size="md">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>零基础通关数据库｜2027央行外汇交易中心计算机岗专攻课</title>
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f0f4f9;
+  --surface-3: #e7eef7;
+  --border: #dfe5ef;
+  --border-strong: #c5d0e0;
+  --text: #1b2432;
+  --text-2: #475569;
+  --text-3: #64748b;
+  --accent: #0f62fe;
+  --accent-soft: #edf4ff;
+  --accent-border: #bdd6ff;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --emerald-border: #a7f3d0;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --crimson: #b91c1c;
+  --crimson-soft: #fef2f2;
+  --crimson-border: #fecaca;
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --code-bg: #18202c;
+  --code-fg: #e2e8f0;
+  --inline-code-bg: #edf1f7;
+  --inline-code-fg: #be123c;
+  --shadow: 0 2px 14px rgba(15, 23, 42, .055);
+  --sidebar-w: 276px;
+  --topbar-h: 56px;
+  --font-size: 15.5px;
+}
+[data-theme="dark"] {
+  --bg: #0e131b;
+  --surface: #151c27;
+  --surface-2: #1c2534;
+  --surface-3: #243044;
+  --border: #283447;
+  --border-strong: #3c4d69;
+  --text: #e5ecf6;
+  --text-2: #b2bfd2;
+  --text-3: #8293ab;
+  --accent: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, .15);
+  --accent-border: rgba(96, 165, 250, .35);
+  --emerald: #34d399;
+  --emerald-soft: rgba(16, 185, 129, .13);
+  --emerald-border: rgba(52, 211, 153, .3);
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, .13);
+  --amber-border: rgba(251, 191, 36, .3);
+  --crimson: #f87171;
+  --crimson-soft: rgba(239, 68, 68, .13);
+  --crimson-border: rgba(248, 113, 113, .3);
+  --purple: #c4b5fd;
+  --purple-soft: rgba(139, 92, 246, .14);
+  --code-bg: #0a0e15;
+  --code-fg: #e2e8f0;
+  --inline-code-bg: #232f42;
+  --inline-code-fg: #fda4af;
+  --shadow: 0 4px 18px rgba(0, 0, 0, .35);
+}
+[data-size="sm"] { --font-size: 14px; }
+[data-size="md"] { --font-size: 15.5px; }
+[data-size="lg"] { --font-size: 17.5px; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+}
+#read-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: linear-gradient(90deg, #0f62fe, #10b981);
+  z-index: 1200; transition: width .1s linear;
+}
+
+/* Topbar */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h);
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; gap: 10px; z-index: 1000;
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.menu-toggle {
+  display: none; width: 36px; height: 36px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  cursor: pointer; font-size: 18px; align-items: center; justify-content: center;
+}
+.brand { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand small { color: var(--text-3); font-weight: 500; margin-left: 6px; font-size: 12.5px; }
+.topbar-center { display: flex; align-items: center; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.chip-lesson { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+.chip-quiz { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+.topbar-actions { display: flex; align-items: center; gap: 6px; }
+.tool-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 12.5px; font-weight: 500;
+  cursor: pointer; white-space: nowrap; transition: all .15s;
+}
+.tool-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tool-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--topbar-h); left: 0; bottom: 0; width: var(--sidebar-w);
+  background: var(--surface); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; z-index: 900; transition: transform .22s ease;
+}
+.sidebar-head {
+  padding: 14px 14px 10px; border-bottom: 1px solid var(--border);
+}
+.sidebar-head .guide-note {
+  font-size: 12px; color: var(--text-2); background: var(--accent-soft);
+  border: 1px solid var(--accent-border); border-radius: 8px; padding: 8px 10px; line-height: 1.5;
+}
+.toc-scroll { flex: 1; overflow-y: auto; padding: 10px 10px 28px; }
+.toc-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 8px 10px; margin-bottom: 4px; border-radius: 8px;
+  text-decoration: none; color: var(--text-2); font-size: 13.2px; font-weight: 600;
+  transition: all .14s;
+}
+.toc-item:hover { background: var(--surface-2); color: var(--accent); }
+.toc-item.active { background: var(--accent-soft); color: var(--accent); }
+.toc-sub {
+  display: block; padding: 3px 10px 3px 26px; margin-bottom: 2px;
+  text-decoration: none; color: var(--text-3); font-size: 12px; border-radius: 6px;
+}
+.toc-sub:hover { background: var(--surface-2); color: var(--accent); }
+.toc-badge {
+  font-size: 11px; padding: 1px 6px; border-radius: 999px;
+  background: var(--surface-2); color: var(--text-3); flex-shrink: 0;
+}
+.toc-item.done .toc-badge { background: var(--emerald-soft); color: var(--emerald); }
+
+/* Main */
+.main { margin-left: var(--sidebar-w); padding: calc(var(--topbar-h) + 22px) 26px 88px; }
+.container {
+  max-width: 900px; margin: 0 auto; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 34px 40px 56px; box-shadow: var(--shadow);
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--accent-soft), var(--emerald-soft));
+  border: 1px solid var(--accent-border);
+  border-radius: 12px; padding: 22px 24px; margin-bottom: 28px;
+}
+.hero-tag {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff;
+  margin-bottom: 8px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 25px; line-height: 1.35; }
+.hero p { margin: 0 0 12px; color: var(--text-2); font-size: 14.5px; }
+.roadmap-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.roadmap-pills span {
+  font-size: 12.2px; font-weight: 600; padding: 4px 10px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+}
+
+/* Lesson Headers */
+.lesson {
+  margin-top: 40px; padding-top: 8px;
+  scroll-margin-top: calc(var(--topbar-h) + 14px);
+}
+.lesson-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 16px; border-radius: 10px;
+  background: var(--surface-2); border-left: 5px solid var(--accent);
+  margin-bottom: 18px;
+}
+.lesson-header h2 { margin: 0; font-size: 19.5px; line-height: 1.35; }
+.lesson-time { font-size: 12px; color: var(--text-3); display: block; margin-top: 2px; font-weight: 500; }
+.done-btn {
+  flex-shrink: 0; padding: 5px 12px; border-radius: 999px; font-size: 12.2px; font-weight: 600;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-2);
+  cursor: pointer; transition: all .15s;
+}
+.done-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+.done-btn.is-done { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+h3 {
+  margin: 24px 0 10px; font-size: 16.5px; color: var(--text);
+  border-bottom: 1px dashed var(--border); padding-bottom: 5px;
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+h4 { margin: 16px 0 8px; font-size: 15px; color: var(--accent); }
+p { margin: 0 0 11px; }
+ul, ol { margin: 4px 0 13px; padding-left: 22px; }
+li { margin: 4px 0; }
+strong { font-weight: 700; color: var(--text); }
+
+/* Boxes / Callouts */
+.box {
+  margin: 14px 0 18px; padding: 14px 16px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-2);
+}
+.box-analogy {
+  background: var(--amber-soft); border-color: var(--amber-border);
+  border-left: 4px solid var(--amber);
+}
+.box-exam {
+  background: var(--crimson-soft); border-color: var(--crimson-border);
+  border-left: 4px solid var(--crimson);
+}
+.box-key {
+  background: var(--accent-soft); border-color: var(--accent-border);
+  border-left: 4px solid var(--accent);
+}
+.box-good {
+  background: var(--emerald-soft); border-color: var(--emerald-border);
+  border-left: 4px solid var(--emerald);
+}
+.box-title {
+  font-weight: 700; font-size: 14.5px; margin-bottom: 6px;
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* Code */
+code {
+  font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: .88em; background: var(--inline-code-bg); color: var(--inline-code-fg);
+  padding: 1.5px 5px; border-radius: 4px;
+}
+.sql-block {
+  margin: 12px 0 16px; border-radius: 10px; overflow: hidden;
+  background: var(--code-bg); border: 1px solid var(--border);
+}
+.sql-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 12px; font-size: 12px; color: #94a3b8;
+  background: rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.sql-block pre {
+  margin: 0; padding: 13px 16px; overflow-x: auto;
+  font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+  font-size: 13.4px; line-height: 1.65; color: var(--code-fg);
+}
+.kw { color: #7dd3fc; font-weight: 600; }
+.str { color: #86efac; }
+.num { color: #fcd34d; }
+.com { color: #94a3b8; font-style: italic; }
+
+/* Tables */
+.table-wrap {
+  width: 100%; overflow-x: auto; margin: 10px 0 16px;
+  border: 1px solid var(--border); border-radius: 10px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.8px; line-height: 1.55; }
+th, td {
+  padding: 8px 11px; border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border); vertical-align: top;
+}
+th:last-child, td:last-child { border-right: none; }
+tr:last-child td { border-bottom: none; }
+thead th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+.null-val {
+  display: inline-block; padding: 0 5px; border-radius: 4px;
+  background: var(--crimson-soft); color: var(--crimson);
+  font-family: monospace; font-size: 12px; font-weight: 700;
+}
+.pk-tag {
+  display: inline-block; font-size: 10.5px; font-weight: 700; padding: 0 5px;
+  border-radius: 4px; background: var(--amber-soft); color: var(--amber);
+  border: 1px solid var(--amber-border); margin-left: 3px;
+}
+.fk-tag {
+  display: inline-block; font-size: 10.5px; font-weight: 700; padding: 0 5px;
+  border-radius: 4px; background: var(--purple-soft); color: var(--purple);
+  margin-left: 3px;
+}
+.hl-row td { background: var(--emerald-soft) !important; }
+.warn-row td { background: var(--crimson-soft) !important; }
+.dim-row td { opacity: .45; }
+
+/* Side-by-side layout */
+.grid-2 {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0 16px;
+}
+.card {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px;
+}
+.card h4 { margin-top: 0; }
+
+/* Interactive Widgets */
+.widget {
+  margin: 16px 0 22px; padding: 16px 18px;
+  border-radius: 12px; border: 1.5px solid var(--accent-border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.widget-head {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+}
+.widget-title { font-weight: 700; font-size: 15px; color: var(--accent); }
+.tab-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab-btn {
+  padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border-strong);
+  background: var(--surface-2); color: var(--text); font-size: 12.8px; font-weight: 600;
+  cursor: pointer; transition: all .15s;
+}
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* SVG diagram container */
+.svg-wrap {
+  margin: 14px 0 18px; padding: 14px; background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; text-align: center;
+}
+.svg-wrap svg { max-width: 100%; height: auto; }
+.svg-caption { font-size: 12.5px; color: var(--text-3); margin-top: 8px; }
+
+/* Interactive Quiz */
+.quiz-box {
+  margin: 22px 0 10px; padding: 16px 18px;
+  border-radius: 12px; border: 1.5px solid var(--emerald-border);
+  background: var(--surface-2);
+}
+.quiz-box-title {
+  font-weight: 700; font-size: 15px; color: var(--emerald); margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.q-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 13px 15px; margin-bottom: 12px;
+}
+.q-item:last-child { margin-bottom: 0; }
+.q-stem { font-weight: 600; margin-bottom: 9px; font-size: 14.5px; }
+.q-opts { display: flex; flex-direction: column; gap: 6px; }
+.q-opt {
+  text-align: left; padding: 8px 12px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text); font-size: 13.8px; cursor: pointer; transition: all .14s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.q-opt.correct {
+  background: var(--emerald-soft) !important; border-color: var(--emerald) !important;
+  color: var(--emerald) !important; font-weight: 700;
+}
+.q-opt.wrong {
+  background: var(--crimson-soft) !important; border-color: var(--crimson) !important;
+  color: var(--crimson) !important;
+}
+.q-exp {
+  display: none; margin-top: 10px; padding: 9px 12px; border-radius: 8px;
+  font-size: 13.3px; line-height: 1.6;
+  background: var(--accent-soft); border-left: 3px solid var(--accent);
+}
+.q-exp.show { display: block; }
+
+/* Cloze Recite Mode */
+body.recite-mode .container strong {
+  background: var(--border-strong); color: transparent !important;
+  border-radius: 4px; padding: 0 4px; cursor: pointer; user-select: none;
+}
+body.recite-mode .container strong:hover,
+body.recite-mode .container strong.revealed {
+  background: var(--amber-soft); color: var(--text) !important; user-select: text;
+}
+body.recite-mode .hero strong, body.recite-mode .q-stem strong {
+  background: transparent; color: var(--text) !important; cursor: auto;
+}
+
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.42); z-index: 850; }
+#back-top {
+  position: fixed; right: 20px; bottom: 22px; width: 42px; height: 42px;
+  border-radius: 50%; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); box-shadow: var(--shadow); cursor: pointer; font-size: 18px;
+  display: none; align-items: center; justify-content: center; z-index: 950;
+}
+
+@media (max-width: 960px) {
+  .menu-toggle { display: inline-flex; }
+  .topbar-center, .brand small { display: none; }
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .overlay.open { display: block; }
+  .main { margin-left: 0; padding: calc(var(--topbar-h) + 12px) 12px 70px; }
+  .container { padding: 20px 16px 40px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .tool-btn .btn-lbl { display: none; }
+}
+@media print {
+  #read-progress, .topbar, .sidebar, .overlay, #back-top, .done-btn { display: none !important; }
+  .main { margin: 0; padding: 0; }
+  .container { max-width: none; border: none; box-shadow: none; padding: 0; }
+  .q-exp { display: block !important; }
+}
+</style>
+</head>
+<body>
+<div id="read-progress"></div>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="目录">☰</button>
+    <a class="tool-btn" href="./index.html" title="返回备考首页" style="text-decoration:none;padding:5px 8px">🏠</a>
+    <div class="brand">🗄️ 零基础通关数据库 <small>2027央行·外汇交易中心计算机岗专攻课</small></div>
+  </div>
+  <div class="topbar-center">
+    <span class="chip chip-lesson" id="lesson-chip">📚 课程进度 0/7 课</span>
+    <span class="chip chip-quiz" id="quiz-chip">✅ 随堂答对 0 题</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="tool-btn" id="recite-btn" type="button" title="遮住加粗核心考点，悬停或点击揭晓">🧠 <span class="btn-lbl">背诵模式</span></button>
+    <button class="tool-btn" id="size-btn" type="button" title="字号大小">A±</button>
+    <button class="tool-btn" id="theme-btn" type="button" title="暗色护眼">🌙 <span class="btn-lbl">暗色</span></button>
+    <button class="tool-btn" type="button" onclick="window.print()">🖨️ <span class="btn-lbl">打印</span></button>
+  </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <div class="guide-note">
+      <strong>零基础通关路线（总耗时约 3.5h）</strong><br>
+      按第 0 课 → 第 6 课顺序读，每课先看大白话类比和真表演示，再顺手点完随堂自测，考场数据库题稳拿 85%+！
+    </div>
+  </div>
+  <nav class="toc-scroll" id="toc-nav">
+    <a class="toc-item" href="#lesson-0" data-lesson="lesson-0"><span>第 0 课：5分钟建立直觉</span><span class="toc-badge">10min</span></a>
+    <a class="toc-item" href="#lesson-1" data-lesson="lesson-1"><span>第 1 课：表、键与关系代数</span><span class="toc-badge">25min</span></a>
+    <a class="toc-sub" href="#l1-keys">主码 / 候选码 / 外码</a>
+    <a class="toc-sub" href="#l1-integrity">三大完整性约束</a>
+    <a class="toc-sub" href="#l1-algebra">关系代数极简直觉</a>
+    <a class="toc-item" href="#lesson-2" data-lesson="lesson-2"><span>第 2 课：零基础手写 SQL</span><span class="toc-badge">45min</span></a>
+    <a class="toc-sub" href="#l2-base">基础查询与 NULL 陷阱</a>
+    <a class="toc-sub" href="#l2-group">GROUP BY 与 WHERE/HAVING</a>
+    <a class="toc-sub" href="#l2-join">交互式 JOIN 连接图解</a>
+    <a class="toc-sub" href="#l2-window">子查询 / 窗口函数 / 执行顺序</a>
+    <a class="toc-item" href="#lesson-3" data-lesson="lesson-3"><span>第 3 课：彻底搞懂范式拆分</span><span class="toc-badge">30min</span></a>
+    <a class="toc-sub" href="#l3-bad">烂表的 4 大灾难</a>
+    <a class="toc-sub" href="#l3-levels">1NF → 2NF → 3NF → BCNF 闯关</a>
+    <a class="toc-item" href="#lesson-4" data-lesson="lesson-4"><span>第 4 课：索引、B+树与回表</span><span class="toc-badge">35min</span></a>
+    <a class="toc-sub" href="#l4-btree">SVG 图解 B+ 树优势</a>
+    <a class="toc-sub" href="#l4-cluster">聚簇索引 vs 二级索引与回表</a>
+    <a class="toc-sub" href="#l4-leftmost">联合索引最左前缀 & 失效雷区</a>
+    <a class="toc-item" href="#lesson-5" data-lesson="lesson-5"><span>第 5 课：事务、ACID与MVCC</span><span class="toc-badge">40min</span></a>
+    <a class="toc-sub" href="#l5-acid">银行转账讲透 ACID</a>
+    <a class="toc-sub" href="#l5-anomaly">交互图解：脏读/不可重复读/幻读</a>
+    <a class="toc-sub" href="#l5-mvcc">隔离级别 + MVCC + 三大日志</a>
+    <a class="toc-item" href="#lesson-6" data-lesson="lesson-6"><span>第 6 课：高可用与 Redis 缓存</span><span class="toc-badge">20min</span></a>
+    <a class="toc-sub" href="#l6-scale">主从读写分离与分库分表</a>
+    <a class="toc-sub" href="#l6-redis">穿透 / 击穿 / 雪崩秒记</a>
+    <a class="toc-item" href="#final-exam" data-lesson="final-exam"><span>🎯 压轴：10题央行仿真通关测</span><span class="toc-badge">15min</span></a>
+  </nav>
+</aside>
+
+<main class="main">
+  <div class="container" id="content-root">
+
+    <section class="hero">
+      <span class="hero-tag">零基础保姆级专攻 · 无需任何前置知识</span>
+      <h1>零基础 3.5 小时通关「数据库系统」</h1>
+      <p>专为没有学过数据库的 2027 央行直属事业单位（外汇交易中心计算机岗）考生打造。抛弃晦涩课本定义，全部用<strong>银行与外汇交易真实小表 + SVG 结构图 + 交互式演示器 + 28 道带解析随堂自测</strong>手把手带你从 0 冲到考场拿高分！</p>
+      <div class="roadmap-pills">
+        <span>✅ 第0-1课：表、键与约束（打地基）</span>
+        <span>✅ 第2课：SQL 读写与 JOIN（必考）</span>
+        <span>✅ 第3课：1NF~BCNF 范式（必考）</span>
+        <span>✅ 第4课：B+树索引与调优（高频）</span>
+        <span>✅ 第5课：事务 ACID 与 MVCC（极高频）</span>
+        <span>✅ 第6课：分库分表与 Redis（加分）</span>
+      </div>
+    </section>
+
+    <!-- ======================== LESSON 0 ======================== -->
+    <section class="lesson" id="lesson-0">
+      <div class="lesson-header">
+        <div>
+          <h2>第 0 课：5 分钟建立直觉 — 数据库到底是个啥？</h2>
+          <span class="lesson-time">⏱ 预计耗时 10 分钟 · 目标：彻底破除术语恐惧</span>
+        </div>
+        <button class="done-btn" data-lesson="lesson-0" onclick="toggleLesson('lesson-0')">标记学完</button>
+      </div>
+
+      <div class="box box-analogy">
+        <div class="box-title">💡 一句话生活类比：把数据库想象成「超级防弹版 Excel」</div>
+        <p>你一定用过 Excel。如果把中国外汇交易中心看成一家大公司，它每天要记几百万笔外汇买卖记录。对照下面这张“翻译表”，你就已经懂了一半数据库术语：</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>数据库专业黑话</th><th>对应的英文</th><th>Excel 里的等价物（大白话）</th><th>举例</th></tr></thead>
+          <tbody>
+            <tr><td><strong>数据库（DB）</strong></td><td>Database</td><td>一个 Excel 工作簿文件（<code>.xlsx</code>）</td><td><code>cfets_db</code>（外汇交易系统库）</td></tr>
+            <tr><td><strong>关系 / 表</strong></td><td>Relation / Table</td><td>Excel 里的一个 <strong>Sheet 工作表</strong></td><td><code>orgs</code>（机构表）、<code>fx_trades</code>（交易表）</td></tr>
+            <tr><td><strong>元组 / 记录 / 行</strong></td><td>Tuple / Row</td><td>表格里的<strong>一整行数据</strong></td><td>工行今天买 100 万美元这一条成交记录</td></tr>
+            <tr><td><strong>属性 / 字段 / 列</strong></td><td>Attribute / Column</td><td>表格最上面的<strong>某一列表头</strong></td><td><code>trade_id</code>（单号）、<code>amount</code>（金额）</td></tr>
+            <tr><td><strong>域</strong></td><td>Domain</td><td>这一列<strong>允许填的值的范围</strong></td><td>币种只能填 USD/EUR/JPY，金额必须 ≥ 0</td></tr>
+            <tr><td><strong>DBMS</strong></td><td>数据库管理系统</td><td>打开和管理 Excel 的软件本身</td><td>MySQL、Oracle、PostgreSQL、国产 OceanBase</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>为什么银行不用 Excel，非要花大价钱买数据库？</h3>
+      <p>因为 Excel 扛不住金融系统的 4 个要命场景 — 而<strong>这 4 个场景正好就是笔试最爱考的 4 大章</strong>！</p>
+      <div class="grid-2">
+        <div class="card">
+          <h4>1. 数据太乱太重复 → 所以要学「范式」（第3课）</h4>
+          <p>如果把机构地址抄在 100 万笔交易里，机构搬家要改 100 万行，漏改一行账就错了。数据库通过把表合理拆开（范式）解决冗余。</p>
+        </div>
+        <div class="card">
+          <h4>2. 数据太大查太慢 → 所以要学「索引」（第4课）</h4>
+          <p>Excel 存 100 万行打开就卡死。数据库建了像新华字典目录一样的 <strong>B+ 树索引</strong>，几亿条交易 1 毫秒就能查出来。</p>
+        </div>
+        <div class="card">
+          <h4>3. 两人同时改余额会算错 → 所以要学「事务与隔离」（第5课）</h4>
+          <p>账户有 1000 元，A 和 B 同时点取 1000 元，Excel 就会透支。数据库用<strong>事务 ACID + 锁 + MVCC</strong>保证绝不出错。</p>
+        </div>
+        <div class="card">
+          <h4>4. 机器突然断电 → 所以要学「日志与容灾」（第5-6课）</h4>
+          <p>转了一半停电怎么办？数据库靠 <strong>Undo Log（撤销）和 Redo Log（重做）</strong> 保证钱绝不凭空消失。</p>
+        </div>
+      </div>
+
+      <div class="box box-key">
+        <div class="box-title">📌 顺带分清：关系型数据库（RDBMS）vs 非关系型数据库（NoSQL）</div>
+        <ul>
+          <li><strong>关系型数据库（SQL）</strong>：数据必须乖乖存进<strong>固定列结构的二维表格</strong>里，强一致、支持复杂 SQL 连接。代表：<strong>MySQL、Oracle、PostgreSQL、SQL Server</strong>，以及国产金融信创主流 <strong>OceanBase、GaussDB、TiDB、达梦</strong>。</li>
+          <li><strong>非关系型数据库（NoSQL）</strong>：不强制用二维表，为了极致速度或存非结构化数据而生。代表：<strong>Redis</strong>（内存键值对，做超高速缓存）、<strong>MongoDB</strong>（存 JSON 文档）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================== LESSON 1 ======================== -->
+    <section class="lesson" id="lesson-1">
+      <div class="lesson-header">
+        <div>
+          <h2>第 1 课：表结构、键（码）与关系代数（彻底搞清各种“码”）</h2>
+          <span class="lesson-time">⏱ 预计耗时 25 分钟 · 考频：客观题高频概念</span>
+        </div>
+        <button class="done-btn" data-lesson="lesson-1" onclick="toggleLesson('lesson-1')">标记学完</button>
+      </div>
+
+      <p>接下来整套课程，我们都用下面这两张<strong>银行间外汇交易真实微型表</strong>来演示，请你先看一眼这两张表，非常直观：</p>
+
+      <div class="grid-2">
+        <div>
+          <p><strong>表 1：<code>orgs</code>（参与机构表）</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>org_id <span class="pk-tag">主键</span></th><th>org_code</th><th>org_name</th><th>city</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>ICBC</td><td>工商银行</td><td>北京</td></tr>
+                <tr><td>2</td><td>BOC</td><td>中国银行</td><td>北京</td></tr>
+                <tr><td>3</td><td>BCM</td><td>交通银行</td><td>上海</td></tr>
+                <tr><td>4</td><td>CMB</td><td>招商银行</td><td>深圳</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <p><strong>表 2：<code>fx_trades</code>（外汇成交表）</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>trade_id <span class="pk-tag">主键</span></th><th>org_id <span class="fk-tag">外键</span></th><th>currency</th><th>amount</th><th>status</th></tr></thead>
+              <tbody>
+                <tr><td>T01</td><td>1</td><td>USD</td><td>500</td><td>SUCCESS</td></tr>
+                <tr><td>T02</td><td>1</td><td>EUR</td><td>300</td><td>SUCCESS</td></tr>
+                <tr><td>T03</td><td>2</td><td>USD</td><td>800</td><td>SUCCESS</td></tr>
+                <tr><td>T04</td><td>3</td><td>USD</td><td>200</td><td>FAIL</td></tr>
+                <tr><td>T05</td><td>3</td><td>JPY</td><td>600</td><td>SUCCESS</td></tr>
+                <tr><td>T06</td><td>1</td><td>USD</td><td>400</td><td>SUCCESS</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <h3 id="l1-keys">1.1 五种“码（Key）”一秒分清（再也不晕！）</h3>
+      <p>看上面 <code>orgs</code> 表（假设每个机构的 <code>org_id</code> 和英文代码 <code>org_code</code> 都是全网唯一的，但 <code>city</code> 可以重复，比如工行和中行都在北京）：</p>
+      <ul>
+        <li><strong>超码（Superkey）</strong>：<strong>只要能唯一确定一行</strong>的列组合，不管有没有多余列，都叫超码。
+          <br>👉 例如：<code>(org_id)</code>、<code>(org_code)</code>、<code>(org_id, city)</code>、<code>(org_id, org_name, city)</code> 全都是超码！（哪怕带了没用的 <code>city</code> 也算超码，所以叫“超”——可能超标有多余属性）。</li>
+        <li><strong>候选码（Candidate Key）</strong>：<strong>“刚刚好、不能再精简”的最小超码</strong>（去掉里面任何一列，就没法唯一识别一行了）。
+          <br>👉 例如：<code>orgs</code> 表的候选码有两个：<strong><code>org_id</code></strong> 和 <strong><code>org_code</code></strong>。而 <code>(org_id, city)</code> <strong>不是</strong>候选码，因为把 <code>city</code> 扔掉后，光靠 <code>org_id</code> 依然能唯一确定一行！</li>
+        <li><strong>主码 / 主键（Primary Key, PK）</strong>：从所有候选码里，管理员<strong>钦点唯一一个</strong>当老大的，就是主码。
+          <br>👉 例如：我们选 <code>org_id</code> 当主码（就像人既有身份证号又有护照号两个候选码，系统选身份证号当主码）。</li>
+        <li><strong>主属性 vs 非主属性</strong>（第 3 课学范式必用！）：
+          <br>👉 只要出现在<strong>任意一个候选码</strong>里的列，就叫<strong>主属性</strong>（如 <code>org_id</code>、<code>org_code</code>）；其余的叫<strong>非主属性</strong>（如 <code>org_name</code>、<code>city</code>）。</li>
+        <li><strong>外码 / 外键（Foreign Key, FK）</strong>：A 表里的某一列，引用了 B 表的主码，用来把两张表关联起来。
+          <br>👉 例如：<code>fx_trades</code> 表里的 <code>org_id</code> 就是外键，它指向 <code>orgs</code> 表的主键 <code>org_id</code>（说明这笔交易是谁干的）。</li>
+      </ul>
+
+      <h3 id="l1-integrity">1.2 数据库三大完整性约束（防脏数据的三把锁）</h3>
+      <ol>
+        <li><strong>实体完整性</strong>：<strong>主码（主键）绝对不能为空（NULL），也不能重复！</strong>（比如不能插一条没有 <code>trade_id</code> 或 <code>trade_id='T01'</code> 重复的交易）。</li>
+        <li><strong>参照完整性</strong>：<strong>外码（外键）的值，要么为空（NULL），要么必须是被参照表主码里真实存在的值！</strong>（比如 <code>orgs</code> 里只有 1~4 号机构，如果你往 <code>fx_trades</code> 里插一条 <code>org_id = 999</code> 的交易，数据库会直接报错拦下！）。</li>
+        <li><strong>用户自定义完整性</strong>：按业务规则自定义的检查条件，例如交易金额 <code>amount &gt; 0</code>、状态只能是 <code>'SUCCESS'</code> 或 <code>'FAIL'</code>（用 <code>CHECK</code>、<code>NOT NULL</code>、<code>UNIQUE</code> 实现）。</li>
+      </ol>
+
+      <h3 id="l1-algebra">1.3 关系代数极简直觉版（看懂 4 个符号就行！）</h3>
+      <p>考题偶尔会出现几个希腊字母，其实就是 SQL 操作的数学写法，30 秒背完：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>符号与名称</th><th>干什么用？</th><th>等价 SQL</th><th>拿上面的表举例</th></tr></thead>
+          <tbody>
+            <tr><td><strong>σ（选择）</strong></td><td>按条件<strong>横着挑行</strong>（筛选记录）</td><td><code>WHERE</code></td><td><code>σ<sub>city='北京'</sub>(orgs)</code> → 挑出工行、中行 2 行</td></tr>
+            <tr><td><strong>π（投影）</strong></td><td>按列名<strong>竖着挑列</strong>（并自动去重）</td><td><code>SELECT DISTINCT</code></td><td><code>π<sub>city</sub>(orgs)</code> → 得到 {北京, 上海, 深圳} 3 行（自动去重了重复的北京！）</td></tr>
+            <tr><td><strong>⋈（自然连接）</strong></td><td>把两张表按<strong>同名列相等</strong>拼成大表，并<strong>自动合并重复的同名列</strong></td><td><code>NATURAL JOIN</code> / <code>INNER JOIN</code></td><td><code>orgs ⋈ fx_trades</code> → 按 <code>org_id</code> 相等拼接，结果里只留一列 <code>org_id</code>（<strong>注意</strong>：等值连接会留两列 <code>org_id</code>，自然连接会去掉重复列！）</td></tr>
+            <tr><td><strong>÷（除运算）</strong></td><td>解决<strong>“全部 / 所有”</strong>查询</td><td>双重 <code>NOT EXISTS</code></td><td>查“交易过<strong>全部</strong>币种的机构” → 一见题干出现“选修了全部课程/买了所有商品”，直接选<strong>除运算 ÷</strong>！</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Lesson 1 Quiz -->
+      <div class="quiz-box">
+        <div class="quiz-box-title"><span>📝 第 1 课随堂自测（点选项直接判分）</span><span>3 题</span></div>
+        <div class="q-item" data-qid="l1q1" data-ans="B">
+          <div class="q-stem">1. 设学生表 <code>Student(学号, 身份证号, 姓名, 班级)</code>，学号和身份证号均唯一。下列说法正确的是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. (学号, 姓名) 是候选码</button>
+            <button class="q-opt" data-val="B">B. 身份证号是主属性，(学号, 姓名) 是超码但不是候选码</button>
+            <button class="q-opt" data-val="C">C. 一张表只能有一个候选码</button>
+            <button class="q-opt" data-val="D">D. 主键允许为 NULL，只要不重复即可</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>候选码必须是“最小超码”，<code>(学号, 姓名)</code> 去掉姓名依然唯一，所以它是超码但不是候选码（A错）；表可以有多个候选码（学号、身份证号），只要在任一候选码中就是主属性（B对、C错）；实体完整性规定主键绝不能为 NULL（D错）。</div>
+        </div>
+        <div class="q-item" data-qid="l1q2" data-ans="C">
+          <div class="q-stem">2. 外汇交易表中的 <code>org_id</code> 参照机构表的主键 <code>org_id</code>，现向交易表插入一条 <code>org_id = 888</code>（机构表中不存在）的记录被数据库拒绝，这体现了哪种完整性？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 实体完整性</button>
+            <button class="q-opt" data-val="B">B. 用户自定义完整性</button>
+            <button class="q-opt" data-val="C">C. 参照完整性</button>
+            <button class="q-opt" data-val="D">D. 域完整性</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong>外键必须参照被参照表主键中存在的值（或为 NULL），这正是<strong>参照完整性</strong>。</div>
+        </div>
+        <div class="q-item" data-qid="l1q3" data-ans="D">
+          <div class="q-stem">3. 关系代数中，自然连接（⋈）与等值连接的主要区别是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 自然连接只能用于单表</button>
+            <button class="q-opt" data-val="B">B. 等值连接不能比较相等</button>
+            <button class="q-opt" data-val="C">C. 自然连接会保留所有不匹配的行并补 NULL</button>
+            <button class="q-opt" data-val="D">D. 自然连接要求比较同名属性相等，并在结果中去掉重复属性列</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 D。</strong>自然连接 = 同名属性等值连接 + 自动去除重复列；保留不匹配行补 NULL 是外连接（LEFT/RIGHT JOIN）的事。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== LESSON 2 ======================== -->
+    <section class="lesson" id="lesson-2">
+      <div class="lesson-header">
+        <div>
+          <h2>第 2 课：零基础手把手写 SQL（看懂就像读英语句子）</h2>
+          <span class="lesson-time">⏱ 预计耗时 45 分钟 · 考频：2027 考纲明确必考！</span>
+        </div>
+        <button class="done-btn" data-lesson="lesson-2" onclick="toggleLesson('lesson-2')">标记学完</button>
+      </div>
+
+      <p>SQL（Structured Query Language，结构化查询语言）是你跟数据库对话的唯一语言。先记 4 个英文缩写分类（选择题常考）：</p>
+      <ul>
+        <li><strong>DDL（数据定义语言）</strong>：建/改/删表结构 — <code>CREATE</code>、<code>ALTER</code>、<code>DROP</code>、<code>TRUNCATE</code>；</li>
+        <li><strong>DML（数据操纵语言）</strong>：增/删/改数据行 — <code>INSERT</code>、<code>UPDATE</code>、<code>DELETE</code>；</li>
+        <li><strong>DQL（数据查询语言）</strong>：查数据（考得最多！）— <code>SELECT</code>；</li>
+        <li><strong>DCL（数据控制语言）</strong>：管权限和事务 — <code>GRANT</code>（授权）、<code>REVOKE</code>（撤权）、<code>COMMIT</code>、<code>ROLLBACK</code>。</li>
+      </ul>
+
+      <h3 id="l2-base">2.1 基础查询：SELECT / WHERE / ORDER BY / LIMIT</h3>
+      <p>继续使用第 1 课的 <code>fx_trades</code>（6行交易表），看下面这条最标准的 SQL：</p>
+      <div class="sql-block">
+        <div class="sql-head"><span>SQL 示例 1：查所有成功的美元（USD）交易，按金额从大到小排，只看前 2 条</span></div>
+<pre><span class="kw">SELECT</span> trade_id, org_id, amount   <span class="com">-- 3. 我要看哪几列？（* 代表全部列）</span>
+<span class="kw">FROM</span> fx_trades                     <span class="com">-- 1. 从哪张表里查？</span>
+<span class="kw">WHERE</span> currency = <span class="str">'USD'</span>             <span class="com">-- 2. 筛选条件（只留满足条件的行）</span>
+  <span class="kw">AND</span> status = <span class="str">'SUCCESS'</span>
+<span class="kw">ORDER BY</span> amount <span class="kw">DESC</span>               <span class="com">-- 4. 排序：DESC 降序（大→小），ASC 升序（默认）</span>
+<span class="kw">LIMIT</span> <span class="num">2</span>;                           <span class="com">-- 5. 只取前 2 行</span></pre>
+      </div>
+      <p><strong>👉 数据库运行结果</strong>（先滤出 T01(500)、T03(800)、T06(400)，按金额降序排成 800→500→400，再切前 2 行）：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>trade_id</th><th>org_id</th><th>amount</th></tr></thead>
+          <tbody>
+            <tr><td>T03</td><td>2</td><td>800</td></tr>
+            <tr><td>T01</td><td>1</td><td>500</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box box-exam">
+        <div class="box-title">⚠️ 零基础必踩的 4 个 WHERE 条件陷阱（考试专挖这里！）</div>
+        <ol>
+          <li><strong>判断空值必须用 <code>IS NULL</code> / <code>IS NOT NULL</code></strong>！写 <code>WHERE city = NULL</code> 永远查不到任何数据！（因为在 SQL 三值逻辑里，任何东西跟 <code>NULL</code> 比相等结果都是 <code>UNKNOWN</code>，不是 <code>TRUE</code>）。</li>
+          <li><strong>模糊查询 <code>LIKE</code> 的两个通配符</strong>：
+            <ul>
+              <li><code>%</code> 代表<strong>任意长度（0个或多个）字符</strong>，如 <code>org_name LIKE '%银行'</code> 匹配“工商银行”；</li>
+              <li><code>_</code>（下划线）代表<strong>恰好 1 个字符</strong>，如 <code>org_code LIKE 'B__'</code> 只匹配 3 个字母且 B 开头的 <code>BOC</code>、<code>BCM</code>。</li>
+            </ul>
+          </li>
+          <li><strong>区间与集合</strong>：<code>amount BETWEEN 200 AND 500</code> 是<strong>闭区间</strong>（包含 200 和 500）；<code>currency IN ('USD', 'EUR')</code> 等价于 <code>currency='USD' OR currency='EUR'</code>。</li>
+          <li><strong>去重关键字 <code>DISTINCT</code></strong>：<code>SELECT DISTINCT city FROM orgs;</code> 把重复的“北京”合成一条。</li>
+        </ol>
+      </div>
+
+      <h3 id="l2-group">2.2 分组统计：GROUP BY、聚合函数与 WHERE vs HAVING（★★★ 必考！）</h3>
+      <p>老板问：“请按机构统计<strong>成功交易</strong>的笔数和总金额，并且只把<strong>总金额超过 600</strong> 的机构列给我！”</p>
+
+      <div class="box box-analogy">
+        <div class="box-title">💡 一秒彻底分清 WHERE 和 HAVING（永远不再混！）</div>
+        <p>想象学校要评选“高分班级”：</p>
+        <ol>
+          <li><strong><code>WHERE</code>（进门前挑人）</strong>：先淘汰掉缺考作弊的学生（对应过滤掉 <code>status = 'FAIL'</code> 的交易）—— 此时还没分班，所以 <strong><code>WHERE</code> 里绝对不能写 <code>SUM/AVG/COUNT</code> 聚合函数！</strong></li>
+          <li><strong><code>GROUP BY</code>（按班级站队）</strong>：把剩下的学生按班级（<code>org_id</code>）分成小组，算出每个小组的总分/均分。</li>
+          <li><strong><code>HAVING</code>（分班后挑班）</strong>：淘汰掉总分不达标的班级（对应 <code>HAVING SUM(amount) &gt; 600</code>）—— <strong><code>HAVING</code> 专门用来过滤分组后的聚合统计结果！</strong></li>
+        </ol>
+      </div>
+
+      <div class="sql-block">
+        <div class="sql-head"><span>SQL 示例 2：按机构统计成功交易笔数与总额（筛选总额 &gt; 600）</span></div>
+<pre><span class="kw">SELECT</span> org_id,
+       <span class="kw">COUNT</span>(*) <span class="kw">AS</span> tx_cnt,        <span class="com">-- 统计每组行数（AS 用来给列起别名）</span>
+       <span class="kw">SUM</span>(amount) <span class="kw">AS</span> total_amt   <span class="com">-- 统计每组金额之和</span>
+<span class="kw">FROM</span> fx_trades
+<span class="kw">WHERE</span> status = <span class="str">'SUCCESS'</span>           <span class="com">-- ① 先剔除失败的 T04(org_id=3, 200)</span>
+<span class="kw">GROUP BY</span> org_id                    <span class="com">-- ② 按 org_id 分组：1号[500,300,400]=1200, 2号[800]=800, 3号[600]=600</span>
+<span class="kw">HAVING</span> <span class="kw">SUM</span>(amount) &gt; <span class="num">600</span>           <span class="com">-- ③ 筛掉不大于600的3号机构，只留 1号 和 2号！</span>
+<span class="kw">ORDER BY</span> total_amt <span class="kw">DESC</span>;</pre>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>org_id</th><th>tx_cnt</th><th>total_amt</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>3</td><td>1200</td></tr>
+            <tr><td>2</td><td>1</td><td>800</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>聚合函数高频坑点</strong>：5 大聚合函数 <code>COUNT / SUM / AVG / MAX / MIN</code> 中，<strong><code>COUNT(*)</code> 和 <code>COUNT(1)</code> 会把 <code>NULL</code> 行也算进去；而 <code>COUNT(列名)</code>、<code>SUM</code>、<code>AVG</code> 都会自动忽略 <code>NULL</code> 值！</strong></p>
+
+      <h3 id="l2-join">2.3 多表连接：INNER JOIN vs LEFT JOIN vs RIGHT JOIN（交互演示！）</h3>
+      <p>刚才的结果只显示了 <code>org_id = 1</code>，老板看不懂“1是谁”，想顺带把机构名字（<code>工商银行</code>）也查出来。因为机构名字在 <code>orgs</code> 表里，交易在 <code>fx_trades</code> 表里，我们就需要用 <strong><code>JOIN ... ON</code> 把两张表拼起来</strong>！</p>
+
+      <!-- Interactive JOIN Playground -->
+      <div class="widget" id="join-widget">
+        <div class="widget-head">
+          <div class="widget-title">🎮 交互式 SQL JOIN 演示器（点击下方按钮切换对比！）</div>
+          <div class="tab-group">
+            <button class="tab-btn active" data-join="inner">INNER JOIN（内连接）</button>
+            <button class="tab-btn" data-join="left">LEFT JOIN（左连接）</button>
+            <button class="tab-btn" data-join="right">RIGHT JOIN（右连接）</button>
+            <button class="tab-btn" data-join="notx">经典题：查没有交易的机构</button>
+          </div>
+        </div>
+        <div id="join-sql" class="sql-block" style="margin-top:0"></div>
+        <p id="join-desc" style="font-size:13.8px;color:var(--text-2);margin-bottom:10px"></p>
+        <div class="grid-2">
+          <div>
+            <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;color:var(--text-2)">左表 A：<code>orgs</code>（4家机构，注意 4号招行没交易）</div>
+            <div class="table-wrap" style="margin:0"><table id="join-left-tbl">
+              <thead><tr><th>org_id</th><th>org_name</th></tr></thead>
+              <tbody>
+                <tr data-k="1"><td>1</td><td>工商银行</td></tr>
+                <tr data-k="2"><td>2</td><td>中国银行</td></tr>
+                <tr data-k="3"><td>3</td><td>交通银行</td></tr>
+                <tr data-k="4"><td>4</td><td>招商银行（无交易）</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <div>
+            <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;color:var(--text-2)">右表 B：<code>trades_mini</code>（注意 T99 为未知机构 9）</div>
+            <div class="table-wrap" style="margin:0"><table id="join-right-tbl">
+              <thead><tr><th>trade_id</th><th>org_id</th><th>amount</th></tr></thead>
+              <tbody>
+                <tr data-k="1"><td>T01</td><td>1</td><td>500</td></tr>
+                <tr data-k="2"><td>T03</td><td>2</td><td>800</td></tr>
+                <tr data-k="9"><td>T99</td><td>9</td><td>100</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+        <div style="font-size:12.8px;font-weight:700;margin:10px 0 4px;color:var(--emerald)">✨ 实时拼接输出结果表：</div>
+        <div class="table-wrap" style="margin:0"><table id="join-res-tbl"></table></div>
+      </div>
+
+      <h3 id="l2-window">2.4 增删改、集合、窗口函数与 SQL 执行顺序（考前必背！）</h3>
+      <ol>
+        <li><strong>增删改三板斧（DML）</strong>：
+          <ul>
+            <li>新增：<code>INSERT INTO orgs(org_id, org_code, org_name, city) VALUES (5, 'CCB', '建设银行', '北京');</code></li>
+            <li>修改：<code>UPDATE fx_trades SET status = 'SUCCESS' WHERE trade_id = 'T04';</code>（<strong>切记写 WHERE，否则整张表全被改掉！</strong>）</li>
+            <li>删除：<code>DELETE FROM fx_trades WHERE trade_id = 'T04';</code>（对比三兄弟：<code>DELETE</code> 逐行删、可回滚；<code>TRUNCATE TABLE</code> 清空表数据、不可回滚、保留表结构、速度极快；<code>DROP TABLE</code> 连表结构带数据一起炸毁！）。</li>
+          </ul>
+        </li>
+        <li><strong><code>UNION</code> vs <code>UNION ALL</code></strong>：把两个查询结果竖着拼一起；<code>UNION</code> 会<strong>自动去重并排序</strong>（慢），<code>UNION ALL</code> 直接拼接<strong>不去重</strong>（快）。</li>
+        <li><strong>窗口函数三剑客（区分并列排名！）</strong>：假设 3 笔交易金额分别是 <code>800, 800, 500</code>，用 <code>OVER (ORDER BY amount DESC)</code> 排名：
+          <ul>
+            <li><code>ROW_NUMBER()</code> → <strong>1, 2, 3</strong>（不管相不相等，硬排连续号）</li>
+            <li><code>RANK()</code> → <strong>1, 1, 3</strong>（并列第 1，<strong>跳过</strong>第 2 名）</li>
+            <li><code>DENSE_RANK()</code> → <strong>1, 1, 2</strong>（并列第 1，<strong>不跳号</strong>）</li>
+          </ul>
+        </li>
+        <li><strong>SQL 逻辑执行顺序（超高频选择题！）</strong>：
+          <div class="box box-key" style="margin:8px 0">
+            <strong>编写顺序</strong>：<code>SELECT → FROM → JOIN...ON → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT</code><br>
+            <strong>真正执行顺序</strong>：<code>FROM → JOIN...ON → WHERE → GROUP BY → HAVING → SELECT (含DISTINCT) → ORDER BY → LIMIT</code><br>
+            <small>💡 因为 <code>SELECT</code> 在 <code>WHERE</code> 之后执行，所以在 <code>WHERE</code> 里不能用 <code>SELECT</code> 定义的列别名，但在 <code>ORDER BY</code> 里可以！</small>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Lesson 2 Quiz -->
+      <div class="quiz-box">
+        <div class="quiz-box-title"><span>📝 第 2 课随堂自测（SQL 实战排坑）</span><span>4 题</span></div>
+        <div class="q-item" data-qid="l2q1" data-ans="B">
+          <div class="q-stem">1. 下面哪条 SQL 能正确查询“没有填写城市（city 为空）”的机构？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. SELECT * FROM orgs WHERE city = NULL;</button>
+            <button class="q-opt" data-val="B">B. SELECT * FROM orgs WHERE city IS NULL;</button>
+            <button class="q-opt" data-val="C">C. SELECT * FROM orgs WHERE city == '';</button>
+            <button class="q-opt" data-val="D">D. SELECT * FROM orgs HAVING city = NULL;</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>SQL 中判断 NULL 必须用 <code>IS NULL</code> 或 <code>IS NOT NULL</code>，用 <code>= NULL</code> 永远返回空集。</div>
+        </div>
+        <div class="q-item" data-qid="l2q2" data-ans="C">
+          <div class="q-stem">2. 关于 <code>WHERE</code> 与 <code>HAVING</code> 的区别，下列说法错误的是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. WHERE 在 GROUP BY 分组之前过滤行</button>
+            <button class="q-opt" data-val="B">B. HAVING 在 GROUP BY 分组之后过滤组</button>
+            <button class="q-opt" data-val="C">C. WHERE 子句中可以直接使用 SUM()、AVG() 等聚合函数</button>
+            <button class="q-opt" data-val="D">D. SQL 执行时，FROM 最先执行，ORDER BY 在 SELECT 之后执行</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong><code>WHERE</code> 作用在分组之前，绝对不能直接使用聚合函数（聚合函数过滤必须放 <code>HAVING</code> 里）。</div>
+        </div>
+        <div class="q-item" data-qid="l2q3" data-ans="A">
+          <div class="q-stem">3. 表 <code>T</code> 有 5 行数据，其中列 <code>fee</code> 的 5 个值分别是 <code>(10, 20, NULL, 30, NULL)</code>，执行 <code>SELECT COUNT(*), COUNT(fee) FROM T;</code> 的结果是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 5, 3</button>
+            <button class="q-opt" data-val="B">B. 5, 5</button>
+            <button class="q-opt" data-val="C">C. 3, 3</button>
+            <button class="q-opt" data-val="D">D. 5, NULL</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 A。</strong><code>COUNT(*)</code> 统计所有行（含 NULL）= 5；<code>COUNT(列名)</code> 自动忽略 NULL，只算非空值 = 3。</div>
+        </div>
+        <div class="q-item" data-qid="l2q4" data-ans="D">
+          <div class="q-stem">4. 删除整张表的所有数据行，但保留表结构定义，且释放空间最快、不可用 ROLLBACK 回滚的命令是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. DELETE FROM tbl;</button>
+            <button class="q-opt" data-val="B">B. DROP TABLE tbl;</button>
+            <button class="q-opt" data-val="C">C. REMOVE TABLE tbl;</button>
+            <button class="q-opt" data-val="D">D. TRUNCATE TABLE tbl;</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 D。</strong><code>DELETE</code> 是 DML 可回滚；<code>DROP</code> 连表结构一起删；<code>TRUNCATE</code> 是 DDL，清空数据保留表结构且通常不可回滚。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== LESSON 3 ======================== -->
+    <section class="lesson" id="lesson-3">
+      <div class="lesson-header">
+        <div>
+          <h2>第 3 课：范式（1NF / 2NF / 3NF / BCNF）彻底不迷糊！</h2>
+          <span class="lesson-time">⏱ 预计耗时 30 分钟 · 考频：2027 考纲明确必考！</span>
+        </div>
+        <button class="done-btn" data-lesson="lesson-3" onclick="toggleLesson('lesson-3')">标记学完</button>
+      </div>
+
+      <h3 id="l3-bad">3.1 先看惨案：把所有信息全塞进一张“烂表”会发生什么？</h3>
+      <p>假设新手把“交易单 + 机构信息 + 分行信息”全堆进了一张大表（联合主键是 <strong><code>(订单号, 机构号)</code></strong>）：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>订单号 <span class="pk-tag">PK</span></th><th>机构号 <span class="pk-tag">PK</span></th><th>机构名称</th><th>所属城市</th><th>城市区号</th><th>交易金额</th></tr></thead>
+          <tbody>
+            <tr><td>T01</td><td>1</td><td>工商银行</td><td>北京</td><td>010</td><td>500</td></tr>
+            <tr><td>T02</td><td>1</td><td>工商银行</td><td>北京</td><td>010</td><td>300</td></tr>
+            <tr class="warn-row"><td>T06</td><td>1</td><td>工商银行</td><td>北京</td><td>010</td><td>400</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>这张表会产生 <strong>4 大灾难（常考简答/多选！）</strong>：</p>
+      <ol>
+        <li><strong>数据冗余</strong>：“工商银行、北京、010”重复抄了 100 万遍，巨浪费硬盘；</li>
+        <li><strong>更新异常</strong>：如果北京区号变了，要改 100 万行，万一漏改一行，数据就自相矛盾；</li>
+        <li><strong>插入异常</strong>：新加入一家“建设银行”但今天还没成交订单（没有 <code>订单号</code>），因为 <code>订单号</code> 是主键不能为空，导致<strong>新机构信息根本存不进去！</strong></li>
+        <li><strong>删除异常</strong>：如果把工行仅剩的一笔订单删了，工行的机构名和城市也顺带全蒸发没了！</li>
+      </ol>
+      <p>👉 <strong>“范式（Normal Form）”的本质就是：一套教你把“烂大表”科学拆成几张“干净小表”的标准，一级比一级严格！</strong></p>
+
+      <h3 id="l3-levels">3.2 四级范式闯关图解（用“依赖谁”一眼秒判！）</h3>
+      <p>先懂一个词：<strong>函数依赖 <code>A → B</code></strong>（读作“A 决定 B”）。意思就是<strong>只要我知道 A，就能唯一确定 B</strong>。比如知道 <code>机构号=1</code>，就唯一确定 <code>机构名称=工商银行</code>，记作 <code>机构号 → 机构名称</code>。</p>
+
+      <div class="box box-key">
+        <div class="box-title">🏅 第一关：1NF（第一范式）—「每个格子只能填 1 个不可再分的值」</div>
+        <p><strong>反例（不满足 1NF）</strong>：一格里塞了两个电话 <code>"1380000, 1390000"</code>，或者一格里套了一张小表。<br>
+        <strong>拆法</strong>：保证所有列都是<strong>原子单值</strong>（关系型数据库建表基本天然满足 1NF）。</p>
+      </div>
+
+      <div class="box box-key">
+        <div class="box-title">🥈 第二关：2NF（第二范式）—「消除非主属性对联合主键的“部分依赖”」</div>
+        <p>看上面的烂表，主键是两个列拼成的联合主键 <code>(订单号, 机构号)</code>：</p>
+        <ul>
+          <li><code>交易金额</code> 需要同时知道 <code>订单号</code> 和 <code>机构号</code> 才能确定 → <strong>完全依赖</strong>（合法 ✓）；</li>
+          <li>但 <code>机构名称</code> <strong>光靠 <code>机构号</code> 自己就能确定</strong>，跟 <code>订单号</code> 一毛钱关系没有！这叫<strong>部分函数依赖</strong>（违规 ✗，所以它不满足 2NF！）。</li>
+        </ul>
+        <p><strong>拆表升到 2NF</strong>：把只依赖 <code>机构号</code> 的列单独拎出去建一张表！</p>
+        <ul>
+          <li>表 A：<code>交易表(<strong>订单号, 机构号</strong>, 交易金额)</code> → 已达 3NF/BCNF ✓</li>
+          <li>表 B：<code>机构表(<strong>机构号</strong>, 机构名称, 所属城市, 城市区号)</code> → 满足 2NF ✓</li>
+        </ul>
+        <p>⚡ <strong>考场秒杀结论</strong>：<strong>如果一张表的主键只有 1 个列（单属性主键），绝不可能发生“部分依赖”，它天生满足 2NF！</strong></p>
+      </div>
+
+      <div class="box box-key">
+        <div class="box-title">🥇 第三关：3NF（第三范式）—「消除非主属性对主键的“传递依赖”」</div>
+        <p>盯着刚才拆出来的 <code>表 B：机构表(<strong>机构号</strong>, 机构名称, 所属城市, 城市区号)</code>：</p>
+        <ul>
+          <li><code>机构号 → 所属城市</code>，同时 <code>所属城市 → 城市区号</code>；</li>
+          <li>这就形成了“<strong>主键 → 非主属性 A → 非主属性 B</strong>”的链条！<code>城市区号</code> 是通过 <code>所属城市</code> <strong>传递依赖</strong>于主键 <code>机构号</code> 的（违规 ✗，不满足 3NF！）。</li>
+        </ul>
+        <p><strong>拆表升到 3NF</strong>：把“城市 → 区号”再拆出去！</p>
+        <ul>
+          <li>表 B1：<code>机构表(<strong>机构号</strong>, 机构名称, 所属城市)</code> → 3NF ✓</li>
+          <li>表 B2：<code>城市表(<strong>所属城市</strong>, 城市区号)</code> → 3NF ✓</li>
+        </ul>
+        <p>⚡ <strong>一句话记 3NF</strong>：<strong>非主键列之间，不能互相决定！</strong>（每一列都只直接听命于主键，不绕弯子）。</p>
+      </div>
+
+      <div class="box box-key">
+        <div class="box-title">👑 第四关：BCNF（巴斯-科德范式，3NF 的加强版）—「任何决定别人的人，自己必须是超码」</div>
+        <p>3NF 只管“非主属性”不偷懒，但管不了“主属性”之间乱依赖。<strong>BCNF 连主属性也一视同仁</strong>：</p>
+        <ul>
+          <li><strong>例子</strong>：表 <code>(学生, 课程, 老师)</code>。规则：1 个老师只教 1 门课（<code>老师 → 课程</code>），1 个学生选某门课只有 1 个老师（<code>(学生, 课程) → 老师</code>）。</li>
+          <li>候选码是 <code>(学生, 课程)</code> 和 <code>(学生, 老师)</code>，<strong>三列全是主属性</strong>（没有非主属性），所以它满足 3NF；</li>
+          <li>但它违反 <strong>BCNF</strong>！因为依赖关系 <code>老师 → 课程</code> 的左边 <code>老师</code> <strong>不是超码</strong>（光靠老师不能确定哪个学生）！</li>
+        </ul>
+        <p>⚡ <strong>一句话记 BCNF</strong>：只要出现 <code>X → Y</code>（Y 不是 X 的子集），<strong>左边的 X 必须包含候选码（是超码）</strong>！</p>
+      </div>
+
+      <div class="box box-analogy">
+        <div class="box-title">🔧 实战反转：为什么工程里有时会故意“反范式化”？</div>
+        <p>范式拆得越细，表就越多，查一张报表可能要 <code>JOIN</code> 8 张表，性能极慢！所以金融查询/报表系统常适度<strong>反范式化</strong>（例如在交易流水表里顺手冗余存一个 <code>org_name</code> 字段），用一点点存储空间换取极速查询（<strong>空间换时间</strong>）。</p>
+      </div>
+
+      <!-- Lesson 3 Quiz -->
+      <div class="quiz-box">
+        <div class="quiz-box-title"><span>📝 第 3 课随堂自测（范式判断秒杀训练）</span><span>3 题</span></div>
+        <div class="q-item" data-qid="l3q1" data-ans="A">
+          <div class="q-stem">1. 关系模式 <code>R(订单号, 商品号, 商品名称, 购买数量)</code>，主键为 <code>(订单号, 商品号)</code>，且 <code>商品号 → 商品名称</code>。该表最高满足第几范式？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 1NF（存在部分函数依赖，不满足 2NF）</button>
+            <button class="q-opt" data-val="B">B. 2NF</button>
+            <button class="q-opt" data-val="C">C. 3NF</button>
+            <button class="q-opt" data-val="D">D. BCNF</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 A。</strong>主键是联合主键 <code>(订单号, 商品号)</code>，非主属性 <code>商品名称</code> 只依赖于主键的一部分 <code>商品号</code>，属于典型的<strong>部分函数依赖</strong>，故不满足 2NF，最高仅满足 1NF。</div>
+        </div>
+        <div class="q-item" data-qid="l3q2" data-ans="B">
+          <div class="q-stem">2. 关系模式 <code>员工(工号, 姓名, 部门号, 部门经理)</code>，主键为 <code>工号</code>，存在 <code>工号 → 部门号</code> 和 <code>部门号 → 部门经理</code>。该表最高满足第几范式？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 1NF</button>
+            <button class="q-opt" data-val="B">B. 2NF（存在传递依赖，不满足 3NF）</button>
+            <button class="q-opt" data-val="C">C. 3NF</button>
+            <button class="q-opt" data-val="D">D. BCNF</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>单主键 <code>工号</code> 天生满足 2NF！但非主属性之间存在 <code>工号 → 部门号 → 部门经理</code> 的<strong>传递函数依赖</strong>，所以不满足 3NF，最高满足 2NF。</div>
+        </div>
+        <div class="q-item" data-qid="l3q3" data-ans="C">
+          <div class="q-stem">3. 关于 3NF 与 BCNF 的关系，下列说法正确的是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 满足 3NF 一定满足 BCNF</button>
+            <button class="q-opt" data-val="B">B. 满足 BCNF 不一定满足 2NF</button>
+            <button class="q-opt" data-val="C">C. 满足 BCNF 一定满足 3NF，反之不一定成立</button>
+            <button class="q-opt" data-val="D">D. 范式级别越高，多表关联查询速度就一定越快</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong>范式严格递进：<code>BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF</code>；范式越高表拆得越碎，查询时 JOIN 越多反而可能变慢（D 错）。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== LESSON 4 ======================== -->
+    <section class="lesson" id="lesson-4">
+      <div class="lesson-header">
+        <div>
+          <h2>第 4 课：索引与 B+ 树（用新华字典查字法彻底秒懂回表与最左前缀！）</h2>
+          <span class="lesson-time">⏱ 预计耗时 35 分钟 · 考频：客观题高频 + 调优核心</span>
+        </div>
+        <button class="done-btn" data-lesson="lesson-4" onclick="toggleLesson('lesson-4')">标记学完</button>
+      </div>
+
+      <div class="box box-analogy">
+        <div class="box-title">💡 新华字典类比：什么是数据库索引（Index）？</div>
+        <p>假设有 1000 万条交易记录存在硬盘里，你要找 <code>trade_id = 888888</code>：</p>
+        <ul>
+          <li><strong>没建索引（全表扫描）</strong>：就像把没有目录的新华字典从第 1 页翻到最后一页，运气不好要翻 1000 万行，耗时十几秒！</li>
+          <li><strong>建了索引（查目录）</strong>：就像先查拼音目录 → 看到“第 528 页” → 直接翻到 528 页，<strong>3 次翻页（磁盘 I/O）</strong>就锁定目标，耗时 1 毫秒！</li>
+          <li><strong>索引的代价</strong>：目录本身占额外磁盘空间；而且每当新增/修改/删除数据时，不仅要改正文，还要同步维护目录，所以<strong>索引加速“读（SELECT）”，但会略微拖慢“写（INSERT/UPDATE/DELETE）”</strong>，不能每列都瞎建索引。</li>
+        </ul>
+      </div>
+
+      <h3 id="l4-btree">4.1 看懂 B+ 树：为什么数据库偏爱 B+ 树，不选红黑树 / B 树 / 哈希？</h3>
+      <p>硬盘读写比内存慢几十万倍，数据库索引设计的<strong>唯一终极目标就是：尽量减少磁盘 I/O（翻页）次数！</strong>看下面这张 B+ 树结构图，一眼就明白它的精妙之处：</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 275" width="740" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+            </marker>
+            <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+            </marker>
+          </defs>
+          <!-- Layer labels -->
+          <text x="12" y="34" font-size="12" font-weight="700" fill="#64748b">第1层（根节点）</text>
+          <text x="12" y="122" font-size="12" font-weight="700" fill="#64748b">第2层（非叶节点）</text>
+          <text x="12" y="218" font-size="12" font-weight="700" fill="#047857">第3层（叶子节点）</text>
+          <text x="12" y="236" font-size="11" fill="#047857">存完整数据+双向链表</text>
+
+          <!-- Root Node -->
+          <rect x="305" y="12" width="190" height="36" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <line x1="368" y1="12" x2="368" y2="48" stroke="#93c5fd"/>
+          <line x1="432" y1="12" x2="432" y2="48" stroke="#93c5fd"/>
+          <text x="336" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">10</text>
+          <text x="400" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">30</text>
+          <text x="464" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">50</text>
+          <text x="515" y="34" font-size="11.5" fill="#475569">← 只存路标键值，不存整行数据！</text>
+
+          <!-- Arrows L1 -> L2 -->
+          <line x1="336" y1="48" x2="215" y2="96" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arr)"/>
+          <line x1="400" y1="48" x2="415" y2="96" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arr)"/>
+          <line x1="464" y1="48" x2="615" y2="96" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arr)"/>
+
+          <!-- Level 2 Nodes -->
+          <rect x="145" y="100" width="140" height="34" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="215" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">10  |  20</text>
+
+          <rect x="345" y="100" width="140" height="34" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="415" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">30  |  40</text>
+
+          <rect x="545" y="100" width="140" height="34" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="615" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">50  |  60</text>
+
+          <!-- Arrows L2 -> L3 -->
+          <line x1="185" y1="134" x2="170" y2="184" stroke="#3b82f6" stroke-width="1.4" marker-end="url(#arr)"/>
+          <line x1="245" y1="134" x2="295" y2="184" stroke="#3b82f6" stroke-width="1.4" marker-end="url(#arr)"/>
+          <line x1="385" y1="134" x2="420" y2="184" stroke="#3b82f6" stroke-width="1.4" marker-end="url(#arr)"/>
+          <line x1="445" y1="134" x2="545" y2="184" stroke="#3b82f6" stroke-width="1.4" marker-end="url(#arr)"/>
+          <line x1="615" y1="134" x2="670" y2="184" stroke="#3b82f6" stroke-width="1.4" marker-end="url(#arr)"/>
+
+          <!-- Level 3 Leaf Nodes -->
+          <rect x="122" y="188" width="96" height="54" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="170" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">10, 15</text>
+          <text x="170" y="229" text-anchor="middle" font-size="10.5" fill="#047857">[整行数据]</text>
+
+          <rect x="247" y="188" width="96" height="54" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="295" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">20, 25</text>
+          <text x="295" y="229" text-anchor="middle" font-size="10.5" fill="#047857">[整行数据]</text>
+
+          <rect x="372" y="188" width="96" height="54" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="420" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">30, 36</text>
+          <text x="420" y="229" text-anchor="middle" font-size="10.5" fill="#047857">[整行数据]</text>
+
+          <rect x="497" y="188" width="96" height="54" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="545" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">40, 48</text>
+          <text x="545" y="229" text-anchor="middle" font-size="10.5" fill="#047857">[整行数据]</text>
+
+          <rect x="622" y="188" width="96" height="54" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="670" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">50, 62</text>
+          <text x="670" y="229" text-anchor="middle" font-size="10.5" fill="#047857">[整行数据]</text>
+
+          <!-- Doubly linked arrows between leaves -->
+          <line x1="218" y1="215" x2="245" y2="215" stroke="#10b981" stroke-width="2" marker-end="url(#arr-g)" marker-start="url(#arr-g)"/>
+          <line x1="343" y1="215" x2="370" y2="215" stroke="#10b981" stroke-width="2" marker-end="url(#arr-g)" marker-start="url(#arr-g)"/>
+          <line x1="468" y1="215" x2="495" y2="215" stroke="#10b981" stroke-width="2" marker-end="url(#arr-g)" marker-start="url(#arr-g)"/>
+          <line x1="593" y1="215" x2="620" y2="215" stroke="#10b981" stroke-width="2" marker-end="url(#arr-g)" marker-start="url(#arr-g)"/>
+
+          <text x="420" y="264" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">✨ 查范围 BETWEEN 20 AND 48：定位到 20 后，直接沿着底部绿色链表横着扫到 48，无需回顶层！</text>
+        </svg>
+        <div class="svg-caption">图 4-1：MySQL InnoDB 的 B+ 树索引结构（千万级数据通常只需 3~4 层，即 3~4 次磁盘 I/O）</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>数据结构</th><th>为什么不选 / 为什么选它？（笔试原题考点！）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>二叉树 / 红黑树</strong></td><td>每个节点最多分 2 个叉，存 1000 万条数据树高超过 23 层 → 最多要读 23 次硬盘，<strong>太高太慢！</strong></td></tr>
+            <tr><td><strong>B 树（多路平衡树）</strong></td><td>虽然也是矮胖多叉树，但 B 树<strong>每个非叶子节点都塞了整行数据</strong>，导致单页（16KB）能装的路标变少、树变高；且叶子间没有链表，范围查询很慢。</td></tr>
+            <tr><td><strong>哈希（Hash）索引</strong></td><td>查精确相等（<code>WHERE id = 10</code>）速度 O(1) 最快，但<strong>完全不支持范围查询（<code>&gt;</code>、<code>BETWEEN</code>）、不支持排序（<code>ORDER BY</code>）、不支持模糊前缀匹配！</strong></td></tr>
+            <tr class="hl-row"><td><strong>B+ 树（数据库王者）</strong></td><td>① 非叶子节点<strong>只存键和指针</strong> → 扇出极大，2000 万行数据树高仅 <strong>3 层</strong>！<br>② 所有查询都落在叶子节点 → <strong>查询耗时极其稳定</strong>；<br>③ 叶子节点用<strong>有序双向链表</strong>串联 → <strong>范围查询与排序无敌！</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="l4-cluster">4.2 一张图彻底搞懂：聚簇索引、二级索引、“回表”和“覆盖索引”</h3>
+      <p>在 MySQL（InnoDB 引擎）里，索引分为两类。假设我们给 <code>orgs(org_id主键, org_code普通索引, org_name, city)</code> 建了两棵树：</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 230" width="740" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+          <defs>
+            <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+          </defs>
+          <!-- Left: Secondary Index -->
+          <rect x="16" y="14" width="320" height="200" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+          <text x="176" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e">② 非聚簇索引 / 二级索引（按 org_code 建）</text>
+          <rect x="106" y="54" width="140" height="30" rx="5" fill="#fef3c7" stroke="#d97706"/>
+          <text x="176" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">BOC | ICBC</text>
+          <rect x="34" y="114" width="132" height="78" rx="6" fill="#ffffff" stroke="#d97706"/>
+          <text x="100" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">org_code = 'BOC'</text>
+          <text x="100" y="156" text-anchor="middle" font-size="11.5" fill="#475569">主键值: org_id = 2</text>
+          <text x="100" y="177" text-anchor="middle" font-size="10.5" fill="#b45309">（不存整行数据！）</text>
+
+          <rect x="186" y="114" width="132" height="78" rx="6" fill="#ffffff" stroke="#d97706"/>
+          <text x="252" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">org_code = 'ICBC'</text>
+          <text x="252" y="156" text-anchor="middle" font-size="11.5" fill="#dc2626" font-weight="700">主键值: org_id = 1</text>
+          <text x="252" y="177" text-anchor="middle" font-size="10.5" fill="#b45309">拿到主键 1 还得回表！</text>
+
+          <!-- Right: Clustered Index -->
+          <rect x="424" y="14" width="320" height="200" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+          <text x="584" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">① 聚簇索引 / 主键索引（按 org_id 建，唯一）</text>
+          <rect x="514" y="54" width="140" height="30" rx="5" fill="#d1fae5" stroke="#059669"/>
+          <text x="584" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#064e3b">1  |  2  |  3  |  4</text>
+          <rect x="444" y="114" width="280" height="78" rx="6" fill="#ffffff" stroke="#059669"/>
+          <text x="584" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">org_id = 1（叶子直接放整行完整数据！）</text>
+          <text x="584" y="159" text-anchor="middle" font-size="12" fill="#1e293b">org_code='ICBC', org_name='工商银行', city='北京'</text>
+          <text x="584" y="180" text-anchor="middle" font-size="11" fill="#047857">✓ 找到 city='北京'，查询结束！</text>
+
+          <!-- Back-to-table curved arrow -->
+          <path d="M 318 153 C 365 153, 375 153, 440 153" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6,3" marker-end="url(#arr-r)"/>
+          <rect x="342" y="118" width="76" height="24" rx="5" fill="#fef2f2" stroke="#dc2626"/>
+          <text x="380" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">回表查1次</text>
+        </svg>
+        <div class="svg-caption">图 4-2：执行 <code>SELECT city FROM orgs WHERE org_code = 'ICBC'</code> 时的“回表”全过程</div>
+      </div>
+
+      <ul>
+        <li><strong>聚簇索引（主键索引）</strong>：一张表<strong>只能有 1 个</strong>，叶子节点直接存<strong>整行完整数据</strong>（数据跟主键物理上聚在一起）。</li>
+        <li><strong>非聚簇索引（二级/普通索引）</strong>：可以建多个，叶子节点<strong>只存「索引列的值 + 主键值」</strong>。</li>
+        <li><strong>什么是回表？</strong> 如果你查 <code>SELECT city FROM orgs WHERE org_code='ICBC'</code>，先查左边二级索引拿到 <code>org_id=1</code>，但左边树里没有 <code>city</code>！所以必须拿着 <code>1</code> 再去右边主键树查一遍整行，查了 2 棵树 — 这叫<strong>回表</strong>。</li>
+        <li><strong>什么是覆盖索引（极速神技）？</strong> 如果你只查 <code>SELECT org_id, org_code FROM orgs WHERE org_code='ICBC'</code>，你要的列<strong>全都在左边二级索引里已经有了</strong>，根本不需要回表查右边树！这就叫<strong>覆盖索引</strong>。</li>
+      </ul>
+
+      <h3 id="l4-leftmost">4.3 联合索引「最左前缀原则」与索引失效 7 大雷区（★★★ 必考！）</h3>
+      <div class="box box-analogy">
+        <div class="box-title">💡 电话本类比秒懂「最左前缀原则」</div>
+        <p>假设建了一个 3 列联合索引 <code>INDEX idx_abc(a, b, c)</code>，就像一本先按<strong>姓（a）</strong>排、同姓再按<strong>名（b）</strong>排、同名再按<strong>年龄（c）</strong>排的电话本：</p>
+        <ul>
+          <li>只知道姓 <code>a</code> → 能翻目录查！</li>
+          <li>知道姓 <code>a</code> + 名 <code>b</code> → 能精准查！</li>
+          <li><strong>跳过姓 <code>a</code>，只知道名 <code>b</code></strong> → 整个电话本里的“伟”散落在张伟、李伟、王伟到处都是，目录彻底废了，只能从头到尾<strong>全表扫描</strong>！</li>
+          <li><strong>前面遇到范围查询（<code>&gt;</code>、<code>&lt;</code>）后，后面的列断开</strong> → 知道“姓张以后的所有姓（<code>a &gt; '张'</code>）”，这里面每个姓里的名字 <code>b</code> 不是全局有序的，所以 <code>b</code> 无法走索引！</li>
+        </ul>
+      </div>
+
+      <p><strong>实战判定表（假设已有联合索引 <code>(a, b, c)</code>，考试直接考这种判断！）</strong>：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>SQL 查询条件</th><th>哪些列走了索引？</th><th>原因解析</th></tr></thead>
+          <tbody>
+            <tr class="hl-row"><td><code>WHERE a = 1 AND b = 2 AND c = 3</code></td><td>a, b, c 全走</td><td>完美匹配最左前缀</td></tr>
+            <tr class="hl-row"><td><code>WHERE b = 2 AND a = 1</code></td><td>a, b 走索引</td><td>SQL 优化器会自动调整 <code>AND</code> 顺序为 <code>a=1 AND b=2</code>！</td></tr>
+            <tr class="warn-row"><td><code>WHERE b = 2 AND c = 3</code></td><td><strong>全部失效！</strong></td><td>缺少最左列 <code>a</code>，违反最左前缀原则</td></tr>
+            <tr><td><code>WHERE a = 1 AND c = 3</code></td><td>仅 a 走索引，c 不走</td><td>中间断了 <code>b</code>，只能用到 <code>a</code></td></tr>
+            <tr><td><code>WHERE a = 1 AND b &gt; 2 AND c = 3</code></td><td>a, b 走索引，<strong>c 不走</strong></td><td>遇到范围查询 <code>b &gt; 2</code>，其右侧列 <code>c</code> 索引失效</td></tr>
+            <tr class="warn-row"><td><code>WHERE a + 1 = 2</code> 或 <code>WHERE YEAR(dt)=2026</code></td><td><strong>全部失效！</strong></td><td>在索引列上做了运算或套用了函数！</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box box-exam">
+        <div class="box-title">🚫 索引失效 7 大高频雷区（选择题闭眼排除）</div>
+        <ol>
+          <li>违反<strong>最左前缀原则</strong>（跳过联合索引第一列）；</li>
+          <li>对索引列进行<strong>函数操作或四则运算</strong>（如 <code>LEFT(code, 2) = 'IC'</code>、<code>amount * 2 = 100</code>）；</li>
+          <li>模糊查询以通配符开头：<strong><code>LIKE '%银行'</code> 失效</strong>（但 <code>LIKE '工商%'</code> 前缀匹配可以走索引！）；</li>
+          <li><strong>隐式类型转换</strong>（如 <code>org_code</code> 是字符串，你却写了 <code>WHERE org_code = 123</code> 没加引号）；</li>
+          <li><code>OR</code> 连接的两个条件中，<strong>只要有一边没索引</strong>，整个索引就失效；</li>
+          <li>范围条件右侧的列失效；</li>
+          <li>使用 <code>!=</code> / <code>&lt;&gt;</code> / <code>NOT IN</code> 或该列重复值极多（如性别列，优化器觉得回表还不如全表扫）。</li>
+        </ol>
+      </div>
+
+      <!-- Lesson 4 Quiz -->
+      <div class="quiz-box">
+        <div class="quiz-box-title"><span>📝 第 4 课随堂自测（索引与 B+ 树）</span><span>4 题</span></div>
+        <div class="q-item" data-qid="l4q1" data-ans="C">
+          <div class="q-stem">1. MySQL InnoDB 选择 B+ 树而不是 B 树作为默认索引结构，最核心的优势不包括？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. B+ 树非叶子节点不存完整记录，单页可存更多索引键，树更矮、磁盘 I/O 更少</button>
+            <button class="q-opt" data-val="B">B. B+ 树叶子节点通过双向链表相连，极其适合范围查询与排序</button>
+            <button class="q-opt" data-val="C">C. B+ 树可以在根节点直接返回整行数据，比 B 树提前结束查找</button>
+            <button class="q-opt" data-val="D">D. B+ 树每次查找都要走到叶子节点，查询性能更稳定</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong>能在非叶子节点直接返回数据的是 <strong>B 树</strong>，B+ 树非叶子节点不存完整记录，每次查找都走到叶子节点（所以 C 说法错误）。</div>
+        </div>
+        <div class="q-item" data-qid="l4q2" data-ans="B">
+          <div class="q-stem">2. 表 <code>fx_trades</code> 在 <code>(org_id, currency, amount)</code> 上建了联合索引，下列哪条查询<strong>完全无法</strong>使用该联合索引？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. WHERE org_id = 1 AND amount = 500</button>
+            <button class="q-opt" data-val="B">B. WHERE currency = 'USD' AND amount &gt; 500</button>
+            <button class="q-opt" data-val="C">C. WHERE currency = 'USD' AND org_id = 1</button>
+            <button class="q-opt" data-val="D">D. WHERE org_id = 1</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>B 跳过了最左列 <code>org_id</code>，彻底违反最左前缀原则；A 至少 <code>org_id</code> 能走索引；C 优化器会自动重排为 <code>org_id=1 AND currency='USD'</code>，两列全走索引！</div>
+        </div>
+        <div class="q-item" data-qid="l4q3" data-ans="A">
+          <div class="q-stem">3. 表 <code>orgs</code> 主键为 <code>org_id</code>，普通索引为 <code>idx_code(org_code)</code>。以下哪条 SQL 属于“覆盖索引（无需回表）”？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. SELECT org_id, org_code FROM orgs WHERE org_code = 'ICBC';</button>
+            <button class="q-opt" data-val="B">B. SELECT * FROM orgs WHERE org_code = 'ICBC';</button>
+            <button class="q-opt" data-val="C">C. SELECT city FROM orgs WHERE org_code = 'ICBC';</button>
+            <button class="q-opt" data-val="D">D. SELECT org_name FROM orgs WHERE org_code LIKE '%BC';</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 A。</strong>InnoDB 二级索引的叶子节点保存了「索引列 <code>org_code</code> + 主键 <code>org_id</code>」，A 所需的列全部覆盖，无需回表；B/C 需要 <code>city/org_name</code> 必须回表；D <code>LIKE '%BC'</code> 直接索引失效。</div>
+        </div>
+        <div class="q-item" data-qid="l4q4" data-ans="D">
+          <div class="q-stem">4. 下列哪个条件会导致字符串索引列 <code>org_name</code> 的索引失效？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. WHERE org_name = '工商银行'</button>
+            <button class="q-opt" data-val="B">B. WHERE org_name LIKE '工商%'</button>
+            <button class="q-opt" data-val="C">C. WHERE org_name IN ('工商银行', '中国银行')</button>
+            <button class="q-opt" data-val="D">D. WHERE org_name LIKE '%银行'</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 D。</strong>前导百分号 <code>LIKE '%银行'</code> 无法确定首字符区间，B+ 树无法定位，导致索引失效全表扫描；而 <code>LIKE '工商%'</code> 前缀确定，可以走索引。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== LESSON 5 ======================== -->
+    <section class="lesson" id="lesson-5">
+      <div class="lesson-header">
+        <div>
+          <h2>第 5 课：事务、ACID、并发异常与 MVCC（金融数据库灵魂！）</h2>
+          <span class="lesson-time">⏱ 预计耗时 40 分钟 · 考频：2027 考纲明确必考中的王中王！</span>
+        </div>
+        <button class="done-btn" data-lesson="lesson-5" onclick="toggleLesson('lesson-5')">标记学完</button>
+      </div>
+
+      <h3 id="l5-acid">5.1 一场银行转账，1 分钟彻底理解「事务与 ACID」</h3>
+      <p><strong>什么是事务（Transaction）？</strong> 把多条 SQL 打包成一个<strong>“同生共死的不可分割工作单元”</strong>。最经典场景：<strong>A 账户向 B 账户转账 1000 元</strong>（包含 2 步：① A 扣 1000；② B 加 1000）。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>特性</th><th>英文与口诀</th><th>大白话（拿 A 转 B 1000 元举例）</th><th>数据库底层靠什么实现？（必考！）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A 原子性</strong></td><td>Atomicity<br>（全成或全败）</td><td>刚扣完 A 的 1000 元突然服务器断电了，不能让钱凭空消失！重启后必须把 A 扣掉的 1000 <strong>自动退回（回滚 ROLLBACK）</strong>，就像没转过一样。</td><td><strong>Undo Log（回滚日志）</strong><br>记录修改前的旧值，出错就倒带恢复</td></tr>
+            <tr><td><strong>C 一致性</strong></td><td>Consistency<br>（守恒合规）</td><td>转账前 A+B 总金额 = 5000，转账后 A+B 总金额依然必须 = 5000，且余额不能变负数。</td><td>A、I、D 共同保障的<strong>最终业务目标</strong> + 完整性约束</td></tr>
+            <tr><td><strong>I 隔离性</strong></td><td>Isolation<br>（互不干扰）</td><td>A 正在给 B 转账还没完成时，C 也同时来查余额或给 A 转钱，两个事务并发执行不能互相把账算串了！</td><td><strong>锁机制（Lock）+ MVCC（多版本并发控制）</strong></td></tr>
+            <tr><td><strong>D 持久性</strong></td><td>Durability<br>（落袋为安）</td><td>一旦银行告诉你“转账成功（COMMIT）”，哪怕下一秒机房拔电源停电，这笔转账也<strong>永久生效绝不丢失</strong>！</td><td><strong>Redo Log（重做日志）+ WAL 预写机制</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="l5-anomaly">5.2 并发执行时的三大“闹鬼”现象（交互式时间轴演示！）</h3>
+      <p>当两个事务（T1 和 T2）同时操作同一张账户表时，如果隔离管得太松，就会闹出三种著名的 Bug：<strong>脏读、不可重复读、幻读</strong>。很多人背十遍都分不清，点击下面 3 个按钮看并排时间轴，<strong>10 秒钟终身不忘！</strong></p>
+
+      <!-- Interactive Concurrency Anomaly Widget -->
+      <div class="widget" id="anomaly-widget">
+        <div class="widget-head">
+          <div class="widget-title">🎬 交互式并发异常时间轴（点按钮看 T1 和 T2 怎么把账搞乱）</div>
+          <div class="tab-group">
+            <button class="tab-btn active" data-anom="dirty">1. 脏读（Dirty Read）</button>
+            <button class="tab-btn" data-anom="nonrep">2. 不可重复读（Non-Repeatable）</button>
+            <button class="tab-btn" data-anom="phantom">3. 幻读（Phantom Read）</button>
+          </div>
+        </div>
+        <div id="anom-summary" class="box box-exam" style="margin:8px 0 12px"></div>
+        <div class="table-wrap" style="margin:0"><table id="anom-table"></table></div>
+      </div>
+
+      <div class="box box-good">
+        <div class="box-title">🧠 3 秒区分「不可重复读」和「幻读」（考题最爱坑！）</div>
+        <ul>
+          <li><strong>不可重复读</strong>：针对<strong>同一行记录的“值变了”</strong>（别人做了 <strong><code>UPDATE</code> / <code>DELETE</code></strong> 并提交）。</li>
+          <li><strong>幻读</strong>：针对<strong>某个范围查询的“行数变多了”</strong>（别人 <strong><code>INSERT</code></strong> 了新行并提交，凭空多出幻影行！）。</li>
+        </ul>
+      </div>
+
+      <h3 id="l5-mvcc">5.3 四大隔离级别、MVCC 与三大日志（★★★ 必背满分表！）</h3>
+
+      <h4>1. SQL 标准四大隔离级别（从松到严，性能从高到低）</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>隔离级别</th><th>脏读</th><th>不可重复读</th><th>幻读</th><th>记住谁默认用它！</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. 读未提交（RU）</strong><br>Read Uncommitted</td><td style="color:var(--crimson);font-weight:700">✗ 会发生</td><td style="color:var(--crimson);font-weight:700">✗ 会发生</td><td style="color:var(--crimson);font-weight:700">✗ 会发生</td><td>管得最松，几乎不用</td></tr>
+            <tr><td><strong>2. 读已提交（RC）</strong><br>Read Committed</td><td style="color:var(--emerald);font-weight:700">✓ 解决</td><td style="color:var(--crimson);font-weight:700">✗ 会发生</td><td style="color:var(--crimson);font-weight:700">✗ 会发生</td><td><strong>Oracle、PostgreSQL、SQL Server 默认</strong></td></tr>
+            <tr class="hl-row"><td><strong>3. 可重复读（RR）</strong><br>Repeatable Read</td><td style="color:var(--emerald);font-weight:700">✓ 解决</td><td style="color:var(--emerald);font-weight:700">✓ 解决</td><td>理论会发生<br><strong>(MySQL InnoDB 基本解决)</strong></td><td><strong>MySQL（InnoDB）默认！</strong></td></tr>
+            <tr><td><strong>4. 串行化（Serializable）</strong></td><td style="color:var(--emerald);font-weight:700">✓ 解决</td><td style="color:var(--emerald);font-weight:700">✓ 解决</td><td style="color:var(--emerald);font-weight:700">✓ 解决</td><td>强制排队一个一个来，最安全但并发极差</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>2. 大白话秒懂：MVCC（多版本并发控制）+ 临键锁</h4>
+      <p>如果为了隔离性，A 写数据的时候不准 B 读、B 读的时候不准 A 写，那银行系统直接卡死！怎么做到<strong>“读不阻塞写，写不阻塞读”</strong>呢？MySQL 发明了 <strong>MVCC</strong>：</p>
+      <div class="box box-analogy">
+        <div class="box-title">📸 生活类比：MVCC =「历史版本时光链（Undo Log）」+「拍照留底（ReadView）」</div>
+        <ol>
+          <li>每次有人修改一行余额（比如从 1000 改成 800），InnoDB <strong>不会直接抹掉旧数据</strong>，而是把旧值 1000 存在 <strong>Undo Log 历史链表</strong>里，并记下是谁改的（隐藏列 <code>trx_id</code> + 回滚指针 <code>roll_pointer</code>）。</li>
+          <li>当你发起普通查询（<strong>快照读</strong>，普通 <code>SELECT</code>）时，数据库会拍一张“当前哪些事务还没提交”的快照名单（叫 <strong>ReadView</strong>）。如果你发现最新版本是还没提交的事务写的，就顺着 Undo Log 链表往回翻，<strong>读你可见的历史老版本</strong>！完全不用等对方解锁！</li>
+          <li><strong>RC 和 RR 在 MVCC 里的唯一区别（神级考点！）</strong>：
+            <ul>
+              <li><strong>RC（读已提交）</strong>：事务里<strong>每一次 SELECT</strong> 都重新拍一张新照片（新 ReadView）→ 所以对方提交后，你第二次查就能看到新值（发生不可重复读）；</li>
+              <li><strong>RR（可重复读）</strong>：仅在<strong>第一次 SELECT 时拍 1 张照片</strong>，整个事务期间一直复用这张老照片 → 所以无论对方怎么改怎么提交，你查出来的永远一样（实现可重复读）！</li>
+            </ul>
+          </li>
+          <li><strong>MySQL 在 RR 级别怎么防幻读？</strong> 对普通 <code>SELECT</code> 靠 MVCC 固定快照；对加锁读/修改（<code>SELECT ... FOR UPDATE</code> / <code>UPDATE</code> / <code>DELETE</code>，叫<strong>当前读</strong>），InnoDB 使用<strong>临键锁（Next-Key Lock = 记录锁 + 间隙锁 Gap Lock）</strong>，把记录和它旁边的空隙全锁住，不准别人在这个范围里 <code>INSERT</code> 新行！</li>
+        </ol>
+      </div>
+
+      <h4>3. 三大日志（Redo / Undo / Binlog）与 WAL 预写日志</h4>
+      <div class="box box-analogy">
+        <div class="box-title">📒 掌柜记账类比：为什么不能直接改磁盘数据页，要先写 Redo Log（WAL）？</div>
+        <p>想象酒馆掌柜记赊账：大账本（磁盘数据页）太厚，每次客人赊账都去翻几百页找到那一页随机写，太慢了！于是掌柜在柜台放了块<strong>粉笔小黑板（Redo Log）</strong>，客人一赊账立刻在黑板末尾<strong>顺序写一行（Write-Ahead Logging 预写日志，顺序写极快！）</strong>，等晚上打烊空闲时再慢慢把黑板抄回大账本。万一中途停电内存丢了，重启看看黑板就能把账补回来！</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>日志名称</th><th>所属层级</th><th>核心作用（一句话必背）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Undo Log（回滚日志）</strong></td><td>InnoDB 引擎层</td><td>记修改前的旧值 → 保证 <strong>A 原子性（回滚）</strong> + 支撑 <strong>MVCC 历史版本链</strong></td></tr>
+            <tr><td><strong>Redo Log（重做日志）</strong></td><td>InnoDB 引擎层</td><td>WAL 顺序追加物理页修改 → 保证 <strong>D 持久性（宕机崩溃恢复不丢钱）</strong></td></tr>
+            <tr><td><strong>Binlog（归档日志）</strong></td><td>MySQL Server 层</td><td>逻辑记录所有写操作 → 用于<strong>主从复制（同步给从库）</strong>和数据定时备份恢复；靠<strong>两阶段提交（2PC）</strong>保持 Redo 与 Binlog 一致</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>顺带记 1 个锁考点</strong>：<strong>两段锁协议（2PL）</strong>把事务分“只加锁不解锁”和“只解锁不加锁”两阶段，能保证并发调度等价于串行（可串行化），但<strong>不能避免死锁</strong>（死锁靠超时回滚或等待图死锁检测解除）。</p>
+
+      <!-- Lesson 5 Quiz -->
+      <div class="quiz-box">
+        <div class="quiz-box-title"><span>📝 第 5 课随堂自测（事务 ACID 与并发控制）</span><span>4 题</span></div>
+        <div class="q-item" data-qid="l5q1" data-ans="A">
+          <div class="q-stem">1. 事务 T1 更新了一行数据但尚未提交，事务 T2 读取到了这个未提交的值，随后 T1 发生异常回滚。这种并发问题称为？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 脏读</button>
+            <button class="q-opt" data-val="B">B. 不可重复读</button>
+            <button class="q-opt" data-val="C">C. 幻读</button>
+            <button class="q-opt" data-val="D">D. 丢失更新</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 A。</strong>读到了别人<strong>未提交</strong>的中间数据（后来还可能回滚作废），就是最典型的<strong>脏读</strong>。</div>
+        </div>
+        <div class="q-item" data-qid="l5q2" data-ans="C">
+          <div class="q-stem">2. 事务 T1 两次执行 <code>SELECT COUNT(*) FROM fx_trades WHERE amount &gt; 500</code>，第一次返回 3，期间 T2 <strong>新插入（INSERT）</strong>了一条 <code>amount = 800</code> 的记录并提交，T1 第二次查询返回 4。这种现象称为？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 脏读</button>
+            <button class="q-opt" data-val="B">B. 不可重复读</button>
+            <button class="q-opt" data-val="C">C. 幻读</button>
+            <button class="q-opt" data-val="D">D. 死锁</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong>因其他事务 <strong>INSERT 新行并提交</strong>导致同一范围查询结果行数增多，这就是<strong>幻读</strong>。</div>
+        </div>
+        <div class="q-item" data-qid="l5q3" data-ans="B">
+          <div class="q-stem">3. MySQL（InnoDB）默认隔离级别是什么？它分别依靠哪两个核心日志保证事务的“原子性”和“持久性”？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 读已提交（RC）；Redo Log 原子性、Undo Log 持久性</button>
+            <button class="q-opt" data-val="B">B. 可重复读（RR）；Undo Log 原子性、Redo Log 持久性</button>
+            <button class="q-opt" data-val="C">C. 可重复读（RR）；Binlog 原子性、Undo Log 持久性</button>
+            <button class="q-opt" data-val="D">D. 串行化（Serializable）；Undo Log 原子性、Redo Log 持久性</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>MySQL 默认 <strong>RR（可重复读）</strong>；<strong>Undo（撤销）保原子性</strong>，<strong>Redo（重做）保持久性</strong>（记英文词义绝对不会记反！）。</div>
+        </div>
+        <div class="q-item" data-qid="l5q4" data-ans="D">
+          <div class="q-stem">4. 关于两段锁协议（2PL）和 InnoDB 并发机制，下列说法正确的是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 遵循两段锁协议一定不会发生死锁</button>
+            <button class="q-opt" data-val="B">B. MVCC 使得写操作之间也完全不需要加锁</button>
+            <button class="q-opt" data-val="C">C. Oracle 默认隔离级别是可重复读（RR）</button>
+            <button class="q-opt" data-val="D">D. InnoDB 在 RR 级别下通过 MVCC 配合临键锁（记录锁+间隙锁）基本解决了幻读</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 D。</strong>2PL 保证可串行化但<strong>不能防死锁</strong>（A错）；MVCC 解决的是读写不互斥，写-写依然要加行锁（B错）；Oracle 默认是 RC（C错）。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== LESSON 6 ======================== -->
+    <section class="lesson" id="lesson-6">
+      <div class="lesson-header">
+        <div>
+          <h2>第 6 课：数据库高可用扩展与 Redis 缓存（加分必拿！）</h2>
+          <span class="lesson-time">⏱ 预计耗时 20 分钟 · 考频：金融系统架构客/主观题常客</span>
+        </div>
+        <button class="done-btn" data-lesson="lesson-6" onclick="toggleLesson('lesson-6')">标记学完</button>
+      </div>
+
+      <h3 id="l6-scale">6.1 一台数据库扛不住怎么办？两大扩展套路</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>套路一：主从复制 + 读写分离（扛“读多写少”）</h4>
+          <ul>
+            <li>部署 1 台<strong>主库（Master）</strong>专门负责写（INSERT/UPDATE/DELETE），多台<strong>从库（Slave）</strong>通过同步主库的 <strong>Binlog</strong> 复制数据，专门负责读（SELECT）。</li>
+            <li><strong>高频坑点：主从同步延迟</strong>！刚转完账立刻去从库查余额，可能还没同步过去查到旧余额。解决：核心金融强一致查询（如查余额/核对交易）<strong>强制走主库读</strong>！</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>套路二：分库分表（扛“海量数据与高并发写”）</h4>
+          <ul>
+            <li><strong>垂直拆分（竖着切列/业务）</strong>：把用户库、交易库、行情库拆成独立数据库；或把大表里不常用的大文本列拆成扩展表。</li>
+            <li><strong>水平拆分（横着切行）</strong>：单张流水表存了 5 亿行太慢，按 <code>org_id % 16</code>（哈希）或按月份（范围，如 <code>fx_trades_202612</code>）切成多张结构相同的子表，分散到多台服务器。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 id="l6-redis">6.2 Redis 缓存与「穿透 / 击穿 / 雪崩」漫画级秒记</h3>
+      <p><strong>Redis 是什么？</strong> 把最热的数据直接放在<strong>内存</strong>里的超高速键值对（Key-Value）数据库（单机轻松 10 万 QPS，比 MySQL 硬盘快几十倍）。</p>
+      <ul>
+        <li><strong>5 大基本数据类型</strong>：<code>String</code>（字符串/计数器/分布式锁）、<code>Hash</code>（对象属性）、<code>List</code>（列表/队列）、<code>Set</code>（去重集合）、<code>ZSet</code>（有序集合，底层<strong>跳表 SkipList</strong>，适合排行榜和延迟队列）。</li>
+        <li><strong>两种持久化（防重启内存清空）</strong>：
+          <ul>
+            <li><strong>RDB</strong>：隔几分钟拍一张完整内存快照存盘 → <strong>文件小、恢复极快</strong>，但宕机会丢最后一次快照之后几分钟的数据；</li>
+            <li><strong>AOF</strong>：每条写命令都追加记日志 → <strong>数据最全（最多丢 1 秒）</strong>，但文件大、恢复慢；</li>
+            <li>生产环境一般开 <strong>RDB + AOF 混合持久化</strong>。</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4>缓存三大经典事故对比（用“网红餐厅点菜”一眼秒杀！）</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>事故名称</th><th>餐厅点菜比喻（本质原因）</th><th>后果</th><th>标准解决方案（必背！）</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>缓存穿透</strong></td>
+              <td>恶意黑客专点菜单上<strong>根本不存在</strong>的菜（如 <code>id = -999</code>），服务员（Redis）没有，只能冲进厨房（DB）找，厨房也没有！</td>
+              <td>每次请求都穿透缓存直打 DB</td>
+              <td>① <strong>布隆过滤器（Bloom Filter）</strong>挡在最前面，不存在的 Key 直接拒掉；<br>② <strong>缓存空对象</strong>（给不存在的 Key 设短 TTL 空值）+ 参数校验</td>
+            </tr>
+            <tr>
+              <td><strong>缓存击穿</strong></td>
+              <td><strong>唯一一道爆款招牌菜（单个热点 Key）</strong>刚好到期失效，瞬间 10 万人同时冲进厨房重做这道菜！</td>
+              <td>单热点高并发瞬间打垮 DB</td>
+              <td>① <strong>热点 Key 永不过期</strong>（后台异步续期更新）；<br>② <strong>加互斥锁（分布式锁）</strong>：只放 1 个人进 DB 查并写回缓存，其他人等一等读缓存</td>
+            </tr>
+            <tr>
+              <td><strong>缓存雪崩</strong></td>
+              <td><strong>整个菜单成千上万道菜在同一秒集体过期</strong>，或者 <strong>Redis 整个停电宕机</strong>，全部客人涌进厨房！</td>
+              <td>全站流量雪崩压垮 DB</td>
+              <td>① <strong>过期时间加随机值</strong>（打散过期时间）；<br>② <strong>Redis 高可用集群</strong>（哨兵 / Cluster）；<br>③ <strong>接口限流、熔断、降级</strong>兜底</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>缓存与数据库一致性主流做法（Cache-Aside 旁路缓存）</strong>：读时先查缓存，未命中再查库回填缓存；写时<strong>先更新数据库，再删除缓存</strong>（而不是直接改缓存，防止并发乱序覆盖脏数据）。</p>
+    </section>
+
+    <!-- ======================== FINAL EXAM ======================== -->
+    <section class="lesson" id="final-exam">
+      <div class="lesson-header" style="border-left-color:var(--emerald)">
+        <div>
+          <h2>🎯 压轴：10 题央行计算机岗·数据库仿真通关测验</h2>
+          <span class="lesson-time">⏱ 建议 10 分钟独立做完 · 目标答对 ≥ 8 题即宣告数据库通关！</span>
+        </div>
+        <button class="done-btn" type="button" onclick="resetFinalExam()">🔄 重做本测验</button>
+      </div>
+
+      <div class="box box-good" id="exam-score-bar">
+        <strong>当前测验进度：</strong>已答 <span id="fe-done">0</span> / 10 题 · 答对 <span id="fe-right">0</span> 题（答完自动出通关评定）
+      </div>
+
+      <div class="quiz-box" style="margin-top:12px">
+        <div class="q-item final-q" data-qid="fe1" data-ans="C">
+          <div class="q-stem">1. （SQL 执行顺序）在包含 <code>WHERE</code>、<code>GROUP BY</code>、<code>HAVING</code>、<code>ORDER BY</code>、<code>SELECT</code> 的查询语句中，数据库逻辑执行的先后顺序是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. SELECT → WHERE → GROUP BY → HAVING → ORDER BY</button>
+            <button class="q-opt" data-val="B">B. WHERE → SELECT → GROUP BY → HAVING → ORDER BY</button>
+            <button class="q-opt" data-val="C">C. WHERE → GROUP BY → HAVING → SELECT → ORDER BY</button>
+            <button class="q-opt" data-val="D">D. GROUP BY → WHERE → HAVING → SELECT → ORDER BY</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong>牢记顺序：<code>FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT</code>。</div>
+        </div>
+
+        <div class="q-item final-q" data-qid="fe2" data-ans="B">
+          <div class="q-stem">2. （范式判断）银行账户流水表 <code>R(流水号, 客户号, 客户姓名, 交易金额)</code>，主键为 <code>流水号</code>，存在 <code>流水号 → 客户号</code>、<code>客户号 → 客户姓名</code>。该表最高满足？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 1NF</button>
+            <button class="q-opt" data-val="B">B. 2NF</button>
+            <button class="q-opt" data-val="C">C. 3NF</button>
+            <button class="q-opt" data-val="D">D. BCNF</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>单主键 <code>流水号</code> 天然满足 2NF；但 <code>流水号 → 客户号 → 客户姓名</code> 构成非主属性对主键的<strong>传递依赖</strong>，违反 3NF，故最高 2NF。</div>
+        </div>
+
+        <div class="q-item final-q" data-qid="fe3" data-ans="D">
+          <div class="q-stem">3. （JOIN 查询）左表 <code>orgs</code> 有 4 家机构（1,2,3,4），右表 <code>fx_trades</code> 只有 1、2 号机构的成交记录。执行 <code>SELECT o.org_id, t.trade_id FROM orgs o LEFT JOIN fx_trades t ON o.org_id = t.org_id WHERE t.trade_id IS NULL;</code> 的含义是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 查询所有成交记录</button>
+            <button class="q-opt" data-val="B">B. 查询 1、2 号机构的成交记录</button>
+            <button class="q-opt" data-val="C">C. 查询语法报错</button>
+            <button class="q-opt" data-val="D">D. 查询没有任何成交记录的机构（3、4 号机构）</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 D。</strong><code>LEFT JOIN</code> 保留左表全部机构，没有成交的 3、4 号机构右表字段会被补 <code>NULL</code>，再用 <code>WHERE t.trade_id IS NULL</code> 恰好精准筛出无成交机构！</div>
+        </div>
+
+        <div class="q-item final-q" data-qid="fe4" data-ans="A">
+          <div class="q-stem">4. （窗口函数）某币种 4 笔成交额依次为 <code>1000, 800, 800, 500</code>，分别使用 <code>RANK()</code> 和 <code>DENSE_RANK()</code> 降序排名，4 笔的排名分别是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. RANK: (1, 2, 2, 4)；DENSE_RANK: (1, 2, 2, 3)</button>
+            <button class="q-opt" data-val="B">B. RANK: (1, 2, 2, 3)；DENSE_RANK: (1, 2, 2, 4)</button>
+            <button class="q-opt" data-val="C">C. RANK: (1, 2, 3, 4)；DENSE_RANK: (1, 2, 2, 3)</button>
+            <button class="q-opt" data-val="D">D. 两者完全相同，均为 (1, 2, 2, 4)</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 A。</strong><code>RANK</code> 并列后跳号（1,2,2,4）；<code>DENSE_RANK</code>（密集排名）并列不跳号（1,2,2,3）；<code>ROW_NUMBER</code> 不并列（1,2,3,4）。</div>
+        </div>
+
+        <div class="q-item final-q" data-qid="fe5" data-ans="C">
+          <div class="q-stem">5. （联合索引）表建有联合索引 <code>idx(a, b, c)</code>，执行 <code>SELECT * FROM t WHERE a = 10 AND b &gt; 20 AND c = 30;</code> 时，索引实际生效的列通常是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 仅 a</button>
+            <button class="q-opt" data-val="B">B. a, b, c 全生效</button>
+            <button class="q-opt" data-val="C">C. a 和 b 生效，c 无法使用索引定位</button>
+            <button class="q-opt" data-val="D">D. 全部失效</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong>按最左前缀原则，<code>a=10</code> 等值匹配，<code>b&gt;20</code> 范围查询仍可用索引，但范围查询右侧的 <code>c</code> 失去全局有序性，无法继续用索引定位。</div>
+        </div>
+
+        <div class="q-item final-q" data-qid="fe6" data-ans="B">
+          <div class="q-stem">6. （事务 ACID）银行转账事务提交成功后，数据库服务器突然断电，重启后该笔转账依然有效不丢失。这体现了事务的哪项特性？由什么日志保障？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 原子性；Undo Log</button>
+            <button class="q-opt" data-val="B">B. 持久性；Redo Log</button>
+            <button class="q-opt" data-val="C">C. 隔离性；Binlog</button>
+            <button class="q-opt" data-val="D">D. 一致性；慢查询日志</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>提交后宕机不丢失 = <strong>持久性（Durability）</strong>，底层靠 <strong>Redo Log（WAL 预写日志）</strong>保障。</div>
+        </div>
+
+        <div class="q-item final-q" data-qid="fe7" data-ans="D">
+          <div class="q-stem">7. （隔离级别）以下哪个隔离级别<strong>只能解决脏读</strong>，但仍会出现不可重复读和幻读（也是 Oracle 和 PostgreSQL 的默认级别）？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 读未提交（RU）</button>
+            <button class="q-opt" data-val="B">B. 可重复读（RR）</button>
+            <button class="q-opt" data-val="C">C. 串行化（Serializable）</button>
+            <button class="q-opt" data-val="D">D. 读已提交（RC）</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 D。</strong>RC（Read Committed）保证只读已提交的数据，所以彻底消灭脏读，但同一事务内两次读仍可能看到对方新提交的修改（不可重复读）或新插入行（幻读）。</div>
+        </div>
+
+        <div class="q-item final-q" data-qid="fe8" data-ans="A">
+          <div class="q-stem">8. （MVCC 机制）在 MySQL InnoDB 中，读已提交（RC）和可重复读（RR）实现快照读的核心差异在于？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. RC 在每次普通 SELECT 时重新生成 ReadView，而 RR 仅在第一次 SELECT 时生成并全程复用</button>
+            <button class="q-opt" data-val="B">B. RC 使用 Redo Log，RR 使用 Undo Log</button>
+            <button class="q-opt" data-val="C">C. RC 给整张表加表锁，RR 加行锁</button>
+            <button class="q-opt" data-val="D">D. RC 禁用索引，RR 强制走索引</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 A。</strong>这就是面试和笔试都超爱考的 MVCC 精髓：RC 每次查拍新快照，RR 只拍一次用到事务结束！</div>
+        </div>
+
+        <div class="q-item final-q" data-qid="fe9" data-ans="C">
+          <div class="q-stem">9. （缓存架构）黑客用脚本高频请求大量数据库中<strong>根本不存在的虚假订单号</strong>，导致请求绕过 Redis 全部直击底层数据库。这种现象叫什么？首选什么方案拦截？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 缓存雪崩；过期时间加随机抖动</button>
+            <button class="q-opt" data-val="B">B. 缓存击穿；热点 Key 永不过期</button>
+            <button class="q-opt" data-val="C">C. 缓存穿透；布隆过滤器（Bloom Filter）+ 缓存空值</button>
+            <button class="q-opt" data-val="D">D. 主从延迟；强制读写分离</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong>专查“根本不存在的数据”直穿透到 DB = <strong>缓存穿透</strong>，用<strong>布隆过滤器</strong>拦截非法 Key + 缓存空值解决。</div>
+        </div>
+
+        <div class="q-item final-q" data-qid="fe10" data-ans="B">
+          <div class="q-stem">10. （关系代数）某交易系统要查询“参与了<strong>全部</strong>外汇币种交易的银行机构”，在关系代数中应使用哪种核心运算？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 投影运算（π）</button>
+            <button class="q-opt" data-val="B">B. 除运算（÷）</button>
+            <button class="q-opt" data-val="C">C. 差运算（−）</button>
+            <button class="q-opt" data-val="D">D. 笛卡尔积（×）</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>考场秒杀信号：只要题干问“选修了<strong>全部</strong>课程 / 参与了<strong>所有</strong>币种”，关系代数必选<strong>除运算（÷）</strong>！</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<button id="back-top" type="button" title="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const KEY_LESSONS = "pboc_db_lessons_v1";
+const KEY_QUIZ = "pboc_db_quiz_v1";
+const KEY_THEME = "pboc2027_theme_v1";
+const KEY_SIZE = "pboc2027_size_v1";
+
+function loadObj(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }
+function saveObj(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+
+// 1. Lesson completion state
+const lessonDone = loadObj(KEY_LESSONS);
+function syncLessonUI() {
+  const btns = document.querySelectorAll(".done-btn[data-lesson]");
+  let cnt = 0;
+  btns.forEach(b => {
+    const id = b.dataset.lesson;
+    const ok = !!lessonDone[id];
+    b.classList.toggle("is-done", ok);
+    b.textContent = ok ? "✓ 已学完" : "标记学完";
+    const nav = document.querySelector(`.toc-item[data-lesson="${id}"]`);
+    if (nav) {
+      nav.classList.toggle("done", ok);
+      const badge = nav.querySelector(".toc-badge");
+      if (badge) {
+        if (!badge.dataset.orig) badge.dataset.orig = badge.textContent;
+        badge.textContent = ok ? "✓ 已完成" : badge.dataset.orig;
+      }
+    }
+    if (ok) cnt++;
+  });
+  document.getElementById("lesson-chip").textContent = `📚 课程进度 ${cnt}/${btns.length} 课`;
+}
+window.toggleLesson = function(id) {
+  lessonDone[id] = !lessonDone[id];
+  saveObj(KEY_LESSONS, lessonDone);
+  syncLessonUI();
+};
+syncLessonUI();
+
+// 2. Interactive SQL JOIN Explorer
+const joinData = {
+  inner: {
+    sql: `<pre><span class="kw">SELECT</span> o.org_id, o.org_name, t.trade_id, t.amount
+<span class="kw">FROM</span> orgs o
+<span class="kw">INNER JOIN</span> trades_mini t <span class="kw">ON</span> o.org_id = t.org_id;</pre>`,
+    desc: "<strong>INNER JOIN（内连接，只留“两情相悦”）</strong>：只输出左右两表都能按 <code>org_id</code> 配对成功的行！没有交易的 3号/4号机构、以及找不到机构的 T99(org_id=9) 全部被丢弃。",
+    leftMatch: ["1", "2"],
+    rightMatch: ["1", "2"],
+    rows: [
+      ["1", "工商银行", "T01", "500", "hl-row"],
+      ["2", "中国银行", "T03", "800", "hl-row"]
+    ]
+  },
+  left: {
+    sql: `<pre><span class="kw">SELECT</span> o.org_id, o.org_name, t.trade_id, t.amount
+<span class="kw">FROM</span> orgs o
+<span class="kw">LEFT JOIN</span> trades_mini t <span class="kw">ON</span> o.org_id = t.org_id;</pre>`,
+    desc: "<strong>LEFT JOIN（左外连接，左表老大一个不落！）</strong>：左表 <code>orgs</code> 的 4 家机构<strong>全部保留</strong>，右边配不上的 3号交行、4号招行，其右表列自动补 <span class='null-val'>NULL</span>！",
+    leftMatch: ["1", "2", "3", "4"],
+    rightMatch: ["1", "2"],
+    rows: [
+      ["1", "工商银行", "T01", "500", "hl-row"],
+      ["2", "中国银行", "T03", "800", "hl-row"],
+      ["3", "交通银行", '<span class="null-val">NULL</span>', '<span class="null-val">NULL</span>', "warn-row"],
+      ["4", "招商银行", '<span class="null-val">NULL</span>', '<span class="null-val">NULL</span>', "warn-row"]
+    ]
+  },
+  right: {
+    sql: `<pre><span class="kw">SELECT</span> o.org_id, o.org_name, t.trade_id, t.amount
+<span class="kw">FROM</span> orgs o
+<span class="kw">RIGHT JOIN</span> trades_mini t <span class="kw">ON</span> o.org_id = t.org_id;</pre>`,
+    desc: "<strong>RIGHT JOIN（右外连接，右表全部保留）</strong>：右表 <code>trades_mini</code> 的 3 笔交易全留，左表找不到的 9号机构，其左表列自动补 <span class='null-val'>NULL</span>。",
+    leftMatch: ["1", "2"],
+    rightMatch: ["1", "2", "9"],
+    rows: [
+      ["1", "工商银行", "T01", "500", "hl-row"],
+      ["2", "中国银行", "T03", "800", "hl-row"],
+      ['<span class="null-val">NULL</span>', '<span class="null-val">NULL</span>', "T99", "100", "warn-row"]
+    ]
+  },
+  notx: {
+    sql: `<pre><span class="kw">SELECT</span> o.org_id, o.org_name
+<span class="kw">FROM</span> orgs o
+<span class="kw">LEFT JOIN</span> trades_mini t <span class="kw">ON</span> o.org_id = t.org_id
+<span class="kw">WHERE</span> t.trade_id <span class="kw">IS NULL</span>;   <span class="com">-- 经典高频考题套路！</span></pre>`,
+    desc: "<strong>超高频经典考题「查没有下过单/没有交易的机构」</strong>：先 <code>LEFT JOIN</code> 保留全部机构，再靠 <code>WHERE 右表主键 IS NULL</code> 精准抓出右边全空的那几行！",
+    leftMatch: ["3", "4"],
+    rightMatch: [],
+    rows: [
+      ["3", "交通银行", '<span class="null-val">NULL</span>', '<span class="null-val">NULL</span>', "hl-row"],
+      ["4", "招商银行", '<span class="null-val">NULL</span>', '<span class="null-val">NULL</span>', "hl-row"]
+    ]
+  }
+};
+
+function renderJoin(mode) {
+  const d = joinData[mode];
+  document.getElementById("join-sql").innerHTML = `<div class="sql-head"><span>实时演示 SQL</span></div>${d.sql}`;
+  document.getElementById("join-desc").innerHTML = d.desc;
+  document.querySelectorAll("#join-left-tbl tbody tr").forEach(tr => {
+    const k = tr.dataset.k;
+    tr.className = d.leftMatch.includes(k) ? "hl-row" : "dim-row";
+  });
+  document.querySelectorAll("#join-right-tbl tbody tr").forEach(tr => {
+    const k = tr.dataset.k;
+    tr.className = d.rightMatch.includes(k) ? "hl-row" : "dim-row";
+  });
+  let html = "<thead><tr><th>o.org_id</th><th>o.org_name</th><th>t.trade_id</th><th>t.amount</th></tr></thead><tbody>";
+  d.rows.forEach(r => {
+    html += `<tr class="${r[4]}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`;
+  });
+  html += "</tbody>";
+  document.getElementById("join-res-tbl").innerHTML = html;
+}
+document.querySelectorAll("#join-widget .tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#join-widget .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderJoin(btn.dataset.join);
+  });
+});
+renderJoin("inner");
+
+// 3. Interactive Concurrency Anomaly Timeline
+const anomData = {
+  dirty: {
+    summary: "<strong>💀 脏读（Dirty Read）</strong>：事务 T2 读到了事务 T1 <strong>尚未提交</strong>的修改；随后 T1 出错回滚，T2 拿着假余额做了错误决策！<br><strong>解决最低级别：</strong>读已提交（RC）及以上。",
+    steps: [
+      ["T1 时刻", "开始事务，查 A 账户余额 = <strong>1000</strong>", "（等待）", ""],
+      ["T2 时刻", "执行 <code>UPDATE</code> 把 A 余额改为 <strong>2000</strong>（<strong>尚未 COMMIT！</strong>）", "（等待）", ""],
+      ["T3 时刻", "（继续处理后续步骤…）", "开始事务，查 A 余额 → 竟然读到了 <strong>2000</strong>！以为有钱，立刻放行大额买汇！", "warn-row"],
+      ["T4 时刻", "发生异常，执行 <strong>ROLLBACK 回滚</strong>！A 余额恢复成 1000！", "💥 惨剧：T2 刚才读的 2000 根本是脏数据，账户直接透支资损！", "warn-row"]
+    ]
+  },
+  nonrep: {
+    summary: "<strong>🔄 不可重复读（Non-Repeatable Read）</strong>：T2 在同一个事务里前后两次读<strong>同一行</strong>，中间因为 T1 <strong>修改（UPDATE）并提交了</strong>，导致 T2 两次读出不一样的值！<br><strong>解决最低级别：</strong>可重复读（RR）及以上。",
+    steps: [
+      ["T1 时刻", "（等待）", "开始对账事务，第 1 次查 A 余额 = <strong>1000</strong>", ""],
+      ["T2 时刻", "开始事务，扣减 A 余额 200（变 800）并执行 <strong>COMMIT 提交</strong> ✓", "（正在算其他报表…）", ""],
+      ["T3 时刻", "（事务已结束）", "同一事务内第 2 次查 A 余额 → 变成了 <strong>800</strong>！", "warn-row"],
+      ["结果", "—", "💥 同一份对账报表里，上面写 1000、下面写 800，前后自相矛盾！", "warn-row"]
+    ]
+  },
+  phantom: {
+    summary: "<strong>👻 幻读（Phantom Read）</strong>：T2 在同一个事务里两次按<strong>同一条件范围查询</strong>，中间因为 T1 <strong>新插入（INSERT）一行并提交</strong>，导致 T2 第二次查询凭空多出“幻影行”！<br><strong>解决级别：</strong>SQL 标准串行化（MySQL InnoDB 在 RR 级别通过 MVCC + 临键锁已基本解决）。",
+    steps: [
+      ["T1 时刻", "（等待）", "开始事务，查“余额 &gt; 500 的账户有几个？”→ 返回 <strong>2 行</strong>（张三、李四）", ""],
+      ["T2 时刻", "开始事务，<strong>INSERT 新增</strong>一个王五（余额 800）并 <strong>COMMIT 提交</strong> ✓", "（准备给这 2 人统一发利息…）", ""],
+      ["T3 时刻", "（事务已结束）", "同一事务内再次按条件查/修改“余额 &gt; 500 的账户” → 突然冒出 <strong>3 行</strong>（多出王五）！", "warn-row"],
+      ["结果", "—", "💥 就像见了鬼一样，明明刚才只查到 2 行，转眼凭空多出第 3 行！", "warn-row"]
+    ]
+  }
+};
+
+function renderAnom(mode) {
+  const d = anomData[mode];
+  document.getElementById("anom-summary").innerHTML = d.summary;
+  let html = "<thead><tr><th style='width:90px'>时间线</th><th>事务 T1（写操作方）</th><th>事务 T2（读操作方）</th></tr></thead><tbody>";
+  d.steps.forEach(s => {
+    html += `<tr class="${s[3]}"><td><strong>${s[0]}</strong></td><td>${s[1]}</td><td>${s[2]}</td></tr>`;
+  });
+  html += "</tbody>";
+  document.getElementById("anom-table").innerHTML = html;
+}
+document.querySelectorAll("#anomaly-widget .tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#anomaly-widget .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderAnom(btn.dataset.anom);
+  });
+});
+renderAnom("dirty");
+
+// 4. Interactive Quizzes (all 25 questions with localStorage persistence)
+const quizState = loadObj(KEY_QUIZ);
+const allQItems = document.querySelectorAll(".q-item");
+
+function applyQuizUI() {
+  let totalRight = 0, feDone = 0, feRight = 0;
+  allQItems.forEach(item => {
+    const qid = item.dataset.qid;
+    const ans = item.dataset.ans;
+    const chosen = quizState[qid];
+    const opts = item.querySelectorAll(".q-opt");
+    const exp = item.querySelector(".q-exp");
+    opts.forEach(o => {
+      o.classList.remove("correct", "wrong");
+      o.disabled = !!chosen;
+    });
+    if (chosen) {
+      const ok = chosen === ans;
+      if (ok) totalRight++;
+      if (item.classList.contains("final-q")) {
+        feDone++;
+        if (ok) feRight++;
+      }
+      opts.forEach(o => {
+        if (o.dataset.val === ans) o.classList.add("correct");
+        else if (o.dataset.val === chosen && !ok) o.classList.add("wrong");
+      });
+      exp.classList.add("show");
+    } else {
+      exp.classList.remove("show");
+    }
+  });
+  document.getElementById("quiz-chip").textContent = `✅ 随堂答对 ${totalRight}/${allQItems.length} 题`;
+  document.getElementById("fe-done").textContent = feDone;
+  document.getElementById("fe-right").textContent = feRight;
+  const bar = document.getElementById("exam-score-bar");
+  if (feDone === 10) {
+    const msg = feRight >= 8
+      ? `🎉 <strong>恭喜通关！得分 ${feRight * 10} 分（${feRight}/10）</strong>，你已经完全达到 2027 央行计算机岗数据库应试水平！`
+      : `💪 <strong>当前得分 ${feRight * 10} 分（${feRight}/10）</strong>，重点回看标红错题解析后点右上角「重做本测验」再刷一遍稳过！`;
+    bar.innerHTML = msg;
+  }
+}
+
+allQItems.forEach(item => {
+  const qid = item.dataset.qid;
+  item.querySelectorAll(".q-opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      quizState[qid] = btn.dataset.val;
+      saveObj(KEY_QUIZ, quizState);
+      applyQuizUI();
+    });
+  });
+});
+
+window.resetFinalExam = function() {
+  document.querySelectorAll(".final-q").forEach(item => { delete quizState[item.dataset.qid]; });
+  saveObj(KEY_QUIZ, quizState);
+  document.getElementById("exam-score-bar").innerHTML =
+    '<strong>当前测验进度：</strong>已答 <span id="fe-done">0</span> / 10 题 · 答对 <span id="fe-right">0</span> 题（答完自动出通关评定）';
+  applyQuizUI();
+};
+applyQuizUI();
+
+// 5. Theme, Font Size, Recite Mode, Mobile Drawer, Scroll Progress
+const htmlEl = document.documentElement;
+const themeBtn = document.getElementById("theme-btn");
+function setTheme(t) {
+  htmlEl.dataset.theme = t;
+  themeBtn.innerHTML = t === "dark" ? '☀️ <span class="btn-lbl">浅色</span>' : '🌙 <span class="btn-lbl">暗色</span>';
+  try { localStorage.setItem(KEY_THEME, t); } catch {}
+}
+setTheme(localStorage.getItem(KEY_THEME) || "light");
+themeBtn.addEventListener("click", () => setTheme(htmlEl.dataset.theme === "dark" ? "light" : "dark"));
+
+const sizes = ["sm", "md", "lg"];
+let curSize = localStorage.getItem(KEY_SIZE) || "md";
+htmlEl.dataset.size = curSize;
+document.getElementById("size-btn").addEventListener("click", () => {
+  curSize = sizes[(sizes.indexOf(curSize) + 1) % sizes.length];
+  htmlEl.dataset.size = curSize;
+  try { localStorage.setItem(KEY_SIZE, curSize); } catch {}
+});
+
+const reciteBtn = document.getElementById("recite-btn");
+reciteBtn.addEventListener("click", () => {
+  const on = document.body.classList.toggle("recite-mode");
+  reciteBtn.classList.toggle("active", on);
+  if (!on) document.querySelectorAll("strong.revealed").forEach(el => el.classList.remove("revealed"));
+});
+document.getElementById("content-root").addEventListener("click", e => {
+  if (document.body.classList.contains("recite-mode") && e.target.tagName === "STRONG") {
+    e.target.classList.toggle("revealed");
+  }
+});
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+document.getElementById("menu-toggle").addEventListener("click", () => {
+  sidebar.classList.toggle("open"); overlay.classList.toggle("open");
+});
+overlay.addEventListener("click", () => { sidebar.classList.remove("open"); overlay.classList.remove("open"); });
+document.querySelectorAll(".toc-item, .toc-sub").forEach(a => {
+  a.addEventListener("click", () => { if (window.innerWidth <= 960) { sidebar.classList.remove("open"); overlay.classList.remove("open"); } });
+});
+
+const progressBar = document.getElementById("read-progress");
+const backTop = document.getElementById("back-top");
+const sections = Array.from(document.querySelectorAll("section.lesson[id]"));
+const tocItems = Array.from(document.querySelectorAll(".toc-item[data-lesson]"));
+
+window.addEventListener("scroll", () => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0) + "%";
+  backTop.style.display = window.scrollY > 360 ? "flex" : "none";
+  let cur = sections[0] && sections[0].id;
+  for (const s of sections) {
+    if (s.getBoundingClientRect().top <= 110) cur = s.id;
+  }
+  tocItems.forEach(a => a.classList.toggle("active", a.dataset.lesson === cur));
+});
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "2027 央行外汇交易中心·计算机备考",
+  "short_name": "央行CS备考",
+  "description": "2027年度中国人民银行直属事业单位（中国外汇交易中心上海计算机岗）移动随身复习系统",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

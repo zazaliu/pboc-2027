@@ -1,0 +1,3130 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-size="md">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>2027 央行直属·外汇交易中心（上海计算机岗）完整复习手册</title>
+<style>
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f4f9;
+  --border: #e2e7ef;
+  --border-strong: #cbd3e0;
+  --text: #1c2430;
+  --text-2: #4b5565;
+  --text-3: #6b7688;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+  --crimson: #b91c1c;
+  --crimson-soft: #fef2f2;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --code-bg: #1e2430;
+  --code-fg: #e5ecf6;
+  --inline-code-bg: #eef2f7;
+  --inline-code-fg: #b91c1c;
+  --shadow: 0 2px 12px rgba(15, 23, 42, .05);
+  --sidebar-w: 292px;
+  --topbar-h: 56px;
+  --font-size: 15.5px;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #161d28;
+  --surface-2: #1d2635;
+  --border: #283347;
+  --border-strong: #394863;
+  --text: #e4eaf3;
+  --text-2: #b4c0d3;
+  --text-3: #8392a8;
+  --accent: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, .14);
+  --accent-border: rgba(96, 165, 250, .35);
+  --crimson: #f87171;
+  --crimson-soft: rgba(239, 68, 68, .12);
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, .12);
+  --emerald: #34d399;
+  --emerald-soft: rgba(16, 185, 129, .14);
+  --code-bg: #0b0f17;
+  --code-fg: #e2e8f0;
+  --inline-code-bg: #243044;
+  --inline-code-fg: #fda4af;
+  --shadow: 0 4px 18px rgba(0, 0, 0, .35);
+}
+[data-size="sm"] { --font-size: 14px; }
+[data-size="md"] { --font-size: 15.5px; }
+[data-size="lg"] { --font-size: 17.5px; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top reading progress bar */
+#read-progress {
+  position: fixed;
+  top: 0; left: 0; height: 3px; width: 0%;
+  background: linear-gradient(90deg, #1d4ed8, #0ea5e9, #10b981);
+  z-index: 1200;
+  transition: width .1s linear;
+}
+
+/* Topbar */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  gap: 12px;
+  z-index: 1000;
+}
+.topbar-left {
+  display: flex; align-items: center; gap: 10px; min-width: 0;
+}
+.menu-toggle {
+  display: none;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  width: 36px; height: 36px;
+  cursor: pointer; font-size: 18px;
+  align-items: center; justify-content: center;
+}
+.brand {
+  font-weight: 700; font-size: 15px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+  color: var(--text);
+}
+.brand small {
+  font-weight: 500; color: var(--text-3); margin-left: 6px; font-size: 12.5px;
+}
+.topbar-center {
+  display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.chip-countdown { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+.chip-confirm { background: var(--crimson-soft); color: var(--crimson); border: 1px solid rgba(185,28,28,.25); }
+.chip-progress { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(4,120,87,.25); }
+
+.topbar-actions {
+  display: flex; align-items: center; gap: 6px;
+}
+.tool-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 10px; border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12.5px; font-weight: 500;
+  cursor: pointer; white-space: nowrap;
+  transition: all .15s;
+}
+.tool-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tool-btn.active {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: var(--topbar-h); left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  z-index: 900;
+  transition: transform .22s ease;
+}
+.sidebar-search {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.search-box {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 9px;
+}
+.search-box:focus-within { border-color: var(--accent); }
+.search-box input {
+  border: none; outline: none; background: transparent;
+  color: var(--text); width: 100%; font-size: 13px;
+}
+.search-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 6px; font-size: 11.5px; color: var(--text-3);
+}
+.search-nav-btns { display: flex; gap: 4px; }
+.search-nav-btns button {
+  border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text); border-radius: 5px; padding: 1px 7px;
+  font-size: 11.5px; cursor: pointer;
+}
+.quick-links {
+  display: flex; gap: 6px; padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.quick-links a {
+  flex: 1; text-align: center; text-decoration: none;
+  font-size: 12px; font-weight: 600;
+  padding: 5px 6px; border-radius: 6px;
+  background: var(--surface-2); color: var(--text-2);
+  border: 1px solid var(--border);
+}
+.quick-links a:hover { border-color: var(--accent); color: var(--accent); }
+
+.toc-scroll {
+  flex: 1; overflow-y: auto; padding: 8px 10px 24px;
+}
+.toc-group { margin-bottom: 6px; }
+.toc-part {
+  list-style: none; cursor: pointer;
+  padding: 6px 8px; border-radius: 6px;
+  font-size: 12.5px; font-weight: 700;
+  color: var(--text); background: var(--surface-2);
+  display: flex; align-items: center; justify-content: space-between;
+  user-select: none;
+}
+.toc-part::-webkit-details-marker { display: none; }
+.toc-part::after { content: "▾"; font-size: 11px; color: var(--text-3); }
+.toc-group:not([open]) .toc-part::after { content: "▸"; }
+.toc-part a { color: inherit; text-decoration: none; }
+.toc-items { padding: 4px 0 4px 4px; }
+.toc-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  text-decoration: none; color: var(--text-2);
+  border-radius: 6px; transition: all .12s;
+}
+.toc-l2 {
+  padding: 5px 8px; font-size: 13px; font-weight: 600; margin-top: 2px;
+}
+.toc-l3 {
+  padding: 3px 8px 3px 18px; font-size: 12px; color: var(--text-3);
+}
+.toc-link:hover { background: var(--surface-2); color: var(--accent); }
+.toc-link.active {
+  background: var(--accent-soft); color: var(--accent); font-weight: 700;
+}
+.toc-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toc-star { font-size: 10px; flex-shrink: 0; }
+.toc-star.s3 { color: var(--crimson); }
+.toc-star.s2 { color: var(--amber); }
+.toc-done {
+  display: none; font-size: 11px; font-weight: 700;
+  color: var(--emerald); flex-shrink: 0;
+}
+.toc-done.is-done { display: inline; }
+
+/* Main Content */
+.main {
+  margin-left: var(--sidebar-w);
+  padding: calc(var(--topbar-h) + 22px) 28px 80px;
+}
+.content-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 34px 40px 56px;
+  box-shadow: var(--shadow);
+}
+
+/* Hero header */
+.hero {
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+}
+.hero-tag {
+  display: inline-block;
+  font-size: 12px; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 10px; font-size: 26px; line-height: 1.35; letter-spacing: -.2px;
+}
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 14px;
+  font-size: 13px; color: var(--text-2);
+}
+.hero-meta span { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Typography */
+.part-banner {
+  margin: 40px 0 18px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface-2));
+  border-left: 5px solid var(--accent);
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+.part-banner h1 {
+  margin: 0; font-size: 20px; color: var(--accent); line-height: 1.4;
+}
+h2 {
+  margin: 34px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--border);
+  font-size: 19px; line-height: 1.4;
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+.chapter-h2 {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.master-btn {
+  flex-shrink: 0;
+  font-size: 12px; font-weight: 600;
+  padding: 4px 11px; border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2); color: var(--text-2);
+  cursor: pointer; transition: all .15s;
+}
+.master-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+.master-btn.mastered {
+  background: var(--emerald-soft); color: var(--emerald);
+  border-color: var(--emerald);
+}
+h3 {
+  margin: 24px 0 10px; font-size: 16.5px; color: var(--text);
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+h4 {
+  margin: 16px 0 8px; font-size: 15px; color: var(--accent);
+}
+p { margin: 0 0 11px; }
+ul, ol { margin: 4px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+li > ul, li > ol { margin: 4px 0 4px; }
+hr { border: none; border-top: 1px dashed var(--border-strong); margin: 26px 0; }
+
+strong { color: var(--text); font-weight: 700; }
+.star { font-size: .85em; font-weight: 700; letter-spacing: 1px; vertical-align: 1px; }
+.star-3 { color: var(--crimson); }
+.star-2 { color: var(--amber); }
+
+/* Inline code & Code blocks */
+code {
+  font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  font-size: .88em;
+  background: var(--inline-code-bg);
+  color: var(--inline-code-fg);
+  padding: 1.5px 5px; border-radius: 4px;
+}
+.code-box {
+  margin: 12px 0 16px; border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--border); background: var(--code-bg);
+}
+.code-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 12px; background: rgba(255,255,255,.05);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.code-lang { font-size: 11px; font-weight: 700; color: #94a3b8; letter-spacing: .6px; }
+.copy-btn {
+  border: 1px solid rgba(255,255,255,.2); background: transparent;
+  color: #cbd5e1; font-size: 11.5px; padding: 2px 8px; border-radius: 5px;
+  cursor: pointer;
+}
+.copy-btn:hover { background: rgba(255,255,255,.12); color: #fff; }
+.code-box pre {
+  margin: 0; padding: 13px 16px; overflow-x: auto;
+  font-size: 13.5px; line-height: 1.6; color: var(--code-fg);
+}
+.code-box pre code {
+  background: transparent; color: inherit; padding: 0; font-size: inherit;
+}
+.tok-kw { color: #7dd3fc; font-weight: 600; }
+.tok-str { color: #86efac; }
+.tok-com { color: #94a3b8; font-style: italic; }
+
+/* Callouts / Blockquotes */
+.callout {
+  margin: 14px 0 16px; padding: 13px 16px;
+  border-radius: 0 10px 10px 0;
+  border-left: 4px solid var(--accent);
+  background: var(--surface-2);
+}
+.callout p:last-child, .callout ul:last-child, .callout ol:last-child { margin-bottom: 0; }
+.callout-example {
+  border-left-color: var(--emerald);
+  background: var(--emerald-soft);
+}
+.callout-tip {
+  border-left-color: var(--crimson);
+  background: var(--crimson-soft);
+}
+.callout-prompt {
+  border-left-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%; overflow-x: auto; margin: 12px 0 18px;
+  border: 1px solid var(--border); border-radius: 10px;
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 13.8px; line-height: 1.55;
+}
+th, td {
+  padding: 9px 11px; border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border); vertical-align: top;
+}
+th:last-child, td:last-child { border-right: none; }
+tr:last-child td { border-bottom: none; }
+thead th {
+  background: var(--surface-2); font-weight: 700; color: var(--text);
+  white-space: nowrap;
+}
+tbody tr:hover { background: rgba(29, 78, 216, .03); }
+
+/* Plan table interactivity */
+.plan-row.is-weekend td { background: var(--accent-soft); }
+.plan-row.is-exam td { background: var(--crimson-soft); font-weight: 700; }
+.plan-row.checked td { opacity: .55; }
+.plan-row.checked td:nth-child(5) { text-decoration: line-through; }
+.day-check { width: 17px; height: 17px; cursor: pointer; accent-color: var(--emerald); }
+.plan-jump {
+  color: var(--accent); text-decoration: underline;
+  text-underline-offset: 2px; font-weight: 700;
+}
+
+/* Math rendering */
+.math {
+  font-family: "Times New Roman", "Cambria Math", Georgia, serif;
+  font-size: 1.03em; padding: 0 1px;
+}
+.math-block {
+  font-family: "Times New Roman", "Cambria Math", Georgia, serif;
+  font-size: 1.08em; text-align: center;
+  margin: 12px 0; padding: 10px 14px;
+  background: var(--surface-2); border-radius: 8px;
+  overflow-x: auto;
+}
+.mtext {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: .88em;
+}
+.frac {
+  display: inline-flex; flex-direction: column; align-items: center;
+  vertical-align: middle; margin: 0 3px; line-height: 1.15; font-size: .92em;
+}
+.frac .num { border-bottom: 1px solid currentColor; padding: 0 4px 1px; }
+.frac .den { padding: 1px 4px 0; }
+.xarrow {
+  display: inline-flex; flex-direction: column; align-items: center;
+  vertical-align: middle; margin: 0 4px; line-height: 1;
+}
+.xarrow-lbl { font-size: .72em; color: var(--accent); margin-bottom: -2px; }
+.xarrow-sym { font-size: 1.1em; }
+.bigop { display: inline-flex; align-items: baseline; }
+
+/* Cloze / Recite Mode (背诵挖空模式) */
+body.recite-mode .content-wrap strong {
+  background: var(--border-strong);
+  color: transparent !important;
+  border-radius: 4px;
+  padding: 0 4px;
+  cursor: pointer;
+  user-select: none;
+  transition: all .15s;
+}
+body.recite-mode .content-wrap strong:hover,
+body.recite-mode .content-wrap strong.revealed {
+  background: var(--amber-soft);
+  color: var(--text) !important;
+  user-select: text;
+}
+body.recite-mode .hero strong,
+body.recite-mode .plan-table strong {
+  background: transparent; color: var(--text) !important; cursor: auto;
+}
+
+/* Search highlight */
+mark.search-hl {
+  background: #fde047; color: #111; border-radius: 2px; padding: 0 1px;
+}
+mark.search-hl.current {
+  background: #f97316; color: #fff;
+}
+
+/* Floating back-to-top */
+#back-top {
+  position: fixed; right: 22px; bottom: 24px;
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); box-shadow: var(--shadow);
+  cursor: pointer; font-size: 18px;
+  display: none; align-items: center; justify-content: center;
+  z-index: 950;
+}
+#back-top:hover { border-color: var(--accent); color: var(--accent); }
+
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.42); z-index: 850;
+}
+
+/* Mobile responsive */
+@media (max-width: 980px) {
+  .menu-toggle { display: inline-flex; }
+  .topbar-center { display: none; }
+  .brand small { display: none; }
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .overlay.open { display: block; }
+  .main { margin-left: 0; padding: calc(var(--topbar-h) + 12px) 12px 70px; }
+  .content-wrap { padding: 20px 18px 40px; border-radius: 10px; }
+  .tool-btn span.btn-lbl { display: none; }
+}
+
+/* Print / PDF */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  #read-progress, .topbar, .sidebar, .overlay, #back-top, .master-btn, .copy-btn { display: none !important; }
+  body { background: #fff; color: #111; font-size: 10pt; line-height: 1.45; }
+  .main { margin: 0; padding: 0; }
+  .content-wrap { max-width: none; border: none; box-shadow: none; padding: 0; }
+  .table-wrap { overflow: visible; border: none; }
+  .code-box { background: #f5f7fa !important; color: #111 !important; border: 1px solid #ccc; }
+  .code-box pre { color: #111 !important; white-space: pre-wrap; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  blockquote, tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div id="read-progress"></div>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="展开目录">☰</button>
+    <a class="tool-btn" href="./index.html" title="返回备考首页" style="text-decoration:none;padding:5px 8px">🏠</a>
+    <div class="brand">2027 央行直属·外汇交易中心 <small>上海计算机岗 完整复习手册</small></div>
+  </div>
+  <div class="topbar-center">
+    <span class="chip chip-countdown" id="countdown-chip">⏱ 计算中...</span>
+    <span class="chip chip-confirm" id="confirm-chip">⚠️ 12.10 12:00前笔试确认</span>
+    <span class="chip chip-progress" id="plan-progress-chip">✓ 打卡 0/20 天</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="tool-btn" id="recite-btn" type="button" title="隐藏加粗考点，悬停或点击揭晓答案">🧠 <span class="btn-lbl">背诵模式</span></button>
+    <button class="tool-btn" id="size-btn" type="button" title="切换字号大小">A±</button>
+    <button class="tool-btn" id="theme-btn" type="button" title="切换深色/浅色护眼模式">🌙 <span class="btn-lbl">护眼暗色</span></button>
+    <button class="tool-btn" type="button" onclick="window.print()" title="打印或另存为PDF">🖨️ <span class="btn-lbl">打印/PDF</span></button>
+  </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-search">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="search-input" placeholder="搜考点：国密 / LRU / 3号令 / 子网..." autocomplete="off">
+    </div>
+    <div class="search-nav" id="search-nav" style="display:none">
+      <span id="search-count">0 个匹配</span>
+      <div class="search-nav-btns">
+        <button type="button" id="search-prev">↑</button>
+        <button type="button" id="search-next">↓</button>
+        <button type="button" id="search-clear">✕</button>
+      </div>
+    </div>
+  </div>
+  <div class="quick-links">
+    <a href="#study-plan-table">📅 20天打卡表</a>
+    <a href="#part-4">⚡ 考前速记表</a>
+  </div>
+  <nav class="toc-scroll" id="toc-nav">
+    <div class="toc-top">
+<a class="toc-link toc-l2" href="#intro" data-target="intro"><span class="toc-txt">导言：官方考情核实与在职 20 天可执行计划</span></a>
+</div>
+<details class="toc-group" open><summary class="toc-part"><a href="#part-1" onclick="event.stopPropagation()">第一篇：计算机专业核心基本盘</a></summary><div class="toc-items">
+<a class="toc-link toc-l2" href="#ch-1" data-target="ch-1"><span class="toc-txt">第 1 章 计算机网络</span><span class="toc-star s3">★★★</span><span class="toc-done" data-done="ch-1" title="已掌握">✓</span></a>
+<a class="toc-link toc-l3" href="#sec-3" data-target="sec-3">1.1 OSI 七层与 TCP/IP 四层体系对照</a>
+<a class="toc-link toc-l3" href="#sec-4" data-target="sec-4">1.2 数据链路层与 ARP 工作原理</a>
+<a class="toc-link toc-l3" href="#sec-5" data-target="sec-5">1.3 网络层与子网划分手算全攻略</a>
+<a class="toc-link toc-l3" href="#sec-10" data-target="sec-10">1.4 传输层核心：TCP 与 UDP</a>
+<a class="toc-link toc-l3" href="#sec-14" data-target="sec-14">1.5 应用层：DNS、HTTP 与 HTTPS</a>
+<a class="toc-link toc-l2" href="#ch-2" data-target="ch-2"><span class="toc-txt">第 2 章 数据库系统</span><span class="toc-star s3">★★★</span><span class="toc-done" data-done="ch-2" title="已掌握">✓</span></a>
+<a class="toc-link toc-l3" href="#sec-15" data-target="sec-15">2.1 关系模型与关系代数</a>
+<a class="toc-link toc-l3" href="#sec-16" data-target="sec-16">2.2 关系规范化与范式拆分</a>
+<a class="toc-link toc-l3" href="#sec-17" data-target="sec-17">2.3 SQL 实战速通</a>
+<a class="toc-link toc-l3" href="#sec-21" data-target="sec-21">2.4 索引原理与 SQL 调优</a>
+<a class="toc-link toc-l3" href="#sec-22" data-target="sec-22">2.5 事务、ACID 与并发控制</a>
+<a class="toc-link toc-l3" href="#sec-26" data-target="sec-26">2.6 高可用与 Redis 缓存速记</a>
+<a class="toc-link toc-l2" href="#ch-3" data-target="ch-3"><span class="toc-txt">第 3 章 数据结构与算法</span><span class="toc-star s3">★★★</span><span class="toc-done" data-done="ch-3" title="已掌握">✓</span></a>
+<a class="toc-link toc-l3" href="#sec-27" data-target="sec-27">3.1 复杂度量级与速判口诀</a>
+<a class="toc-link toc-l3" href="#sec-28" data-target="sec-28">3.2 线性表、栈、队列与串</a>
+<a class="toc-link toc-l3" href="#sec-29" data-target="sec-29">3.3 树与二叉树</a>
+<a class="toc-link toc-l3" href="#sec-34" data-target="sec-34">3.4 图论核心</a>
+<a class="toc-link toc-l3" href="#sec-35" data-target="sec-35">3.5 查找与八大内部排序</a>
+<a class="toc-link toc-l2" href="#ch-4" data-target="ch-4"><span class="toc-txt">第 4 章 操作系统</span><span class="toc-star s3">★★★</span><span class="toc-done" data-done="ch-4" title="已掌握">✓</span></a>
+<a class="toc-link toc-l3" href="#sec-38" data-target="sec-38">4.1 进程、线程与协程</a>
+<a class="toc-link toc-l3" href="#sec-39" data-target="sec-39">4.2 CPU 调度算法</a>
+<a class="toc-link toc-l3" href="#sec-42" data-target="sec-42">4.3 进程同步与 PV 操作</a>
+<a class="toc-link toc-l3" href="#sec-43" data-target="sec-43">4.4 死锁全解与银行家算法</a>
+<a class="toc-link toc-l3" href="#sec-48" data-target="sec-48">4.5 内存管理与页面置换</a>
+<a class="toc-link toc-l3" href="#sec-52" data-target="sec-52">4.6 文件系统与 I/O 管理</a>
+<a class="toc-link toc-l2" href="#ch-5" data-target="ch-5"><span class="toc-txt">第 5 章 信息安全基础与密码学</span><span class="toc-star s3">★★★</span><span class="toc-done" data-done="ch-5" title="已掌握">✓</span></a>
+<a class="toc-link toc-l3" href="#sec-53" data-target="sec-53">5.1 信息安全基本属性与安全架构模型</a>
+<a class="toc-link toc-l3" href="#sec-54" data-target="sec-54">5.2 密码学核心体系</a>
+<a class="toc-link toc-l3" href="#sec-58" data-target="sec-58">5.3 国密算法必背全表</a>
+<a class="toc-link toc-l3" href="#sec-59" data-target="sec-59">5.4 常见网络与 Web 攻击原理及防御</a>
+<a class="toc-link toc-l3" href="#sec-60" data-target="sec-60">5.5 安全设备与金融合规标准</a>
+<a class="toc-link toc-l2" href="#ch-6" data-target="ch-6"><span class="toc-txt">第 6 章 计算机组成原理</span><span class="toc-star s2">★★</span><span class="toc-done" data-done="ch-6" title="已掌握">✓</span></a>
+<a class="toc-link toc-l3" href="#sec-61" data-target="sec-61">6.1 数制转换、定点数编码与浮点数</a>
+<a class="toc-link toc-l3" href="#sec-62" data-target="sec-62">6.2 存储器层次、Cache 与 RAID</a>
+<a class="toc-link toc-l3" href="#sec-63" data-target="sec-63">6.3 指令系统、流水线与 I/O</a>
+<a class="toc-link toc-l2" href="#ch-7" data-target="ch-7"><span class="toc-txt">第 7 章 软件工程、项目管理与程序设计读程</span><span class="toc-star s2">★★</span><span class="toc-done" data-done="ch-7" title="已掌握">✓</span></a>
+<a class="toc-link toc-l3" href="#sec-64" data-target="sec-64">7.1 软件开发模型、架构原则与 UML</a>
+<a class="toc-link toc-l3" href="#sec-65" data-target="sec-65">7.2 软件测试与项目管理</a>
+<a class="toc-link toc-l3" href="#sec-66" data-target="sec-66">7.3 程序设计核心与读程避坑</a>
+</div></details>
+<details class="toc-group" open><summary class="toc-part"><a href="#part-2" onclick="event.stopPropagation()">第二篇：金融科技、央行基础设施与政策合规</a></summary><div class="toc-items">
+<a class="toc-link toc-l2" href="#ch-8" data-target="ch-8"><span class="toc-txt">第 8 章 央行支付清算体系、数字人民币与外汇交易中心核心业务</span><span class="toc-star s3">★★★</span><span class="toc-done" data-done="ch-8" title="已掌握">✓</span></a>
+<a class="toc-link toc-l3" href="#sec-69" data-target="sec-69">8.1 中国支付清算体系全景与 CIPS</a>
+<a class="toc-link toc-l3" href="#sec-70" data-target="sec-70">8.2 数字人民币与账户体系</a>
+<a class="toc-link toc-l3" href="#sec-71" data-target="sec-71">8.3 中国外汇交易中心专属业务与技术画像</a>
+<a class="toc-link toc-l2" href="#ch-9" data-target="ch-9"><span class="toc-txt">第 9 章 金融分布式架构、高可用容灾与云原生</span><span class="toc-star s3">★★★</span><span class="toc-done" data-done="ch-9" title="已掌握">✓</span></a>
+<a class="toc-link toc-l3" href="#sec-72" data-target="sec-72">9.1 分布式系统核心理论</a>
+<a class="toc-link toc-l3" href="#sec-73" data-target="sec-73">9.2 分布式事务与金融防错三件套</a>
+<a class="toc-link toc-l3" href="#sec-76" data-target="sec-76">9.3 金融级高可用与容灾架构</a>
+<a class="toc-link toc-l3" href="#sec-77" data-target="sec-77">9.4 云原生、微服务与金融信创</a>
+<a class="toc-link toc-l2" href="#ch-10" data-target="ch-10"><span class="toc-txt">第 10 章 数据治理、数据安全合规与央行最新政策</span><span class="toc-star s3">★★★</span><span class="toc-done" data-done="ch-10" title="已掌握">✓</span></a>
+<a class="toc-link toc-l3" href="#sec-78" data-target="sec-78">10.1 国家网络与数据安全上位“三法”</a>
+<a class="toc-link toc-l3" href="#sec-79" data-target="sec-79">10.2 央行令〔2025〕第 3 号《中国人民银行业务领域数据安全管理办法》</a>
+<a class="toc-link toc-l3" href="#sec-80" data-target="sec-80">10.3 数据治理工程体系与隐私计算</a>
+<a class="toc-link toc-l2" href="#ch-11" data-target="ch-11"><span class="toc-txt">第 11 章 金融大模型、监管科技与风控建模</span><span class="toc-star s3">★★★</span><span class="toc-done" data-done="ch-11" title="已掌握">✓</span></a>
+<a class="toc-link toc-l3" href="#sec-81" data-target="sec-81">11.1 大语言模型核心技术速通</a>
+<a class="toc-link toc-l3" href="#sec-82" data-target="sec-82">11.2 大模型在金融场景的落地与风险治理</a>
+<a class="toc-link toc-l3" href="#sec-83" data-target="sec-83">11.3 监管科技、风控建模与央行顶层政策</a>
+</div></details>
+<details class="toc-group" open><summary class="toc-part"><a href="#part-3" onclick="event.stopPropagation()">第三篇：主观题 / 案例论述题满分范文模板库</a></summary><div class="toc-items">
+<a class="toc-link toc-l2" href="#essay-1" data-target="essay-1"><span class="toc-txt">母题 1：金融核心系统从集中式向分布式迁移的步骤与风险控制</span><span class="toc-done" data-done="essay-1" title="已掌握">✓</span></a>
+<a class="toc-link toc-l2" href="#essay-2" data-target="essay-2"><span class="toc-txt">母题 2：金融核心系统高可用与容灾架构设计</span><span class="toc-done" data-done="essay-2" title="已掌握">✓</span></a>
+<a class="toc-link toc-l2" href="#essay-3" data-target="essay-3"><span class="toc-txt">母题 3：高并发支付与交易一致性保障</span><span class="toc-done" data-done="essay-3" title="已掌握">✓</span></a>
+<a class="toc-link toc-l2" href="#essay-4" data-target="essay-4"><span class="toc-txt">母题 4：金融数据治理与安全合规体系建设</span><span class="toc-done" data-done="essay-4" title="已掌握">✓</span></a>
+<a class="toc-link toc-l2" href="#essay-5" data-target="essay-5"><span class="toc-txt">母题 5：大模型在金融场景的落地路径与风险防控</span><span class="toc-done" data-done="essay-5" title="已掌握">✓</span></a>
+</div></details>
+<details class="toc-group" open><summary class="toc-part"><a href="#part-4" onclick="event.stopPropagation()">第四篇：考前 10 分钟一页纸终极速记总表 &amp; 120 分钟实战攻略</a></summary><div class="toc-items">
+<a class="toc-link toc-l2" href="#sec-89" data-target="sec-89"><span class="toc-txt">一、考前必扫 7 张核心速记表</span></a>
+<a class="toc-link toc-l3" href="#sec-90" data-target="sec-90">1. 八大排序一句话速记</a>
+<a class="toc-link toc-l3" href="#sec-91" data-target="sec-91">2. 数据库隔离级别速记</a>
+<a class="toc-link toc-l3" href="#sec-92" data-target="sec-92">3. 国密算法速记</a>
+<a class="toc-link toc-l3" href="#sec-93" data-target="sec-93">4. RAID 磁盘阵列速记</a>
+<a class="toc-link toc-l3" href="#sec-94" data-target="sec-94">5. 网络协议端口 &amp; 路由速记</a>
+<a class="toc-link toc-l3" href="#sec-95" data-target="sec-95">6. 操作系统核心公式速记</a>
+<a class="toc-link toc-l3" href="#sec-96" data-target="sec-96">7. 央行专属政策与基础设施速记</a>
+<a class="toc-link toc-l2" href="#sec-97" data-target="sec-97"><span class="toc-txt">二、120 分钟“职测 + 计算机专业知识”实战拿分策略</span></a>
+</div></details>
+  </nav>
+</aside>
+
+<main class="main">
+  <article class="content-wrap" id="article-body">
+    <div class="hero">
+      <span class="hero-tag">2027年度中国人民银行直属事业单位公开招聘 · 在职20天自包含教材</span>
+      <h1>中国外汇交易中心（上海003计算机岗）完整复习手册</h1>
+      <div class="hero-meta">
+        <span>📍 岗位：003-专业技术岗位（上海·招3报571）</span>
+        <span>📅 笔试：2026年12月27日（120分钟/100分）</span>
+        <span>💡 支持：20天进度本地保存 · 挖空背诵模式 · 全文搜索 · 暗色护眼</span>
+      </div>
+    </div>
+    <blockquote class="callout"><p><strong>适用岗位</strong>：中国外汇交易中心（全国银行间同业拆借中心）003-专业技术岗位（上海·计算机类） <strong>考试日期</strong>：2026年12月27日（周日） <strong>备考周期</strong>：2026年12月7日 — 12月26日（在职 20 天：15个工作日 + 5个休息日） <strong>使用说明</strong>：本手册为<strong>自包含（Self-Contained）完整复习教材</strong>，覆盖 2027 年新增“计算机专业知识考试”的全部核心知识点、手算例题、代码读程陷阱、金融科技与央行最新政策、五大主观题满分范文及考前速记总表，<strong>无需额外翻查其他教材或资料</strong>，直接按每日打卡表推进即可。</p></blockquote>
+<hr>
+<h2 id="intro">导言：官方考情核实与在职 20 天可执行计划</h2>
+<h3 id="sec-1">一、官方考情与时间节点（切勿漏看）</h3>
+<ol>
+<li><strong>紧急节点提醒</strong>：<ul>
+<li><strong>笔试确认窗口</strong>：<code>2026年12月5日 10:00 — 12月10日 12:00</code>（登录 <code>https://www.sydwgkzp.cn</code> 确认，未确认视为放弃；确认后无故缺考将记入诚信档案，次年禁考）。</li>
+<li><strong>笔试时间与地点</strong>：<code>2026年12月27日</code>，上海考区（具体地址以准考证为准）。</li>
+<li><strong>笔试时长与合格线</strong>：<strong>总时长 120 分钟，满分 100 分，合格分数线 60 分</strong>。</li>
+</ul></li>
+<li><strong>岗位竞争与画像</strong>：<ul>
+<li><strong>上海 003 岗</strong>：招 <strong>3 人</strong>，报名 <strong>571 人</strong>（报录比约 190:1），按 <strong>5:1 进面</strong>（取前 <strong>15 名</strong>）；最终总成绩 = <strong>笔试 40% + 面试 60%</strong>。</li>
+<li><strong>岗位职责</strong>：<strong>主要从事系统建设、信息安全、数据治理等相关工作。</strong></li>
+<li><strong>专业目录透露的命题倾斜</strong>：除计算机/软件工程/网安/通信外，特别纳入 <strong>密码（1452）</strong> 与 <strong>智能科学与技术（1405）</strong>。</li>
+</ul></li>
+<li><strong>2027 年重大考制变化</strong>：<ul>
+<li>2025、2026 年人行直属事业单位笔试不分专业；<strong>2027 年首次取消面试阶段的“专业能力测试”，改为笔试直接单列“计算机专业知识考试”</strong>，与“职业能力测验”合并在 <strong>120 分钟</strong>内考完。</li>
+<li>所有直属单位计算机类岗位（外汇交易中心、清算总中心、金融基础数据中心等）<strong>统一命卷</strong>，因此试卷必然同时兼顾：<strong>计算机核心基础（约占专业课 65%~70%）+ 央行金融科技/安全合规/分布式架构（约占 30%~35%）</strong>。</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-2">二、在职党 20 天（12.7 — 12.26）科学打卡表</h3>
+<blockquote class="callout"><p><strong>在职备考铁律</strong>：</p>
+<ul>
+<li><strong>工作日</strong>：每天 <strong>1.5 ~ 2 小时</strong>（通勤碎片 25 分钟背表/看速记 + 晚间专注 1.25~1.5 小时学 1 个模块，保证睡眠不崩盘）。</li>
+<li><strong>周末/休息日</strong>：每天 <strong>5 ~ 6 小时</strong>（上午 2.5~3h + 下午 2.5~3h，用于吃透大章、练主观题、全真模拟）。</li>
+<li><strong>星级取舍策略</strong>（时间极紧时按优先级保分）：<ul>
+<li><code>★★★ 必背必拿分</code>：2027 考纲点名科目 + 外汇交易中心核心职责（网、库、数据结构、OS、安全国密、央行3号令、分布式高可用、五大主观母题）——<strong>必须 100% 吃透</strong>。</li>
+<li><code>★★ 高频拉分项</code>：计组核心、软工测试与读程、支付清算/CIPS/数字人民币、云原生、大模型金融落地——<strong>通读理解，记住关键对比点</strong>。</li>
+<li><code>★ 了解项</code>：偏门细节或复杂底层公式——<strong>看懂结论即可，不纠结推导</strong>。</li>
+</ul></li>
+</ul></blockquote>
+<div class="table-wrap plan-table-wrap"><table class="plan-table" id="study-plan-table"><thead><tr>
+<th style="text-align:center;width:44px">打卡</th>
+<th style="text-align:left">日期</th>
+<th style="text-align:center">星期</th>
+<th style="text-align:center">时长</th>
+<th style="text-align:left">今日唯一核心任务（直接对应本手册章节）</th>
+<th style="text-align:left">职测微保持（防手生）</th>
+</tr></thead><tbody>
+<tr class="plan-row" data-day="12.07">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.07" aria-label="完成 12.07 打卡"></td>
+<td style="text-align:left"><strong>12.07</strong></td>
+<td style="text-align:center">一</td>
+<td style="text-align:center">1.5h</td>
+<td style="text-align:left">确认是否完成笔试确认！学完 <strong><a class="plan-jump" href="#ch-1">第1章</a> 计算机网络（1.1–1.3：分层+子网划分手算）</strong></td>
+<td style="text-align:left">无（先进入状态）</td>
+</tr>
+<tr class="plan-row" data-day="12.08">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.08" aria-label="完成 12.08 打卡"></td>
+<td style="text-align:left"><strong>12.08</strong></td>
+<td style="text-align:center">二</td>
+<td style="text-align:center">1.5h</td>
+<td style="text-align:left">学完 <strong><a class="plan-jump" href="#ch-1">第1章</a> 计算机网络（1.4–1.5：TCP握手挥手/拥塞控制 + HTTP/HTTPS）</strong></td>
+<td style="text-align:left">资料分析 1 篇（10min）</td>
+</tr>
+<tr class="plan-row" data-day="12.09">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.09" aria-label="完成 12.09 打卡"></td>
+<td style="text-align:left"><strong>12.09</strong></td>
+<td style="text-align:center">三</td>
+<td style="text-align:center">1.5h</td>
+<td style="text-align:left">学完 <strong><a class="plan-jump" href="#ch-2">第2章</a> 数据库（2.1–2.3：关系代数、1NF~BCNF 范式拆分 + SQL 实战）</strong></td>
+<td style="text-align:left">判断推理 10 题（10min）</td>
+</tr>
+<tr class="plan-row" data-day="12.10">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.10" aria-label="完成 12.10 打卡"></td>
+<td style="text-align:left"><strong>12.10</strong></td>
+<td style="text-align:center">四</td>
+<td style="text-align:center">1.5h</td>
+<td style="text-align:left"><strong>【12:00前确认笔试截止！】</strong> 学完 <strong><a class="plan-jump" href="#ch-2">第2章</a> 数据库（2.4–2.6：B+树索引、ACID/隔离级别/MVCC、Redis）</strong></td>
+<td style="text-align:left">言语理解 10 题（10min）</td>
+</tr>
+<tr class="plan-row" data-day="12.11">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.11" aria-label="完成 12.11 打卡"></td>
+<td style="text-align:left"><strong>12.11</strong></td>
+<td style="text-align:center">五</td>
+<td style="text-align:center">1.5h</td>
+<td style="text-align:left">学完 <strong><a class="plan-jump" href="#ch-3">第3章</a> 数据结构（3.1–3.3：复杂度、栈队、二叉树遍历与还原、哈夫曼WPL）</strong></td>
+<td style="text-align:left">资料分析 1 篇（10min）</td>
+</tr>
+<tr class="plan-row is-weekend" data-day="12.12">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.12" aria-label="完成 12.12 打卡"></td>
+<td style="text-align:left"><strong>12.12</strong></td>
+<td style="text-align:center"><strong>六</strong></td>
+<td style="text-align:center"><strong>5h</strong></td>
+<td style="text-align:left">上午：学完 <strong><a class="plan-jump" href="#ch-3">第3章</a>（3.4–3.5：图论 + 八大排序终极表）</strong> + 默写排序表<br>下午：学完 <strong><a class="plan-jump" href="#ch-4">第4章</a> 操作系统（4.1–4.4：进程线程、调度算法、PV操作、死锁与银行家算法）</strong></td>
+<td style="text-align:left">职测定时 30 题（30min）</td>
+</tr>
+<tr class="plan-row is-weekend" data-day="12.13">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.13" aria-label="完成 12.13 打卡"></td>
+<td style="text-align:left"><strong>12.13</strong></td>
+<td style="text-align:center"><strong>日</strong></td>
+<td style="text-align:center"><strong>5h</strong></td>
+<td style="text-align:left">上午：学完 <strong><a class="plan-jump" href="#ch-4">第4章</a>（4.5–4.6：分页分段、页面置换LRU/FIFO/OPT、文件系统与epoll）</strong><br>下午：学完 <strong><a class="plan-jump" href="#ch-5">第5章</a> 信息安全与密码学（全部：CIA、加密、国密SM2/3/4/9、Web攻防、等保2.0）</strong></td>
+<td style="text-align:left">职测定时 30 题（30min）</td>
+</tr>
+<tr class="plan-row" data-day="12.14">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.14" aria-label="完成 12.14 打卡"></td>
+<td style="text-align:left"><strong>12.14</strong></td>
+<td style="text-align:center">一</td>
+<td style="text-align:center">1.5h</td>
+<td style="text-align:left">学完 <strong><a class="plan-jump" href="#ch-6">第6章</a> 计算机组成原理（原反补移码、Cache映射、RAID级别、流水线/DMA）</strong></td>
+<td style="text-align:left">资料分析 1 篇（10min）</td>
+</tr>
+<tr class="plan-row" data-day="12.15">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.15" aria-label="完成 12.15 打卡"></td>
+<td style="text-align:left"><strong>12.15</strong></td>
+<td style="text-align:center">二</td>
+<td style="text-align:center">1.5h</td>
+<td style="text-align:left">学完 <strong><a class="plan-jump" href="#ch-7">第7章</a> 软件工程与程序设计（7.1–7.2：开发模型、测试覆盖、UML、设计模式）</strong></td>
+<td style="text-align:left">判断推理 10 题（10min）</td>
+</tr>
+<tr class="plan-row" data-day="12.16">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.16" aria-label="完成 12.16 打卡"></td>
+<td style="text-align:left"><strong>12.16</strong></td>
+<td style="text-align:center">三</td>
+<td style="text-align:center">1.5h</td>
+<td style="text-align:left">学完 <strong><a class="plan-jump" href="#ch-7">第7章</a> 程序读程（7.3：C/C++/Java/Python高频坑点与4道读程手推）</strong></td>
+<td style="text-align:left">言语理解 10 题（10min）</td>
+</tr>
+<tr class="plan-row" data-day="12.17">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.17" aria-label="完成 12.17 打卡"></td>
+<td style="text-align:left"><strong>12.17</strong></td>
+<td style="text-align:center">四</td>
+<td style="text-align:center">1.5h</td>
+<td style="text-align:left">学完 <strong><a class="plan-jump" href="#ch-8">第8章</a> 央行支付清算、数字人民币与外汇交易中心 CFETS 业务</strong></td>
+<td style="text-align:left">资料分析 1 篇（10min）</td>
+</tr>
+<tr class="plan-row" data-day="12.18">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.18" aria-label="完成 12.18 打卡"></td>
+<td style="text-align:left"><strong>12.18</strong></td>
+<td style="text-align:center">五</td>
+<td style="text-align:center">1.5h</td>
+<td style="text-align:left">学完 <strong><a class="plan-jump" href="#ch-9">第9章</a> 分布式架构、高可用容灾、支付一致性与云原生 K8s</strong></td>
+<td style="text-align:left">判断推理 10 题（10min）</td>
+</tr>
+<tr class="plan-row is-weekend" data-day="12.19">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.19" aria-label="完成 12.19 打卡"></td>
+<td style="text-align:left"><strong>12.19</strong></td>
+<td style="text-align:center"><strong>六</strong></td>
+<td style="text-align:center"><strong>5.5h</strong></td>
+<td style="text-align:left">上午：学完 <strong><a class="plan-jump" href="#ch-10">第10章</a> 数据治理、安全合规与央行2025年3号令</strong> + <strong><a class="plan-jump" href="#ch-11">第11章</a> 金融大模型与监管科技</strong><br>下午：精读并整理 <strong>第三篇：<a class="plan-jump" href="#essay-1">主观母题 1、2、3</a>（架构迁移、两地三中心容灾、支付一致性）</strong>，手写提纲背关键词</td>
+<td style="text-align:left">职测限时套卷 45min</td>
+</tr>
+<tr class="plan-row is-weekend" data-day="12.20">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.20" aria-label="完成 12.20 打卡"></td>
+<td style="text-align:left"><strong>12.20</strong></td>
+<td style="text-align:center"><strong>日</strong></td>
+<td style="text-align:center"><strong>5.5h</strong></td>
+<td style="text-align:left">上午：精读并手写提纲 <strong>第三篇：<a class="plan-jump" href="#essay-4">主观母题 4、5</a>（数据分级与外包合规、大模型金融落地风控）</strong><br>下午：用 1 套真题/软考软件设计师上午卷 + 职测卷，严格卡 <strong>120 分钟全真模拟</strong> + 复盘错题</td>
+<td style="text-align:left">包含在模考内</td>
+</tr>
+<tr class="plan-row" data-day="12.21">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.21" aria-label="完成 12.21 打卡"></td>
+<td style="text-align:left"><strong>12.21</strong></td>
+<td style="text-align:center">一</td>
+<td style="text-align:center">1.5h</td>
+<td style="text-align:left">二刷巩固薄弱点：手算复盘 <strong>子网划分 + 二叉树还原 + 范式拆分 + 银行家算法 + LRU置换</strong></td>
+<td style="text-align:left">资料分析 1 篇（10min）</td>
+</tr>
+<tr class="plan-row" data-day="12.22">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.22" aria-label="完成 12.22 打卡"></td>
+<td style="text-align:left"><strong>12.22</strong></td>
+<td style="text-align:center">二</td>
+<td style="text-align:center">1.5h</td>
+<td style="text-align:left">二刷背诵 <strong>国密算法 + 等保2.0 + 央行3号令 + 排序表 + 数据库隔离级别/MVCC</strong></td>
+<td style="text-align:left">判断推理 10 题（10min）</td>
+</tr>
+<tr class="plan-row" data-day="12.23">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.23" aria-label="完成 12.23 打卡"></td>
+<td style="text-align:left"><strong>12.23</strong></td>
+<td style="text-align:center">三</td>
+<td style="text-align:center">1.5h</td>
+<td style="text-align:left">二刷背诵 <strong><a class="plan-jump" href="#essay-1">主观母题 1–3</a> 核心骨架</strong>（四步法：拆业务→选架构→点技术→兜风险）</td>
+<td style="text-align:left">言语理解 10 题（10min）</td>
+</tr>
+<tr class="plan-row" data-day="12.24">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.24" aria-label="完成 12.24 打卡"></td>
+<td style="text-align:left"><strong>12.24</strong></td>
+<td style="text-align:center">四</td>
+<td style="text-align:center">1.5h</td>
+<td style="text-align:left">二刷背诵 <strong><a class="plan-jump" href="#essay-4">主观母题 4–5</a> 核心骨架</strong> + 央行支付/数字人民币/CFETS高频名词</td>
+<td style="text-align:left">资料分析 1 篇（10min）</td>
+</tr>
+<tr class="plan-row" data-day="12.25">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.25" aria-label="完成 12.25 打卡"></td>
+<td style="text-align:left"><strong>12.25</strong></td>
+<td style="text-align:center">五</td>
+<td style="text-align:center">1.5h</td>
+<td style="text-align:left">打印准考证；快速通读 <strong><a class="plan-jump" href="#part-4">第四篇</a>：考前10分钟一页纸速记总表</strong> + 错题查漏</td>
+<td style="text-align:left">复盘职测公式</td>
+</tr>
+<tr class="plan-row is-weekend" data-day="12.26">
+<td style="text-align:center"><input type="checkbox" class="day-check" data-day="12.26" aria-label="完成 12.26 打卡"></td>
+<td style="text-align:left"><strong>12.26</strong></td>
+<td style="text-align:center"><strong>六</strong></td>
+<td style="text-align:center"><strong>4h</strong></td>
+<td style="text-align:left">上午：再卡 <strong>120 分钟</strong>做最后 1 次节奏演练（重点练取舍和涂卡速度）；<br>下午：仅看 <strong><a class="plan-jump" href="#part-4">第四篇</a>速记总表</strong> 与 <strong>5道主观题标题骨架</strong>，晚上 22:30 前休息</td>
+<td style="text-align:left">包含在演练内</td>
+</tr>
+<tr class="plan-row is-weekend is-exam" data-day="12.27">
+<td style="text-align:center"><span class="exam-flag">🎯</span></td>
+<td style="text-align:left"><strong>12.27</strong></td>
+<td style="text-align:center"><strong>日</strong></td>
+<td style="text-align:center">考试</td>
+<td style="text-align:left">携带身份证、准考证、2B铅笔、橡皮、黑色签字笔，提前 40 分钟到达上海考场！</td>
+<td style="text-align:left">—</td>
+</tr>
+</tbody></table></div>
+<hr>
+<div class="part-banner" id="part-1"><h1>第一篇：计算机专业核心基本盘（占专业课约 65%~70%）</h1></div>
+<hr>
+<h2 id="ch-1" class="chapter-h2"><span class="h2-text">第 1 章 计算机网络（<span class="star star-3" title="核心必背">★★★</span> 最稳拿分区）</span><button type="button" class="master-btn" data-chapter="ch-1" onclick="toggleMaster('ch-1')">未掌握</button></h2>
+<h3 id="sec-3">1.1 OSI 七层与 TCP/IP 四层体系对照（<span class="star star-3" title="核心必背">★★★</span> 必背）</h3>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">OSI 七层模型</th>
+<th style="text-align:left">TCP/IP 四层模型</th>
+<th style="text-align:left">传输数据单元（PDU）</th>
+<th style="text-align:left">典型设备</th>
+<th style="text-align:left">核心协议（必须熟记归属层）</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>应用层</strong></td>
+<td style="text-align:left"><strong>应用层</strong></td>
+<td style="text-align:left">报文（Message）</td>
+<td style="text-align:left">网关/应用层防火墙</td>
+<td style="text-align:left">HTTP、HTTPS、FTP(20/21)、SMTP(25)、POP3(110)、DNS(53)、SSH(22)、Telnet(23)、SNMP(161)、DHCP(67/68)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>表示层</strong></td>
+<td style="text-align:left">↑（并入应用层）</td>
+<td style="text-align:left">报文</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">数据加密/解密（TLS/SSL）、压缩/解压、字符编码（ASCII/UTF-8）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>会话层</strong></td>
+<td style="text-align:left">↑（并入应用层）</td>
+<td style="text-align:left">报文</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">建立、管理和终止会话（断点续传、RPC、NetBIOS）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>传输层</strong></td>
+<td style="text-align:left"><strong>传输层</strong></td>
+<td style="text-align:left">报文段（Segment, TCP）<br>用户数据报（UDP）</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><strong>TCP</strong>（可靠、面向连接）、<strong>UDP</strong>（不可靠、无连接）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>网络层</strong></td>
+<td style="text-align:left"><strong>网际层（IP层）</strong></td>
+<td style="text-align:left">分组/包（Packet）</td>
+<td style="text-align:left"><strong>路由器</strong>、三层交换机</td>
+<td style="text-align:left"><strong>IP（IPv4/IPv6）</strong>、<strong>ICMP</strong>、<strong>ARP</strong>、<strong>RARP</strong>、<strong>IGMP</strong>、<strong>RIP</strong>、<strong>OSPF</strong>、<strong>BGP</strong>、IPSec</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>数据链路层</strong></td>
+<td style="text-align:left"><strong>网络接口层</strong></td>
+<td style="text-align:left">帧（Frame）</td>
+<td style="text-align:left"><strong>交换机（二层）</strong>、网桥、网卡</td>
+<td style="text-align:left">Ethernet（以太网）、PPP、HDLC、802.11（Wi-Fi）、STP（生成树协议）、VLAN（802.1Q）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>物理层</strong></td>
+<td style="text-align:left">↑（并入接口层）</td>
+<td style="text-align:left">比特（Bit）</td>
+<td style="text-align:left"><strong>集线器（Hub）</strong>、中继器</td>
+<td style="text-align:left">双绞线、光纤、同轴电缆、集线器电气与机械特性</td>
+</tr>
+</tbody></table></div>
+<p><strong>高频考点辨析</strong>：</p>
+<ul>
+<li><strong>冲突域 vs 广播域</strong>：<ul>
+<li><strong>集线器（物理层）</strong>：所有端口在<strong>同一个冲突域</strong>，也是<strong>同一个广播域</strong>（半双工，带宽共享）。</li>
+<li><strong>交换机（数据链路层）</strong>：<strong>每个端口隔离冲突域</strong>，但默认所有端口在<strong>同一个广播域</strong>（划分 VLAN 后可隔离广播域）。</li>
+<li><strong>路由器（网络层）</strong>：<strong>每个接口既隔离冲突域，又隔离广播域</strong>。</li>
+</ul></li>
+<li><strong>端口归属陷阱</strong>：<ul>
+<li><strong>RIP</strong> 属于应用层协议（封装在 <strong>UDP 520</strong>），但功能服务于网络层路由；</li>
+<li><strong>OSPF</strong> 直接封装在 <strong>IP</strong> 数据报中（协议号 89）；</li>
+<li><strong>BGP</strong> 封装在 <strong>TCP 179</strong> 中；</li>
+<li><strong>DNS</strong> 常规域名查询用 <strong>UDP 53</strong>，区域传送或报文超过 512 字节用 <strong>TCP 53</strong>。</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="sec-4">1.2 数据链路层与 ARP 工作原理（<span class="star star-2" title="高频拉分">★★</span> 高频）</h3>
+<ol>
+<li><strong>差错检测</strong>：<ul>
+<li><strong>奇偶校验</strong>：只能检出奇数位错，不能纠错。</li>
+<li><strong>CRC（循环冗余检验）</strong>：以太网帧尾 FCS 采用 CRC，检错能力极强，但链路层仅<strong>检错丢弃</strong>，不保证可靠重传（可靠传输交给 TCP）。</li>
+</ul></li>
+<li><strong>介质访问控制（CSMA/CD vs CSMA/CA）</strong>：<ul>
+<li><strong>CSMA/CD（载波监听多点接入/碰撞检测）</strong>：用于<strong>有线传统以太网</strong>（半双工），核心是“先听后发、边发边听、冲突停发、随机重发（二进制指数退避算法）”。</li>
+<li><strong>CSMA/CA（碰撞避免）</strong>：用于 <strong>Wi-Fi（802.11）无线局域网</strong>，因无线存在“隐蔽站”且无法边发边检测碰撞，采用帧间间隔 + RTS/CTS 预约信道机制。</li>
+</ul></li>
+<li><strong>交换机自学习</strong>：交换机收到帧后，记录<strong>源 MAC 地址 + 进端口号</strong>写入 MAC 地址表；查表转发<strong>目的 MAC</strong>，若表中无记录或为广播 MAC（<code>FF-FF-FF-FF-FF-FF</code>），则向除入端口外的所有端口<strong>泛洪（广播）</strong>。</li>
+<li><strong>ARP 协议（地址解析协议，已知 IP 查 MAC）</strong>：<ul>
+<li>主机 A 查本地 ARP 缓存表，若无目的 IP 对应的 MAC：</li>
+<li>若在同一局域网：广播发送 <strong>ARP 请求</strong>（“谁的 IP 是 X？请把 MAC 告诉我”），目的主机 B <strong>单播回复 ARP 响应</strong>；</li>
+<li>若不在同一局域网：主机 A 用 ARP 查询的是<strong>默认网关（路由器接口）的 MAC 地址</strong>！跨网段转发时，<strong>源/目的 IP 地址全程不变（NAT 除外），源/目的 MAC 地址每经过一跳路由器都会改变</strong>。</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-5">1.3 网络层与子网划分手算全攻略（<span class="star star-3" title="核心必背">★★★</span> 必考计算）</h3>
+<h4 id="sec-6">1. IPv4 分类与特殊地址</h4>
+<ul>
+<li><strong>A 类</strong>：<code>1.0.0.0 ~ 126.255.255.255</code>（默认掩码 <code>/8</code>）；其中 <code>127.0.0.0/8</code> 为<strong>本地环回地址</strong>（如 <code>127.0.0.1</code>），<code>0.0.0.0</code> 表示本网络/默认路由。</li>
+<li><strong>B 类</strong>：<code>128.0.0.0 ~ 191.255.255.255</code>（默认掩码 <code>/16</code>）。</li>
+<li><strong>C 类</strong>：<code>192.0.0.0 ~ 223.255.255.255</code>（默认掩码 <code>/24</code>）。</li>
+<li><strong>D 类</strong>：<code>224.0.0.0 ~ 239.255.255.255</code>（多播/组播地址）；<strong>E 类</strong>：<code>240 ~ 255</code>（保留实验）。</li>
+<li><strong>三大私网地址段（必背！不能在公网直接路由，需经 NAT 转换）</strong>：<ul>
+<li>A 类私网：<code>10.0.0.0 ~ 10.255.255.255</code>（<code>10.0.0.0/8</code>）</li>
+<li>B 类私网：<code>172.16.0.0 ~ 172.31.255.255</code>（<code>172.16.0.0/12</code>）</li>
+<li>C 类私网：<code>192.168.0.0 ~ 192.168.255.255</code>（<code>192.168.0.0/16</code>）</li>
+</ul></li>
+</ul>
+<h4 id="sec-7">2. 子网划分与 CIDR 手算三步法（考试直接套用！）</h4>
+<p><strong>核心公式</strong>：</p>
+<ul>
+<li>设网络前缀长度为 <code>/n</code>，则主机位数 <span class="math">h = 32 - n</span>；</li>
+<li>该子网总 IP 数 = <span class="math">2<sup>h</sup></span>，<strong>可用主机数 = <span class="math">2<sup>h</sup> - 2</span></strong>（扣除全 0 的<strong>网络地址</strong>和全 1 的<strong>广播地址</strong>）；</li>
+<li><strong>块大小（步长）</strong> = <span class="math">256 - <span class="mtext">对应字节的掩码值</span></span>。</li>
+</ul>
+<blockquote class="callout callout-example"><p><strong>【手算例题 1：已知 IP 和掩码，求网络地址、广播地址、可用范围】</strong> 题目：某主机 IP 为 <code>192.168.10.138/26</code>，求其所在子网的网络号、广播地址和可用主机数。 <strong>解答</strong>：</p>
+<ol>
+<li>算主机位与掩码：<code>/26</code> 说明前 26 位是 1，后 <span class="math">32-26=6</span> 位是 0。前 3 字节全 255，第 4 字节前 2 位为 1（<code>11000000</code> = <span class="math">128+64=192</span>），所以掩码是 <code>255.255.255.192</code>。</li>
+<li>算步长：<span class="math">256 - 192 = 64</span>。第 4 字节的子网起始点必然是 64 的倍数：<code>0, 64, 128, 192</code>。</li>
+<li>定位落点：<code>138</code> 落在 <code>[128, 191]</code> 之间！<ul>
+<li><strong>网络地址</strong>：<code>192.168.10.128</code></li>
+<li><strong>广播地址</strong>：<code>192.168.10.191</code>（下一子网起始 192 减 1）</li>
+<li><strong>可用 IP 范围</strong>：<code>192.168.10.129 ~ 192.168.10.190</code></li>
+<li><strong>可用主机数</strong>：<span class="math">2<sup>6</sup> - 2 = 62</span> 台。</li>
+</ul></li>
+</ol></blockquote>
+<blockquote class="callout callout-example"><p><strong>【手算例题 2：按需划分子网】</strong> 题目：公司拿到 <code>192.168.1.0/24</code>，需划分为 5 个部门，每个部门最多 28 台主机，子网掩码应设为多少？ <strong>解答</strong>：</p>
+<ol>
+<li>按子网数算借位：需要 5 个子网，<span class="math">2<sup>2</sup>=4 &lt; 5 ≤ 2<sup>3</sup>=8</span>，至少向主机位借 <strong>3 位</strong>，新前缀 <code>/24 + 3 = /27</code>。</li>
+<li>验算主机数：剩余主机位 <span class="math">32-27=5</span> 位，可用主机数 <span class="math">2<sup>5</sup> - 2 = 30 ≥ 28</span>，满足要求！</li>
+<li>得出掩码：<code>/27</code> 对应第 4 字节 <code>11100000</code> = <span class="math">128+64+32=224</span>，即 <code>255.255.255.224</code>。</li>
+</ol></blockquote>
+<blockquote class="callout callout-example"><p><strong>【手算例题 3：CIDR 路由聚合（超网）】</strong> 题目：聚合以下 4 个网段：<code>172.16.12.0/24</code>、<code>172.16.13.0/24</code>、<code>172.16.14.0/24</code>、<code>172.16.15.0/24</code>。 <strong>解答</strong>：前两字节相同（16位），展开第 3 字节二进制：</p>
+<ul>
+<li><code>12</code> = <code>0000 1100</code></li>
+<li><code>13</code> = <code>0000 1101</code></li>
+<li><code>14</code> = <code>0000 1110</code></li>
+<li><code>15</code> = <code>0000 1111</code></li>
+</ul>
+<p>公共前缀是前 6 位 <code>0000 11</code>（总前缀 <span class="math">16+6=22</span> 位），其余补 0 为 <code>12</code>，聚合结果 = <strong><code>172.16.12.0/22</code></strong>。</p></blockquote>
+<h4 id="sec-8">3. 三大路由协议终极对比（<span class="star star-3" title="核心必背">★★★</span> 高频单选/多选）</h4>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">对比维度</th>
+<th style="text-align:left">RIP（路由信息协议）</th>
+<th style="text-align:left">OSPF（开放最短路径优先）</th>
+<th style="text-align:left">BGP（边界网关协议）</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>类别</strong></td>
+<td style="text-align:left">内部网关协议（IGP）</td>
+<td style="text-align:left">内部网关协议（IGP）</td>
+<td style="text-align:left"><strong>外部网关协议（EGP）</strong>（自治系统 AS 之间）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>算法</strong></td>
+<td style="text-align:left"><strong>距离向量算法</strong>（Bellman-Ford）</td>
+<td style="text-align:left"><strong>链路状态算法</strong>（Dijkstra 最短路径）</td>
+<td style="text-align:left"><strong>路径向量协议</strong>（基于策略，防环路）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>度量标准</strong></td>
+<td style="text-align:left"><strong>跳数</strong>（最大 15 跳，16 跳不可达）</td>
+<td style="text-align:left">代价（Cost，主要与链路带宽反比）</td>
+<td style="text-align:left">路径属性（AS-PATH、本地优先等策略）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>交换对象与方式</strong></td>
+<td style="text-align:left">仅与<strong>相邻路由器</strong>定期（30s）交换<strong>全部路由表</strong></td>
+<td style="text-align:left">向本区域<strong>所有路由器</strong>泛洪<strong>链路状态变化</strong></td>
+<td style="text-align:left">仅在 BGP 发言人之间交换可达性信息</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>传输封装</strong></td>
+<td style="text-align:left"><strong>UDP（520端口）</strong></td>
+<td style="text-align:left"><strong>直接封装在 IP 中</strong></td>
+<td style="text-align:left"><strong>TCP（179端口）</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>适用规模</strong></td>
+<td style="text-align:left">小型网络（存在“坏消息传得慢”计数到无穷问题）</td>
+<td style="text-align:left">中大型企业/金融专网（支持划分区域 Area 0 骨干区）</td>
+<td style="text-align:left">互联网主干网自治系统互联</td>
+</tr>
+</tbody></table></div>
+<h4 id="sec-9">4. 其他网络层高频点</h4>
+<ul>
+<li><strong>ICMP</strong>：差错报告（终点不可达、时间超过、参数问题、重定向）和询问报文（回送请求/回答 → <strong><code>ping</code></strong>；利用 IP 首部 TTL 逐次加 1 触发超时报文 → <strong><code>traceroute/tracert</code></strong>）。</li>
+<li><strong>NAT/NAPT</strong>：将内网私有 IP（+端口）映射为公网 IP（+端口），既缓解 IPv4 地址短缺，也隐藏内部网络拓扑。</li>
+<li><strong>IPv6 核心特征</strong>：<strong>128 位</strong>地址（冒号十六进制表示）、<strong>固定 40 字节基本首部</strong>（取消首部校验和与路由器分片以提高转发效率，分片由源主机完成）、内置 IPSec 支持、支持无状态地址自动配置（SLAAC）。</li>
+</ul>
+<hr>
+<h3 id="sec-10">1.4 传输层核心：TCP 与 UDP（<span class="star star-3" title="核心必背">★★★</span> 必考重灾区）</h3>
+<h4 id="sec-11">1. TCP vs UDP 核心对比</h4>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">维度</th>
+<th style="text-align:left">TCP（传输控制协议）</th>
+<th style="text-align:left">UDP（用户数据报协议）</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>连接性</strong></td>
+<td style="text-align:left">面向连接（三次握手建立，四次挥手释放）</td>
+<td style="text-align:left">无连接（发前不握手）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>可靠性</strong></td>
+<td style="text-align:left">可靠传输（确认 ACK、超时重传、序号排序、校验和）</td>
+<td style="text-align:left">尽最大努力交付，不可靠</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>传输方式</strong></td>
+<td style="text-align:left"><strong>面向字节流</strong>（无消息边界，可能粘包/拆包）</td>
+<td style="text-align:left"><strong>面向报文</strong>（保留应用层报文边界）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>通信模式</strong></td>
+<td style="text-align:left">仅支持一对一（单播）</td>
+<td style="text-align:left">支持一对一、一对多（组播/广播）、多对多</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>首部开销</strong></td>
+<td style="text-align:left">最小 <strong>20 字节</strong>（最多 60 字节）</td>
+<td style="text-align:left">固定 <strong>8 字节</strong>（源端口、目的端口、长度、校验和）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>拥塞/流量控制</strong></td>
+<td style="text-align:left">有流量控制（滑动窗口）和拥塞控制</td>
+<td style="text-align:left">无流量控制、无拥塞控制</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>金融/典型场景</strong></td>
+<td style="text-align:left">核心交易报文、支付指令、HTTPS、数据库连接</td>
+<td style="text-align:left">实时高频行情广播（组播）、DNS、音视频、QUIC(HTTP/3)</td>
+</tr>
+</tbody></table></div>
+<h4 id="sec-12">2. TCP 三次握手与四次挥手（<span class="star star-3" title="核心必背">★★★</span> 必背细节）</h4>
+<ul>
+<li><strong>三次握手（建立连接）</strong>：<ol>
+<li><strong>第一次</strong>：Client → Server：<code>SYN=1, seq=x</code>（Client 进入 <code>SYN_SENT</code>）</li>
+<li><strong>第二次</strong>：Server → Client：<code>SYN=1, ACK=1, seq=y, ack=x+1</code>（Server 进入 <code>SYN_RCVD</code>）</li>
+<li><strong>第三次</strong>：Client → Server：<code>ACK=1, seq=x+1, ack=y+1</code>（双方进入 <code>ESTABLISHED</code>；<strong>第三次握手可以携带应用层数据，前两次不可以</strong>）</li>
+</ol><ul>
+<li><strong>为什么必须是三次，不能两次？</strong><ol>
+<li><strong>防止已失效的历史连接请求突然到达服务器造成资源浪费</strong>（若网络中滞留的旧 SYN 到达，服务器若两次握手就直接建连并分配资源，客户端不认账会导致服务器空耗资源）；</li>
+<li><strong>同步双方初始序列号（ISN）并确认双方收发能力都正常</strong>。</li>
+</ol></li>
+<li><strong>安全关联（SYN Flood 攻击）</strong>：攻击者伪造源 IP 发送大量 SYN 包，占满服务器半连接队列（<code>SYN_RCVD</code> 状态）。防御：<strong>SYN Cookie</strong>、缩短 SYN 超时时间、增大半连接队列。</li>
+</ul></li>
+<li><strong>四次挥手（断开连接，全双工关闭）</strong>：<ol>
+<li><strong>第一次</strong>：Client → Server：<code>FIN=1, seq=u</code>（Client 进入 <code>FIN_WAIT_1</code>，表示“我没数据发了，但还能收”）</li>
+<li><strong>第二次</strong>：Server → Client：<code>ACK=1, seq=v, ack=u+1</code>（Server 进入 <code>CLOSE_WAIT</code>，Client 进入 <code>FIN_WAIT_2</code>；此时处于<strong>半关闭状态</strong>，Server 可能还有未发完的数据继续发给 Client）</li>
+<li><strong>第三次</strong>：Server 发完数据后 → Client：<code>FIN=1, ACK=1, seq=w, ack=u+1</code>（Server 进入 <code>LAST_ACK</code>）</li>
+<li><strong>第四次</strong>：Client → Server：<code>ACK=1, seq=u+1, ack=w+1</code>（Client 进入 <strong><code>TIME_WAIT</code></strong>，等待 <strong>2MSL</strong> 后 <code>CLOSED</code>；Server 收到 ACK 后立即 <code>CLOSED</code>）</li>
+</ol><ul>
+<li><strong>为什么挥手要四次？</strong> 因为 TCP 是<strong>全双工</strong>的，被动关闭方收到 FIN 时可能还有数据待发送，因此先回 ACK，等自己数据发完再发 FIN（不能把 ACK 和 FIN 合并，除非被动方正好也无数据可发）。</li>
+<li><strong>为什么主动关闭方必须等待 <code>TIME_WAIT = 2MSL</code>（最大报文段生存时间的 2 倍）？</strong><ol>
+<li><strong>保证最后一个 ACK 能可靠到达对端</strong>：若第 4 次 ACK 丢失，Server 会超时重传 FIN，Client 在 2MSL 内可收到并重发 ACK；</li>
+<li><strong>让本次连接产生的所有滞留报文在网络中彻底消失</strong>，防止旧报文干扰后续复用相同四元组的新连接。</li>
+</ol></li>
+<li><strong>运维高频考点</strong>：服务器出现大量 <code>CLOSE_WAIT</code> → 通常是<strong>程序 Bug（代码没调用 <code>close()</code> 关闭 Socket）</strong>；出现大量 <code>TIME_WAIT</code> → 高并发短连接主动断开过多（可通过连接池复用长连接或调优内核参数缓解）。</li>
+</ul></li>
+</ul>
+<h4 id="sec-13">3. 流量控制与拥塞控制（<span class="star star-3" title="核心必背">★★★</span> 必背与会算）</h4>
+<ul>
+<li><strong>流量控制（点对点，防接收方来不及收）</strong>：通过 TCP 首部的 <strong>接收窗口（rwnd）</strong> 实现滑动窗口控制；若接收窗口为 0，发送方启动<strong>持续计时器</strong>定期发零窗口探测报文，防死锁。</li>
+<li><strong>拥塞控制（全局网络，防网络拥堵丢包）</strong>：维护 <strong>拥塞窗口（cwnd）</strong> 和 <strong>慢开始门限（ssthresh）</strong>，发送窗口取 <code>min(rwnd, cwnd)</code>。<ol>
+<li><strong>慢开始（Slow Start）</strong>：从 <code>cwnd = 1 MSS</code> 开始，每经过 1 个 RTT <strong>指数翻倍</strong>（1→2→4→8…），直到 <code>cwnd &gt;= ssthresh</code>。</li>
+<li><strong>拥塞避免（Congestion Avoidance）</strong>：达到 <code>ssthresh</code> 后，每经过 1 个 RTT <strong>线性加 1</strong>（<code>cwnd = cwnd + 1</code>）。</li>
+<li><strong>发生“超时重传”（严重拥塞）</strong>：<code>ssthresh = 当前 cwnd / 2</code>，<strong><code>cwnd</code> 直接降回 1</strong>，重新进入慢开始！</li>
+<li><strong>快重传与快恢复（轻度拥塞，收到 3 个冗余 ACK）</strong>：不等超时立刻重传丢失报文；<code>ssthresh = 当前 cwnd / 2</code>，<strong><code>cwnd = 新的 ssthresh</code>（不降为 1）</strong>，直接进入拥塞避免线性增长！</li>
+</ol></li>
+</ul>
+<blockquote class="callout callout-example"><p><strong>【手算例题】</strong>：初始 <code>ssthresh = 16</code>，<code>cwnd = 1</code>。当 <code>cwnd = 24</code> 时发生超时；后续增长到 <code>cwnd = 16</code> 时收到 3 个冗余 ACK，求两次拥塞后的 <code>ssthresh</code> 和 <code>cwnd</code>。 <strong>解答</strong>：</p>
+<ul>
+<li><code>cwnd = 24</code> 超时 → <code>ssthresh = 24/2 = 12</code>，<code>cwnd = 1</code>；</li>
+<li><code>cwnd = 16</code> 收到 3 个重复 ACK（快恢复）→ <code>ssthresh = 16/2 = 8</code>，<code>cwnd = 8</code>（下个 RTT 变 9）。</li>
+</ul></blockquote>
+<hr>
+<h3 id="sec-14">1.5 应用层：DNS、HTTP 与 HTTPS（<span class="star star-3" title="核心必背">★★★</span> 必背）</h3>
+<ol>
+<li><strong>DNS 域名解析</strong>：<ul>
+<li>主机 → 本地域名服务器通常采用<strong>递归查询</strong>；本地域名服务器 → 根域名服务器 → 顶级域（<code>.com/.cn</code>）→ 权限域名服务器通常采用<strong>迭代查询</strong>。</li>
+<li>常见记录：<code>A</code>（域名→IPv4）、<code>AAAA</code>（域名→IPv6）、<code>CNAME</code>（别名）、<code>MX</code>（邮件服务器）。</li>
+</ul></li>
+<li><strong>HTTP 协议演进对比（极高频）</strong>：<ul>
+<li><strong>HTTP/1.0</strong>：默认短连接，每次请求都要重新 TCP 握手。</li>
+<li><strong>HTTP/1.1</strong>：默认<strong>持久连接（Keep-Alive）</strong>、支持管道化（但仍存在<strong>应用层队头阻塞</strong>）、新增 <code>Host</code> 头（支持虚拟主机）、支持断点续传（<code>Range</code>）。</li>
+<li><strong>HTTP/2.0</strong>：<strong>二进制分帧</strong>、<strong>多路复用</strong>（一条 TCP 连接并行传输多路请求，解决 HTTP 队头阻塞，但仍有 <strong>TCP 层队头阻塞</strong>）、<strong>头部压缩（HPACK）</strong>、服务端推送。</li>
+<li><strong>HTTP/3.0</strong>：底层放弃 TCP，改用基于 <strong>UDP 的 QUIC 协议</strong>，彻底消除 TCP 队头阻塞、支持 <strong>0-RTT/1-RTT 快速建连</strong>、连接迁移（切 Wi-Fi/5G 不断连）。</li>
+</ul></li>
+<li><strong>HTTP 高频状态码与方法</strong>：<ul>
+<li><strong>GET vs POST</strong>：GET 语义是获取资源（<strong>幂等、安全</strong>，参数在 URL，可缓存）；POST 语义是提交/创建资源（<strong>非幂等</strong>，参数在 Body）。<code>PUT</code>（全量更新，幂等）、<code>DELETE</code>（删除，幂等）。</li>
+<li><strong>高频状态码</strong>：<ul>
+<li><code>200 OK</code>（成功）、<code>204 No Content</code>（成功无内容）</li>
+<li><code>301 Moved Permanently</code>（永久重定向）、<code>302 Found</code>（临时重定向）、<code>304 Not Modified</code>（协商缓存命中，客户端直接用本地缓存）</li>
+<li><code>400 Bad Request</code>（语法错误）、<strong><code>401 Unauthorized</code>（未认证/未登录）</strong>、<strong><code>403 Forbidden</code>（已认证但无权限）</strong>、<code>404 Not Found</code>、<code>405 Method Not Allowed</code></li>
+<li><code>500 Internal Server Error</code>（服务器内部代码报错）、<strong><code>502 Bad Gateway</code>（网关收到上游无效响应）</strong>、<code>503 Service Unavailable</code>（服务过载/维护）、<strong><code>504 Gateway Timeout</code>（网关等待上游超时）</strong>。</li>
+</ul></li>
+</ul></li>
+<li><strong>HTTPS（HTTP + TLS/SSL）加密与握手核心（<span class="star star-3" title="核心必背">★★★</span> 必背）</strong>：<ul>
+<li><strong>HTTPS 解决三大问题</strong>：防窃听（对称加密）、防篡改（MAC/哈希摘要）、防冒充（CA 数字证书验证身份）。</li>
+<li><strong>为什么采用“混合加密”？</strong> 非对称加密安全但太慢，对称加密快但密钥难以安全分发；因此<strong>握手阶段用非对称加密安全协商会话密钥，数据传输阶段用对称加密高效传输</strong>。</li>
+<li><strong>TLS 1.2 简化四步握手</strong>：<ol>
+<li>ClientHello：发支持的 TLS 版本、加密套件列表、<strong>客户端随机数 R1</strong>；</li>
+<li>ServerHello + Certificate：确认版本和加密套件、发 <strong>服务端随机数 R2</strong> + <strong>数字证书（含服务器公钥）</strong>；</li>
+<li>客户端用内置 CA 根公钥验证证书合法性 → 生成 <strong>预主密钥（Pre-Master Secret）</strong>，用服务器公钥加密发给服务器 → 双方用 <code>R1 + R2 + 预主密钥</code> 独立算出相同的<strong>对称会话密钥</strong>；</li>
+<li>双方发送 <code>Change Cipher Spec</code> 与 <code>Finished</code> 密文验证，开始加密通信。（注：若用 <strong>ECDHE</strong> 密钥交换还具备<strong>前向保密性 PFS</strong>，即使服务器私钥日后泄露，历史流量也无法解密；TLS 1.3 已缩减至 <strong>1-RTT</strong> 握手）。</li>
+</ol></li>
+</ul></li>
+</ol>
+<hr>
+<h2 id="ch-2" class="chapter-h2"><span class="h2-text">第 2 章 数据库系统（<span class="star star-3" title="核心必背">★★★</span> 金融系统核心）</span><button type="button" class="master-btn" data-chapter="ch-2" onclick="toggleMaster('ch-2')">未掌握</button></h2>
+<h3 id="sec-15">2.1 关系模型与关系代数（<span class="star star-2" title="高频拉分">★★</span> 高频）</h3>
+<ol>
+<li><strong>键（码）概念辨析</strong>：<ul>
+<li><strong>超码（Superkey）</strong>：能唯一标识元组的属性集（可以包含多余属性）。</li>
+<li><strong>候选码（Candidate Key）</strong>：<strong>最小</strong>的超码（去掉任一属性就不再唯一）。</li>
+<li><strong>主码（Primary Key）</strong>：从候选码中选定一个作为主键；包含在任意候选码中的属性叫<strong>主属性</strong>，否则叫<strong>非主属性</strong>。</li>
+<li><strong>外码（Foreign Key）</strong>：参照另一表主码的属性。</li>
+</ul></li>
+<li><strong>三大完整性约束</strong>：<ul>
+<li><strong>实体完整性</strong>：主码的值不能为空（NULL），也不能重复。</li>
+<li><strong>参照完整性</strong>：外码的值要么为空（NULL），要么等于被参照表主码中的某个存在值。</li>
+<li><strong>用户自定义完整性</strong>：如余额 <code>&gt;= 0</code>、性别只能为男/女（CHECK/UNIQUE/NOT NULL）。</li>
+</ul></li>
+<li><strong>关系代数核心运算符</strong>：<ul>
+<li><strong>选择（<span class="math">σ</span>）</strong>：按行筛选（对应 SQL 的 <code>WHERE</code>）；</li>
+<li><strong>投影（<span class="math">π</span>）</strong>：按列选取并去重（对应 SQL 的 <code>SELECT DISTINCT</code>）；</li>
+<li><strong>自然连接（<span class="math">⋈</span>）</strong>：要求两表有同名属性，按同名属性等值连接并<strong>自动去掉重复列</strong>（注意：等值连接不去除重复列）；</li>
+<li><strong>除运算（<span class="math">÷</span>）</strong>：用于解决“查询选修了<strong>全部</strong>课程的学生”这类“全部/所有”问题。</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-16">2.2 关系规范化与范式拆分（<span class="star star-3" title="核心必背">★★★</span> 2027 考纲明确重点！）</h3>
+<p><strong>规范化目的</strong>：消除<strong>数据冗余、插入异常、删除异常、更新异常</strong>。</p>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">范式</th>
+<th style="text-align:left">核心定义（逐级递进，后一级必满足前一级）</th>
+<th style="text-align:left">消除的依赖问题</th>
+<th style="text-align:left">一句话速判法</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>1NF</strong></td>
+<td style="text-align:left">每个属性都是<strong>不可再分的原子值</strong>（无表中表、无多值列）</td>
+<td style="text-align:left">非原子字段</td>
+<td style="text-align:left">每一格只能放一个单值</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2NF</strong></td>
+<td style="text-align:left">满足 1NF，且每个<strong>非主属性完全函数依赖于候选码</strong></td>
+<td style="text-align:left">消除非主属性对码的<strong>部分函数依赖</strong></td>
+<td style="text-align:left"><strong>若主键是单属性，天然满足 2NF！</strong> 只有联合主键才可能违反 2NF</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3NF</strong></td>
+<td style="text-align:left">满足 2NF，且每个<strong>非主属性都不传递依赖于候选码</strong></td>
+<td style="text-align:left">消除非主属性对码的<strong>传递函数依赖</strong></td>
+<td style="text-align:left">非主键列之间不能存在决定关系（<span class="math">A → B → C</span>）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>BCNF</strong></td>
+<td style="text-align:left">满足 3NF，且<strong>每一个决定因素都包含候选码</strong>（任何非平凡函数依赖 <span class="math">X → Y</span> 中，<span class="math">X</span> 必须是超码）</td>
+<td style="text-align:left">消除<strong>主属性</strong>对码的部分和传递依赖</td>
+<td style="text-align:left">左边能决定别人的，自己必须是超码</td>
+</tr>
+</tbody></table></div>
+<blockquote class="callout callout-example"><p><strong>【实操例题：一步步判断并拆解范式】</strong> 设有交易明细表：<code>R(订单号, 机构号, 机构名称, 所属省份, 交易金额)</code>，已知： <code>(订单号, 机构号) → 交易金额</code>；<code>机构号 → 机构名称</code>；<code>机构号 → 所属省份</code>；<code>机构名称 → 所属省份</code>（假设机构名称唯一）。</p>
+<ul>
+<li><strong>第一步找候选码</strong>：<code>(订单号, 机构号)</code> 能决定所有属性，是唯一候选码。<ul>
+<li>主属性：<code>订单号</code>、<code>机构号</code>；非主属性：<code>机构名称</code>、<code>所属省份</code>、<code>交易金额</code>。</li>
+</ul></li>
+<li><strong>第二步判 2NF</strong>：<code>机构号 → 机构名称</code> 中，非主属性只依赖联合主键的一部分（部分依赖），故 <strong>仅满足 1NF，不满足 2NF</strong>！<ul>
+<li>拆分消除部分依赖：<ul>
+<li>表1：<code>订单明细(订单号, 机构号, 交易金额)</code>（主键 <code>(订单号, 机构号)</code> → 满足 BCNF）</li>
+<li>表2：<code>机构信息(机构号, 机构名称, 所属省份)</code>（主键 <code>机构号</code> → 满足 2NF）</li>
+</ul></li>
+</ul></li>
+<li><strong>第三步判 3NF</strong>：在表 2 中，<code>机构号 → 机构名称 → 所属省份</code>，存在非主属性对主码的<strong>传递依赖</strong>，故表 2 <strong>满足 2NF，不满足 3NF</strong>！<ul>
+<li>继续拆分消除传递依赖：<ul>
+<li>表2a：<code>机构(机构号, 机构名称)</code></li>
+<li>表2b：<code>机构地域(机构名称, 所属省份)</code> → 至此全部满足 3NF/BCNF！</li>
+</ul></li>
+</ul></li>
+<li><strong>工程权衡（反范式化）</strong>：范式越高，冗余越少，但查询时 <code>JOIN</code> 越多、性能越差。金融报表/查询类场景常适度<strong>反范式化</strong>（冗余常用字段）以“空间换时间”。</li>
+</ul></blockquote>
+<hr>
+<h3 id="sec-17">2.3 SQL 实战速通（<span class="star star-3" title="核心必背">★★★</span> 2027 考纲明确重点！）</h3>
+<h4 id="sec-18">1. SQL 逻辑执行顺序（必背！解错题神器）</h4>
+<div class="code-box"><div class="code-head"><span class="code-lang">TEXT</span><button class="copy-btn" type="button" onclick="copyCode(this)">复制</button></div><pre><code>编写顺序：SELECT → FROM → JOIN ... ON → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
+执行顺序：FROM → JOIN ... ON → WHERE → GROUP BY → HAVING → SELECT (含DISTINCT) → ORDER BY → LIMIT</code></pre></div>
+<p><strong>核心推论</strong>：</p>
+<ul>
+<li><code>WHERE</code> 在分组前执行，<strong>不能使用聚合函数</strong>（<code>COUNT/SUM/AVG/MAX/MIN</code>），也不能用 <code>SELECT</code> 里起的别名；</li>
+<li><code>HAVING</code> 在分组后执行，<strong>专门用来过滤分组后的聚合结果</strong>（如 <code>HAVING SUM(amount) &gt; 100000</code>）；</li>
+<li><code>COUNT(*)</code> / <code>COUNT(1)</code> 统计所有行（含 NULL），<strong><code>COUNT(列名)</code> 会忽略该列为 NULL 的行</strong>！</li>
+</ul>
+<h4 id="sec-19">2. 连接与集合操作对比</h4>
+<ul>
+<li><code>INNER JOIN</code>：只返回两表都匹配的行；</li>
+<li><code>LEFT JOIN</code>：保留左表全部行，右表匹配不上补 <code>NULL</code>（注意：对右表的过滤条件写在 <code>ON</code> 里会保留左表行，写在 <code>WHERE</code> 里会把补 <code>NULL</code> 的行滤掉导致退化成 <code>INNER JOIN</code>！）；</li>
+<li><code>UNION</code> vs <code>UNION ALL</code>：<code>UNION</code> 会合并并<strong>排序去重</strong>（慢）；<code>UNION ALL</code> 直接拼接<strong>不去重</strong>（快，优先用）。</li>
+</ul>
+<h4 id="sec-20">3. 金融高频 SQL 模板（直接看懂记住）</h4>
+<div class="code-box"><div class="code-head"><span class="code-lang">SQL</span><button class="copy-btn" type="button" onclick="copyCode(this)">复制</button></div><pre><code><span class="tok-com">-- 场景1：统计 2026年12月 每个机构成交总额超过 1 亿元的交易笔数与总额，按总额降序取前 10 名</span>
+<span class="tok-kw">SELECT</span> org_id, <span class="tok-kw">COUNT</span>(*) <span class="tok-kw">AS</span> tx_cnt, <span class="tok-kw">SUM</span>(amount) <span class="tok-kw">AS</span> total_amt
+<span class="tok-kw">FROM</span> fx_trades
+<span class="tok-kw">WHERE</span> trade_date &gt;= <span class="tok-str">&#x27;2026-12-01&#x27;</span> <span class="tok-kw">AND</span> trade_date &lt; <span class="tok-str">&#x27;2027-01-01&#x27;</span>
+  <span class="tok-kw">AND</span> status = <span class="tok-str">&#x27;SUCCESS&#x27;</span>
+<span class="tok-kw">GROUP</span> <span class="tok-kw">BY</span> org_id
+<span class="tok-kw">HAVING</span> <span class="tok-kw">SUM</span>(amount) &gt; 100000000
+<span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> total_amt <span class="tok-kw">DESC</span>
+<span class="tok-kw">LIMIT</span> 10;
+
+<span class="tok-com">-- 场景2：窗口函数——求每个币种成交额排名前 3 的交易（高频进阶 SQL）</span>
+<span class="tok-kw">SELECT</span> * <span class="tok-kw">FROM</span> (
+    <span class="tok-kw">SELECT</span> trade_id, currency, amount,
+           <span class="tok-kw">ROW_NUMBER</span>() <span class="tok-kw">OVER</span> (<span class="tok-kw">PARTITION</span> <span class="tok-kw">BY</span> currency <span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> amount <span class="tok-kw">DESC</span>) <span class="tok-kw">AS</span> rn
+    <span class="tok-kw">FROM</span> fx_trades
+) t
+<span class="tok-kw">WHERE</span> t.rn &lt;= 3;
+<span class="tok-com">-- 区分三个排名函数（并列为 100, 100, 90 时）：</span>
+<span class="tok-com">-- ROW_NUMBER() → 1, 2, 3（不并列）</span>
+<span class="tok-com">-- RANK()       → 1, 1, 3（并列跳号）</span>
+<span class="tok-com">-- DENSE_RANK() → 1, 1, 2（并列不跳号）</span>
+
+<span class="tok-com">-- 场景3：查出没有任何交易记录的机构（LEFT JOIN + IS NULL 或 NOT EXISTS）</span>
+<span class="tok-kw">SELECT</span> o.org_id, o.org_name
+<span class="tok-kw">FROM</span> orgs o
+<span class="tok-kw">LEFT</span> <span class="tok-kw">JOIN</span> fx_trades t <span class="tok-kw">ON</span> o.org_id = t.org_id
+<span class="tok-kw">WHERE</span> t.org_id <span class="tok-kw">IS</span> <span class="tok-kw">NULL</span>;</code></pre></div>
+<hr>
+<h3 id="sec-21">2.4 索引原理与 SQL 调优（<span class="star star-3" title="核心必背">★★★</span> 高频必背）</h3>
+<ol>
+<li><strong>为什么数据库索引选 B+ 树，而不是 B 树 / 红黑树 / 哈希？</strong><ul>
+<li><strong>对比红黑树（二叉树）</strong>：树太高，磁盘 I/O 次数太多；B+ 树是多路平衡查找树，千万级数据树高仅 <strong>3~4 层</strong>（3~4 次磁盘 I/O 即可查到）。</li>
+<li><strong>对比 B 树</strong>：<ul>
+<li>B 树每个节点都存数据记录；<strong>B+ 树非叶子节点只存索引键值和指针，不存数据记录</strong> → 单页（16KB）能存更多索引键 → 扇出更大、树更矮、I/O 更少；</li>
+<li>B+ 树所有数据都在叶子节点，<strong>查询耗时稳定</strong>；</li>
+<li>B+ 树叶子节点用<strong>双向链表</strong>串联 → <strong>极其擅长范围查询（<code>BETWEEN</code>、<code>&gt;</code>、<code>&lt;</code>）和排序（<code>ORDER BY</code>）</strong>。</li>
+</ul></li>
+<li><strong>对比哈希索引</strong>：哈希只支持 <code>=</code> 等值查询，<strong>不支持范围查询、排序和最左前缀匹配</strong>。</li>
+</ul></li>
+<li><strong>聚簇索引 vs 非聚簇（二级）索引（以 MySQL InnoDB 为例）</strong>：<ul>
+<li><strong>聚簇索引（主键索引）</strong>：叶子节点直接存<strong>整行数据</strong>，一张表只能有一个。</li>
+<li><strong>非聚簇索引（辅助/普通索引）</strong>：叶子节点只存<strong>索引列值 + 主键值</strong>。查询非索引列时，需要先查辅助索引拿到主键，再去聚簇索引查整行，这叫<strong>回表</strong>。</li>
+<li><strong>覆盖索引</strong>：如果 <code>SELECT</code> 的列全部包含在辅助索引中，无需回表，速度极快。</li>
+</ul></li>
+<li><strong>联合索引与最左前缀匹配原则（极高频）</strong>：<ul>
+<li>建联合索引 <code>INDEX idx_abc(a, b, c)</code>，等价于生效 <code>(a)</code>、<code>(a, b)</code>、<code>(a, b, c)</code>。</li>
+<li><code>WHERE a=1 AND b&gt;2 AND c=3</code>：<code>a</code>、<code>b</code> 走索引，遇到范围查询 <code>&gt;</code> 后，<strong><code>c</code> 无法走索引</strong>（但 <code>&gt;=</code> 在部分场景下优化器可用）。</li>
+<li><code>WHERE b=2 AND c=3</code>：跳过了最左列 <code>a</code>，<strong>索引失效（全表扫描）</strong>！</li>
+</ul></li>
+<li><strong>索引失效 7 大雷区</strong>：<ol>
+<li>违反最左前缀原则；</li>
+<li>在索引列上做<strong>函数计算或表达式运算</strong>（如 <code>WHERE YEAR(trade_date) = 2026</code> 或 <code>amount + 1 = 100</code>）；</li>
+<li>模糊查询 <strong><code>LIKE &#x27;%xxx&#x27;</code></strong>（前导通配符失效，<code>LIKE &#x27;xxx%&#x27;</code> 可走索引）；</li>
+<li>发生<strong>隐式类型转换</strong>（如字符串列 <code>acct_no</code> 传了数字 <code>WHERE acct_no = 12345</code>，导致全表转数字）；</li>
+<li><code>OR</code> 连接条件中有一侧列没有索引；</li>
+<li>使用 <code>!=</code>、<code>&lt;&gt;</code>、<code>NOT IN</code>、<code>IS NOT NULL</code>（优化器判断回表成本过高时改全表扫描）；</li>
+<li>数据区分度极低（如性别列）。</li>
+</ol></li>
+</ol>
+<hr>
+<h3 id="sec-22">2.5 事务、ACID 与并发控制（<span class="star star-3" title="核心必背">★★★</span> 2027 考纲明确重点！）</h3>
+<h4 id="sec-23">1. 事务 ACID 四特性及底层保证机制</h4>
+<ul>
+<li><strong>A — 原子性（Atomicity）</strong>：事务中的操作要么全成功，要么全回滚（由 <strong>Undo Log 回滚日志</strong>保证）。</li>
+<li><strong>C — 一致性（Consistency）</strong>：事务前后数据库必须从一个合法状态变到另一个合法状态（如转账总金额不变；是 A、I、D 共同追求的最终目标）。</li>
+<li><strong>I — 隔离性（Isolation）</strong>：并发执行的多个事务之间互不干扰（由 <strong>锁机制 + MVCC 多版本并发控制</strong>保证）。</li>
+<li><strong>D — 持久性（Durability）</strong>：事务一旦提交，对数据的修改永久生效，即使宕机也不丢（由 <strong>Redo Log 重做日志 + WAL 预写日志机制</strong>保证）。</li>
+</ul>
+<h4 id="sec-24">2. 三大并发异常与四种隔离级别（<span class="star star-3" title="核心必背">★★★</span> 必须闭眼默写！）</h4>
+<ul>
+<li><strong>脏读（Dirty Read）</strong>：读到了其他事务<strong>未提交</strong>的数据（如果对方回滚，你读的就是假数据）。</li>
+<li><strong>不可重复读（Non-Repeatable Read）</strong>：同一事务内两次读<strong>同一行</strong>，因另一事务对其做了 <strong>UPDATE/DELETE 并提交</strong>，导致两次值不同。</li>
+<li><strong>幻读（Phantom Read）</strong>：同一事务内两次按<strong>同一范围条件</strong>查询，因另一事务 <strong>INSERT 并提交了新行</strong>，导致结果集行数变化。</li>
+</ul>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">隔离级别（从低到高）</th>
+<th style="text-align:center">脏读</th>
+<th style="text-align:center">不可重复读</th>
+<th style="text-align:center">幻读</th>
+<th style="text-align:left">说明与常见数据库默认</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>读未提交（Read Uncommitted, RU）</strong></td>
+<td style="text-align:center">会发生</td>
+<td style="text-align:center">会发生</td>
+<td style="text-align:center">会发生</td>
+<td style="text-align:left">性能最高，几乎不用</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>读已提交（Read Committed, RC）</strong></td>
+<td style="text-align:center">解决</td>
+<td style="text-align:center">会发生</td>
+<td style="text-align:center">会发生</td>
+<td style="text-align:left"><strong>Oracle、PostgreSQL、SQL Server 默认</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>可重复读（Repeatable Read, RR）</strong></td>
+<td style="text-align:center">解决</td>
+<td style="text-align:center">解决</td>
+<td style="text-align:center">理论会发生<br><em>(InnoDB 基本解决)</em></td>
+<td style="text-align:left"><strong>MySQL InnoDB 默认</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>串行化（Serializable）</strong></td>
+<td style="text-align:center">解决</td>
+<td style="text-align:center">解决</td>
+<td style="text-align:center">解决</td>
+<td style="text-align:left">全加读写锁串行执行，并发最低</td>
+</tr>
+</tbody></table></div>
+<h4 id="sec-25">3. InnoDB 的 MVCC 与锁机制核心</h4>
+<ul>
+<li><strong>MVCC（多版本并发控制，实现“读不阻塞写、写不阻塞读”）</strong>：<ul>
+<li>每行隐藏列包含 <code>trx_id</code>（最近修改事务 ID）和 <code>roll_pointer</code>（指向 <strong>Undo Log 历史版本链</strong>）；</li>
+<li>事务执行普通 <code>SELECT</code>（快照读）时生成 <strong>ReadView（活跃事务列表）</strong>：<ul>
+<li><strong>RC 级别</strong>：<strong>每次 SELECT</strong> 都重新生成 ReadView → 能看到其他事务新提交的修改；</li>
+<li><strong>RR 级别</strong>：仅在<strong>事务第一次 SELECT</strong> 时生成 ReadView 并复用 → 始终看到事务开始时的快照！</li>
+</ul></li>
+</ul></li>
+<li><strong>当前读与防幻读</strong>：<code>SELECT ... FOR UPDATE</code> / <code>UPDATE</code> / <code>DELETE</code> 属于当前读，InnoDB 在 RR 级别下通过 <strong>临键锁（Next-Key Lock = 记录锁 Record Lock + 间隙锁 Gap Lock）</strong> 锁住记录及前面间隙，阻止其他事务插入新行，从而在 RR 级别下解决了幻读。</li>
+<li><strong>两段锁协议（2PL）</strong>：事务分两阶段——扩展阶段只加锁不解锁，收缩阶段只解锁不加锁；保证调度是<strong>冲突可串行化</strong>的，但<strong>不能避免死锁</strong>。</li>
+<li><strong>WAL 与三大日志</strong>：修改数据时先写内存缓冲池 + 顺序追加写 <strong>Redo Log</strong>（崩溃恢复保证持久性），再异步刷脏页回磁盘；<strong>Undo Log</strong> 用于回滚和 MVCC；<strong>Binlog</strong>（MySQL Server 层）用于主从复制与归档；通过<strong>两阶段提交（2PC）</strong>保证 Redo Log 与 Binlog 一致。</li>
+</ul>
+<hr>
+<h3 id="sec-26">2.6 高可用与 Redis 缓存速记（<span class="star star-2" title="高频拉分">★★</span> 高频）</h3>
+<ol>
+<li><strong>数据库扩展</strong>：<strong>主从复制 + 读写分离</strong>（主库写、从库读，注意主从延迟问题）；单表过大时做<strong>垂直分表/分库</strong>（按业务模块或冷热字段拆）或<strong>水平分表/分库</strong>（按机构号/日期哈希或范围拆，解决单机写瓶颈）。</li>
+<li><strong>Redis 核心要点</strong>：<ul>
+<li>5 大基本结构：<code>String</code>、<code>Hash</code>、<code>List</code>、<code>Set</code>、<code>ZSet</code>（跳表实现，适合排行榜/延迟队列）；</li>
+<li>持久化：<strong>RDB</strong>（定时内存快照，文件小恢复快，但宕机丢最后一次快照后的数据）vs <strong>AOF</strong>（追加每条写命令，数据更全，但文件大恢复慢）；生产通常<strong>混合持久化</strong>。</li>
+<li><strong>缓存三大经典问题（必考对比）</strong>：<ul>
+<li><strong>缓存穿透</strong>：查<strong>根本不存在的数据</strong>（如非法 ID=-1），缓存和 DB 都没有，请求直击 DB。解：<strong>布隆过滤器（Bloom Filter）拦截</strong> + 缓存空值（短 TTL）。</li>
+<li><strong>缓存击穿</strong>：<strong>单个热点 Key 突然过期</strong>，瞬间海量并发同时打穿到 DB。解：<strong>热点 Key 永不过期（逻辑过期异步更新）</strong> 或 <strong>互斥锁（分布式锁）重建缓存</strong>。</li>
+<li><strong>缓存雪崩</strong>：<strong>大量 Key 在同一时间集体过期</strong> 或 <strong>Redis 集群宕机</strong>，导致 DB 崩溃。解：<strong>过期时间加随机抖动值</strong> + <strong>Redis 高可用（哨兵/Cluster）</strong> + <strong>限流降级熔断</strong>。</li>
+</ul></li>
+<li><strong>缓存与数据库一致性</strong>：主流采用 <strong>Cache-Aside（旁路缓存）</strong> 模式——更新数据时<strong>先更新数据库，再删除缓存</strong>（而非更新缓存），配合延迟双删或订阅 Binlog（Canal）异步删缓存兜底。</li>
+</ul></li>
+</ol>
+<hr>
+<h2 id="ch-3" class="chapter-h2"><span class="h2-text">第 3 章 数据结构与算法（<span class="star star-3" title="核心必背">★★★</span> 2027 考纲明确重点！）</span><button type="button" class="master-btn" data-chapter="ch-3" onclick="toggleMaster('ch-3')">未掌握</button></h2>
+<h3 id="sec-27">3.1 复杂度量级与速判口诀</h3>
+<ul>
+<li><strong>复杂度增长率排序（从小到大必背）</strong>：<div class="math-block">O(1) &lt; O(log n) &lt; O(n) &lt; O(nlog n) &lt; O(n<sup>2</sup>) &lt; O(n<sup>3</sup>) &lt; O(2<sup>n</sup>) &lt; O(n!)</div></li>
+<li><strong>常见结构特征</strong>：<ul>
+<li>循环变量每次乘 2 或除 2（如 <code>i *= 2</code>）→ <span class="math">O(log n)</span>；</li>
+<li>二分分治递归 <span class="math">T(n) = 2T(n/2) + O(n)</span>（归并、快排平均）→ <span class="math">O(nlog n)</span>；</li>
+<li><span class="math">T(n) = T(n/2) + O(1)</span>（二分查找）→ <span class="math">O(log n)</span>；</li>
+<li><span class="math">T(n) = 2T(n-1) + O(1)</span>（斐波那契朴素递归、汉诺塔）→ <span class="math">O(2<sup>n</sup>)</span>。</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="sec-28">3.2 线性表、栈、队列与串（<span class="star star-2" title="高频拉分">★★</span> 高频）</h3>
+<ol>
+<li><strong>顺序表（数组）vs 链表</strong>：<ul>
+<li><strong>顺序表</strong>：支持<strong>随机存取 <span class="math">O(1)</span></strong>，存储密度高（=1）；但中间插入/删除需移动元素 <strong><span class="math">O(n)</span></strong>，扩容成本高。</li>
+<li><strong>链表</strong>：已知前驱节点时插入/删除 <strong><span class="math">O(1)</span></strong>，动态分配；但查找第 <span class="math">i</span> 个元素需顺序遍历 <strong><span class="math">O(n)</span></strong>，额外存指针空间。</li>
+</ul></li>
+<li><strong>栈（LIFO 后进先出）</strong>：<ul>
+<li>典型应用：函数调用栈、递归转非递归、括号匹配、<strong>中缀表达式转后缀（逆波兰式）及求值</strong>。</li>
+<li><strong>出栈序列合法性判断口诀</strong>：在出栈序列中，<strong>任意一个元素 <code>x</code> 后面所有比 <code>x</code> 先入栈的元素，必须按入栈的逆序出栈</strong>！（例：入栈 <code>1,2,3,4</code>，出栈 <code>3,1,4,2</code> 非法，因为 <code>3</code> 后面比它小的 <code>1</code> 和 <code>2</code> 必须是 <code>2</code> 先出、<code>1</code> 后出）。</li>
+<li><span class="math">n</span> 个元素进栈，合法出栈序列总数为<strong>卡特兰数</strong>：<span class="math">C<sub>n</sub> = <span class="frac"><span class="num">1</span><span class="den">n+1</span></span> C<sub>2n</sub><sup>n</sup></span>（记住前几项：<span class="math">n=3 → 5</span>；<span class="math">n=4 → 14</span>；<span class="math">n=5 → 42</span>）。</li>
+</ul></li>
+<li><strong>队列（FIFO 先进先出）</strong>：<ul>
+<li><strong>循环队列（数组大小 <span class="math">M</span>，牺牲 1 个单元区分队空队满）必背公式</strong>：<ul>
+<li>队空条件：<code>front == rear</code></li>
+<li>队满条件：<code>(rear + 1) % M == front</code></li>
+<li>队列长度：<code>(rear - front + M) % M</code></li>
+<li>入队：<code>rear = (rear + 1) % M</code>；出队：<code>front = (front + 1) % M</code>。</li>
+</ul></li>
+</ul></li>
+<li><strong>串匹配（KMP 算法）</strong>：暴力匹配最坏 <span class="math">O(mn)</span>；KMP 利用已匹配的前缀信息构造 <code>next</code> 数组，<strong>主串指针不回溯</strong>，时间复杂度降至 <strong><span class="math">O(m+n)</span></strong>。</li>
+</ol>
+<hr>
+<h3 id="sec-29">3.3 树与二叉树（<span class="star star-3" title="核心必背">★★★</span> 考纲明确重点：遍历、性质与哈夫曼！）</h3>
+<h4 id="sec-30">1. 二叉树 5 大必背公式</h4>
+<ol>
+<li>第 <span class="math">i</span> 层（根为第 1 层）最多有 <span class="math">2<sup>i-1</sup></span> 个节点；深度为 <span class="math">h</span> 的二叉树最多有 <span class="math">2<sup>h</sup> - 1</span> 个节点。</li>
+<li><strong>叶子节点公式（考频极高！）</strong>：对任意二叉树，设度为 0、1、2 的节点数分别为 <span class="math">n<sub>0</sub>, n<sub>1</sub>, n<sub>2</sub></span>，则总节点数 <span class="math">N = n<sub>0</sub> + n<sub>1</sub> + n<sub>2</sub> = n<sub>1</sub> + 2n<sub>2</sub> + 1</span>，推得：<div class="math-block">n<sub>0</sub> = n<sub>2</sub> + 1</div><ul>
+<li><strong>推广到 <span class="math">k</span> 叉树</strong>：总节点数 <span class="math">N = 1 + <span class="bigop">∑<sub>i=1</sub><sup>k</sup></span> i · n<sub>i</sub> = <span class="bigop">∑<sub>i=0</sub><sup>k</sup></span> n<sub>i</sub></span>（用“总节点数 = 总度数 + 1”通杀所有度数题！）。</li>
+</ul></li>
+<li><strong>完全二叉树（<span class="math">N</span> 个节点，从 1 开始层序编号）</strong>：<ul>
+<li>高度 <span class="math">h = ⌊ log<sub>2</sub> N ⌋ + 1</span>；</li>
+<li>节点 <span class="math">i</span> 的父节点为 <span class="math">⌊ i/2 ⌋</span>，左孩子 <span class="math">2i</span>，右孩子 <span class="math">2i+1</span>；</li>
+<li><strong>奇偶速判</strong>：<span class="math">N</span> 为奇数时，<span class="math">n<sub>1</sub> = 0</span>；<span class="math">N</span> 为偶数时，<span class="math">n<sub>1</sub> = 1</span>；叶子节点数 <span class="math">n<sub>0</sub> = ⌈ N/2 ⌉</span>。</li>
+<li>例：完全二叉树有 700 个节点 → 偶数，<span class="math">n<sub>1</sub> = 1</span>，<span class="math">n<sub>0</sub> = 350</span>，<span class="math">n<sub>2</sub> = 349</span>。</li>
+</ul></li>
+</ol>
+<h4 id="sec-31">2. 四种遍历与“还原二叉树”手算例题（<span class="star star-3" title="核心必背">★★★</span> 必考！）</h4>
+<ul>
+<li><strong>前序（根左右）</strong>：先访问根，再左子树，再右子树。</li>
+<li><strong>中序（左根右）</strong>：左子树 → 根 → 右子树（<strong>二叉搜索树 BST 的中序遍历结果严格递增！</strong>）。</li>
+<li><strong>后序（左右根）</strong>：左子树 → 右子树 → 根（释放内存、求高度常用）。</li>
+<li><strong>层序（按层从左到右）</strong>：用<strong>队列</strong>实现（BFS）。</li>
+<li><strong>重要结论</strong>：<ul>
+<li><strong>前序 + 中序</strong> 可以唯一确定一棵二叉树；</li>
+<li><strong>后序 + 中序</strong> 可以唯一确定一棵二叉树；</li>
+<li><strong>前序 + 后序</strong> <strong>不能</strong>唯一确定一棵二叉树！（仅当知道每个非叶节点度均为 2 时才可，但若<strong>前序与后序恰好互逆</strong>，则每个非叶节点只有 1 个孩子，树退化为链，高度等于节点数 <span class="math">N</span>）。</li>
+</ul></li>
+</ul>
+<blockquote class="callout callout-example"><p><strong>【手算例题：由前序 + 中序还原二叉树并求后序】</strong> 已知前序：<code>A B D E C F</code>，中序：<code>D B E A F C</code>，求后序遍历。 <strong>解答步骤</strong>：</p>
+<ol>
+<li>看前序第一个字母 <strong><code>A</code></strong> → 全局根节点；</li>
+<li>在中序里找 <code>A</code>，切分左右子树：左子树中序 <code>D B E</code>（3个），右子树中序 <code>F C</code>（2个）；</li>
+<li>对应切分前序：左子树前序 <code>B D E</code>（根为 <code>B</code>，对照中序 <code>D B E</code> 知左为 <code>D</code>、右为 <code>E</code>）；右子树前序 <code>C F</code>（根为 <code>C</code>，对照中序 <code>F C</code> 知 <code>F</code> 在 <code>C</code> 左边）；</li>
+<li>按“左右根”读出后序：左子树后序 <code>D E B</code>，右子树后序 <code>F C</code>，再加根 <code>A</code> → <strong><code>D E B F C A</code></strong>！</li>
+</ol></blockquote>
+<h4 id="sec-32">3. 特殊树结构速记</h4>
+<ul>
+<li><strong>线索二叉树</strong>：利用 <span class="math">N</span> 个节点的二叉树中 <strong><span class="math">N+1</span> 个空指针域</strong>，指向遍历序列中的前驱和后继（加速找前驱/后继）。</li>
+<li><strong>平衡二叉树（AVL）</strong>：任意节点左右子树高度差（平衡因子）绝对值 <span class="math">≤ 1</span>；失衡时 4 种旋转（LL 右旋、RR 左旋、LR 先左后右、RL 先右后左）；高度 <span class="math">h</span> 的最少节点数递推 <span class="math">N<sub>h</sub> = N<sub>h-1</sub> + N<sub>h-2</sub> + 1</span>（<span class="math">N<sub>1</sub>=1, N<sub>2</sub>=2, N<sub>3</sub>=4, N<sub>4</sub>=7, N<sub>5</sub>=12</span>）。</li>
+<li><strong>红黑树</strong>：近似平衡 BST（根黑、叶空黑、红不相邻、任一节点到叶黑高相同），最长路径不超过最短路径 2 倍；相比 AVL <strong>插入/删除旋转更少</strong>（Java <code>TreeMap</code>/<code>HashMap</code> 链表转树、Linux epoll/CFS 调度器底层均用红黑树）。</li>
+<li><strong>树/森林转二叉树口诀</strong>：“<strong>左孩子、右兄弟</strong>”；树的<strong>先根遍历 = 对应二叉树的前序</strong>，树的<strong>后根遍历 = 对应二叉树的中序</strong>。</li>
+</ul>
+<h4 id="sec-33">4. 哈夫曼树与 WPL 计算（<span class="star star-3" title="核心必背">★★★</span> 高频手算）</h4>
+<ul>
+<li><strong>定义</strong>：带权路径长度（<span class="math"><span class="mtext">WPL</span> = ∑ w<sub>i</sub> × l<sub>i</sub></span>）最小的二叉树，用于<strong>无歧义前缀编码</strong>（任意字符编码都不是另一字符编码的前缀）。</li>
+<li><strong>构造方法</strong>：每次从集合中选<strong>权值最小的两个节点</strong>合并为新节点（权值为二者之和），放回集合重复直至只剩 1 棵树。</li>
+<li><strong>必背性质</strong>：<span class="math">n</span> 个叶节点构造的哈夫曼树<strong>没有度为 1 的节点</strong>，总结点数 = <strong><span class="math">2n - 1</span></strong>。</li>
+<li><strong>WPL 速算技巧</strong>：<strong>WPL = 所有非叶子节点（每次合并生成的新节点）权值之和！</strong></li>
+</ul>
+<blockquote class="callout callout-example"><p><strong>【手算例题】</strong>：给定权值 <code>{2, 3, 5, 7, 8}</code>，求哈夫曼树 WPL。 <strong>解答</strong>：</p>
+<ol>
+<li>选最小 <code>2 + 3 = 5</code> → 剩 <code>{5, 5, 7, 8}</code></li>
+<li>选最小 <code>5 + 5 = 10</code> → 剩 <code>{7, 8, 10}</code></li>
+<li>选最小 <code>7 + 8 = 15</code> → 剩 <code>{10, 15}</code></li>
+<li>合并 <code>10 + 15 = 25</code></li>
+</ol>
+<p><strong>WPL = 所有新生成节点之和 = <code>5 + 10 + 15 + 25 = 55</code></strong>（验算：<span class="math">2×3 + 3×3 + 5×2 + 7×2 + 8×2 = 6+9+10+14+16 = 55</span>，完全吻合！）。</p></blockquote>
+<hr>
+<h3 id="sec-34">3.4 图论核心（<span class="star star-2" title="高频拉分">★★</span> 高频概念与复杂度）</h3>
+<ol>
+<li><strong>基本概念与存储</strong>：<ul>
+<li><span class="math">n</span> 个顶点的无向完全图有 <span class="math">n(n-1)/2</span> 条边；有向完全图有 <span class="math">n(n-1)</span> 条弧；连通无向图最少 <span class="math">n-1</span> 条边（生成树）；强连通有向图最少 <span class="math">n</span> 条边（环）。</li>
+<li><strong>邻接矩阵</strong>：空间 <span class="math">O(V<sup>2</sup>)</span>，查边 <span class="math">O(1)</span>，适合<strong>稠密图</strong>；无向图矩阵对称。</li>
+<li><strong>邻接表</strong>：空间 <span class="math">O(V+E)</span>，适合<strong>稀疏图</strong>；求有向图入度需遍历整表（或建逆邻接表）。</li>
+</ul></li>
+<li><strong>遍历</strong>：<ul>
+<li><strong>DFS（深度优先）</strong>：用<strong>栈/递归</strong>；<strong>BFS（广度优先）</strong>：用<strong>队列</strong>（可求<strong>无权图单源最短路径</strong>）。</li>
+<li>复杂度：邻接矩阵 <span class="math">O(V<sup>2</sup>)</span>，邻接表 <span class="math">O(V+E)</span>。</li>
+</ul></li>
+<li><strong>四大经典图算法对比（必记适用条件与复杂度）</strong>：<ul>
+<li><strong>最小生成树（MST，无向连通带权图）</strong>：<ul>
+<li><strong>Prim 算法</strong>：逐个加<strong>点</strong>，复杂度 <span class="math">O(V<sup>2</sup>)</span>，适合<strong>稠密图</strong>；</li>
+<li><strong>Kruskal 算法</strong>：按权从小到大加<strong>边</strong>（用<strong>并查集</strong>判环），复杂度 <span class="math">O(Elog E)</span>，适合<strong>稀疏图</strong>。</li>
+</ul></li>
+<li><strong>最短路径</strong>：<ul>
+<li><strong>Dijkstra 算法</strong>：单源最短路径，贪心策略，<span class="math">O(V<sup>2</sup>)</span>（堆优化 <span class="math">O(Elog V)</span>），<strong>不能处理负权边</strong>！</li>
+<li><strong>Floyd 算法</strong>：全源（任意两点）最短路径，动态规划，<span class="math">O(V<sup>3</sup>)</span>，<strong>允许负权边，但不能有负权回路</strong>。</li>
+</ul></li>
+<li><strong>拓扑排序（AOV 网）</strong>：对<strong>有向无环图（DAG）</strong>排序，每次输出<strong>入度为 0</strong> 的点并删出边；<strong>可用于检测有向图是否存在环</strong>（若输出顶点数 <span class="math">&lt; V</span> 则有环）。</li>
+<li><strong>关键路径（AOE 网）</strong>：边表活动耗时，从源点到汇点的<strong>最长路径</strong>决定整个工程最短工期；只有<strong>缩短所有关键路径上的公共活动</strong>才能缩短总工期。</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-35">3.5 查找与八大内部排序（<span class="star star-3" title="核心必背">★★★</span> 考纲头号必背！）</h3>
+<h4 id="sec-36">1. 查找重点</h4>
+<ul>
+<li><strong>折半（二分）查找</strong>：要求<strong>有序顺序表</strong>（链表不行）；判定树是平衡二叉搜索树；最多比较次数 <span class="math">⌊log<sub>2</sub> n⌋ + 1</span>；平均时间 <span class="math">O(log n)</span>。</li>
+<li><strong>哈希表（散列表）</strong>：理想查找 <span class="math">O(1)</span>；冲突解决：<ul>
+<li><strong>开放定址法</strong>：线性探测（易产生“聚集/堆积”现象）、平方探测、双散列；删除元素时只能做<strong>逻辑删除标记</strong>，不能直接置空（否则截断后续探测链）；</li>
+<li><strong>链地址法（拉链法）</strong>：同一地址挂链表（Java <code>HashMap</code> 采用，无聚集问题）；</li>
+<li><strong>装填因子 <span class="math">α = <span class="mtext">表中记录数</span> / <span class="mtext">哈希表长度</span></span></strong>：<span class="math">α</span> 越大，冲突概率越高，ASL 越大。</li>
+</ul></li>
+</ul>
+<h4 id="sec-37">2. 八大内部排序终极对比表（<span class="star star-3" title="核心必背">★★★</span> 必须全背！）</h4>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">排序算法</th>
+<th style="text-align:center">最好时间</th>
+<th style="text-align:center">平均时间</th>
+<th style="text-align:center">最坏时间</th>
+<th style="text-align:center">空间复杂度</th>
+<th style="text-align:center"><strong>稳定性</strong></th>
+<th style="text-align:left">核心特性与高频考坑</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>直接插入排序</strong></td>
+<td style="text-align:center"><strong><span class="math">O(n)</span></strong></td>
+<td style="text-align:center"><span class="math">O(n<sup>2</sup>)</span></td>
+<td style="text-align:center"><span class="math">O(n<sup>2</sup>)</span></td>
+<td style="text-align:center"><span class="math">O(1)</span></td>
+<td style="text-align:center"><strong>稳定</strong></td>
+<td style="text-align:left"><strong>基本有序时最快</strong>；链表适用；前 <span class="math">k</span> 趟不保证全局前 <span class="math">k</span> 位就位</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>希尔排序</strong></td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">约 <span class="math">O(n<sup>1.3</sup>)</span></td>
+<td style="text-align:center"><span class="math">O(n<sup>2</sup>)</span></td>
+<td style="text-align:center"><span class="math">O(1)</span></td>
+<td style="text-align:center"><strong>不稳定</strong></td>
+<td style="text-align:left">分组增量插入排序，缩小增量至 1；仅适合顺序表</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>冒泡排序</strong></td>
+<td style="text-align:center"><strong><span class="math">O(n)</span></strong></td>
+<td style="text-align:center"><span class="math">O(n<sup>2</sup>)</span></td>
+<td style="text-align:center"><span class="math">O(n<sup>2</sup>)</span></td>
+<td style="text-align:center"><span class="math">O(1)</span></td>
+<td style="text-align:center"><strong>稳定</strong></td>
+<td style="text-align:left">每趟必将 1 个最值归位到最终位置（加 swap 标志最好 <span class="math">O(n)</span>）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>快速排序</strong></td>
+<td style="text-align:center"><span class="math">O(nlog n)</span></td>
+<td style="text-align:center"><strong><span class="math">O(nlog n)</span></strong></td>
+<td style="text-align:center"><strong><span class="math">O(n<sup>2</sup>)</span></strong></td>
+<td style="text-align:center"><span class="math">O(log n) ∼ O(n)</span></td>
+<td style="text-align:center"><strong>不稳定</strong></td>
+<td style="text-align:left"><strong>平均性能最优的内部排序</strong>；<strong>初始完全有序/逆序时退化为最坏 <span class="math">O(n<sup>2</sup>)</span></strong>！每趟确定枢轴最终位置</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>简单选择排序</strong></td>
+<td style="text-align:center"><span class="math">O(n<sup>2</sup>)</span></td>
+<td style="text-align:center"><span class="math">O(n<sup>2</sup>)</span></td>
+<td style="text-align:center"><span class="math">O(n<sup>2</sup>)</span></td>
+<td style="text-align:center"><span class="math">O(1)</span></td>
+<td style="text-align:center"><strong>不稳定</strong></td>
+<td style="text-align:left"><strong>比较次数与初始序列无关</strong>，恒为 <span class="math">n(n-1)/2</span>；每趟选 1 个最值归位，交换次数少</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>堆排序</strong></td>
+<td style="text-align:center"><span class="math">O(nlog n)</span></td>
+<td style="text-align:center"><span class="math">O(nlog n)</span></td>
+<td style="text-align:center"><strong><span class="math">O(nlog n)</span></strong></td>
+<td style="text-align:center"><strong><span class="math">O(1)</span></strong></td>
+<td style="text-align:center"><strong>不稳定</strong></td>
+<td style="text-align:left">建堆 <strong><span class="math">O(n)</span></strong>，调整一次 <span class="math">O(log n)</span>；<strong>求海量数据 Top-K 最优</strong>（求前 <span class="math">k</span> 大建小根堆）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>二路归并排序</strong></td>
+<td style="text-align:center"><span class="math">O(nlog n)</span></td>
+<td style="text-align:center"><span class="math">O(nlog n)</span></td>
+<td style="text-align:center"><strong><span class="math">O(nlog n)</span></strong></td>
+<td style="text-align:center"><strong><span class="math">O(n)</span></strong></td>
+<td style="text-align:center"><strong>稳定</strong></td>
+<td style="text-align:left"><strong>唯一同时满足“最坏 <span class="math">O(nlog n)</span> + 稳定”的比较排序</strong>；适合外部排序/链表排序</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>基数排序</strong></td>
+<td style="text-align:center"><span class="math">O(d(n+r))</span></td>
+<td style="text-align:center"><span class="math">O(d(n+r))</span></td>
+<td style="text-align:center"><span class="math">O(d(n+r))</span></td>
+<td style="text-align:center"><span class="math">O(r)</span></td>
+<td style="text-align:center"><strong>稳定</strong></td>
+<td style="text-align:left"><strong>非比较排序</strong>，按关键字各位（LSD 低位优先）分配收集，<span class="math">d</span> 位数、<span class="math">r</span> 基数</td>
+</tr>
+</tbody></table></div>
+<blockquote class="callout callout-tip"><p><strong>【稳定性一句话救命口诀】</strong> <strong>“情绪不稳定，快些选一堆好友聊聊吧！”</strong> → <strong>快</strong>（快速排序）、<strong>些</strong>（希尔排序）、<strong>选</strong>（简单选择排序）、<strong>一堆</strong>（堆排序）——<strong>这 4 个不稳定！其余（直插、折半插、冒泡、归并、基数）全部稳定！</strong></p>
+<p><strong>【高频追问速答】</strong>：</p>
+<ul>
+<li>初始数据<strong>基本有序</strong>选谁？→ <strong>直接插入排序</strong>或<strong>冒泡排序</strong>（可达 <span class="math">O(n)</span>）；<strong>千万别选普通快排</strong>（最坏 <span class="math">O(n<sup>2</sup>)</span>）！</li>
+<li>比较次数<strong>与初始排列完全无关</strong>的是？→ <strong>简单选择排序</strong>、<strong>归并排序</strong>、<strong>基数排序</strong>。</li>
+<li>每一趟都能确定至少一个元素最终位置的是？→ <strong>冒泡、选择、快排、堆排</strong>。</li>
+</ul></blockquote>
+<hr>
+<h2 id="ch-4" class="chapter-h2"><span class="h2-text">第 4 章 操作系统（<span class="star star-3" title="核心必背">★★★</span> 2027 考纲明确重点！）</span><button type="button" class="master-btn" data-chapter="ch-4" onclick="toggleMaster('ch-4')">未掌握</button></h2>
+<h3 id="sec-38">4.1 进程、线程与协程（<span class="star star-2" title="高频拉分">★★</span> 高频）</h3>
+<ol>
+<li><strong>进程五态转换</strong>：<ul>
+<li>创建 → <strong>就绪（Ready）</strong> <span class="math"><span class="xarrow"><span class="xarrow-lbl">调度器分配CPU</span><span class="xarrow-sym">⟶</span></span></span> <strong>运行（Running）</strong> <span class="math"><span class="xarrow"><span class="xarrow-lbl">时间片用完/被抢占</span><span class="xarrow-sym">⟶</span></span></span> <strong>就绪</strong>；</li>
+<li><strong>运行</strong> <span class="math"><span class="xarrow"><span class="xarrow-lbl">等待I/O或事件</span><span class="xarrow-sym">⟶</span></span></span> <strong>阻塞（Blocked）</strong> <span class="math"><span class="xarrow"><span class="xarrow-lbl">I/O完成/事件唤醒</span><span class="xarrow-sym">⟶</span></span></span> <strong>就绪</strong>（<strong>注意：阻塞态绝对不能直接跳到运行态！</strong>）。</li>
+</ul></li>
+<li><strong>进程 vs 线程 vs 协程（高频对比）</strong>：<ul>
+<li><strong>进程</strong>：<strong>资源分配的基本单位</strong>，拥有独立地址空间，进程切换开销大（需切换页表、刷新 TLB、切内核栈）；一个进程崩溃一般不影响其他进程。</li>
+<li><strong>线程</strong>：<strong>CPU 调度的基本单位</strong>，共享所属进程的代码段/堆/文件描述符，仅独享<strong>栈、寄存器上下文和程序计数器（PC）</strong>，切换开销小；但一线程崩溃可能拖垮整个进程。</li>
+<li><strong>协程（用户态轻量级线程）</strong>：完全在<strong>用户态</strong>由程序自行调度切换，无需陷入内核态，开销极小（Go goroutine、Python asyncio）。</li>
+</ul></li>
+<li><strong>进程间通信（IPC）6 种方式</strong>：<ul>
+<li><strong>管道</strong>（匿名管道半双工仅限亲缘进程；命名管道 FIFO 支持无关进程）；</li>
+<li><strong>消息队列</strong>（内核链表存结构化消息，解耦但有拷贝开销）；</li>
+<li><strong>共享内存</strong>（<strong>速度最快的 IPC</strong>，直接映射同一块物理内存，无内核拷贝，但需自行配合信号量做同步）；</li>
+<li><strong>信号量</strong>（用于同步互斥计数器，不传大量数据）；</li>
+<li><strong>信号（Signal）</strong>（异步通知事件，如 <code>SIGKILL</code>）；</li>
+<li><strong>套接字（Socket）</strong>（唯一支持<strong>跨主机网络</strong>进程通信）。</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-39">4.2 CPU 调度算法（<span class="star star-3" title="核心必背">★★★</span> 2027 考纲明确重点！）</h3>
+<h4 id="sec-40">1. 核心性能指标公式</h4>
+<ul>
+<li><strong>周转时间</strong> = 完成时间 <span class="math">-</span> 到达时间</li>
+<li><strong>带权周转时间</strong> = 周转时间 <span class="math">÷</span> 服务（运行）时间（<span class="math">≥ 1</span>，越小越好）</li>
+<li><strong>等待时间</strong> = 周转时间 <span class="math">-</span> 服务时间</li>
+<li><strong>响应比（HRRN）</strong> = <span class="math"><span class="frac"><span class="num"><span class="mtext">等待时间</span> + <span class="mtext">服务时间</span></span><span class="den"><span class="mtext">服务时间</span></span></span> = 1 + <span class="frac"><span class="num"><span class="mtext">等待时间</span></span><span class="den"><span class="mtext">服务时间</span></span></span></span></li>
+</ul>
+<h4 id="sec-41">2. 五大经典调度算法对比</h4>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">算法</th>
+<th style="text-align:center">是否抢占</th>
+<th style="text-align:left">优点</th>
+<th style="text-align:left">缺点 / 饥饿风险</th>
+<th style="text-align:left">适用场景</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>FCFS（先来先服务）</strong></td>
+<td style="text-align:center">非抢占</td>
+<td style="text-align:left">公平简单、无饥饿</td>
+<td style="text-align:left">对短作业极不友好（护航效应），平均等待时间长</td>
+<td style="text-align:left">批处理</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SJF / SRTF（短作业优先）</strong></td>
+<td style="text-align:center">SJF非抢占 / SRTF抢占</td>
+<td style="text-align:left"><strong>理论上平均等待时间与平均周转时间最短</strong></td>
+<td style="text-align:left"><strong>长作业可能“饥饿”</strong>；难以预估运行时间</td>
+<td style="text-align:left">批处理</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>优先级调度</strong></td>
+<td style="text-align:center">均可</td>
+<td style="text-align:left">重要紧急任务优先响应</td>
+<td style="text-align:left">低优先级进程可能<strong>饥饿</strong>（用“老化 Aging”随等待提升优先级解决）</td>
+<td style="text-align:left">实时/综合</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>时间片轮转（RR）</strong></td>
+<td style="text-align:center"><strong>抢占</strong></td>
+<td style="text-align:left"><strong>响应快、公平、无饥饿</strong></td>
+<td style="text-align:left">时间片过大退化为 FCFS；过小导致上下文切换开销暴增</td>
+<td style="text-align:left"><strong>分时/交互式系统</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>高响应比优先（HRRN）</strong></td>
+<td style="text-align:center">非抢占</td>
+<td style="text-align:left">兼顾短作业（服务时间短）与长作业（等待久响应比升），<strong>无饥饿</strong></td>
+<td style="text-align:left">每次调度需计算响应比</td>
+<td style="text-align:left">批处理</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>多级反馈队列（MLFQ）</strong></td>
+<td style="text-align:center"><strong>抢占</strong></td>
+<td style="text-align:left">集大成者：多级队列优先级递减、时间片递增；短任务/I/O密集快速完成，长任务下沉</td>
+<td style="text-align:left">参数调优复杂</td>
+<td style="text-align:left"><strong>现代通用 OS（Linux/Windows）</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="sec-42">4.3 进程同步与 PV 操作（<span class="star star-2" title="高频拉分">★★</span> 高频）</h3>
+<ul>
+<li><strong>临界区访问四原则</strong>：空闲让进、忙则等待、有限等待、让权等待。</li>
+<li><strong>信号量 <span class="math">S</span> 语义</strong>：<ul>
+<li><strong><code>P(S)</code>（<code>wait</code>）</strong>：<code>S--</code>；若 <code>S &lt; 0</code>，阻塞自己进入等待队列（<strong>申请资源</strong>）。</li>
+<li><strong><code>V(S)</code>（<code>signal</code>）</strong>：<code>S++</code>；若 <code>S &lt;= 0</code>，唤醒等待队列中一个进程（<strong>释放资源</strong>）。</li>
+<li>信号量含义：<span class="math">S &gt; 0</span> 表示可用资源数；<span class="math">S &lt; 0</span> 时 <span class="math">|S|</span> 表示正在等待该资源的阻塞进程数。</li>
+</ul></li>
+<li><strong>生产者-消费者经典模板（必记 P 操作顺序防死锁！）</strong>：<ul>
+<li>初值：<code>mutex = 1</code>（互斥锁），<code>empty = N</code>（空槽位），<code>full = 0</code>（已占槽位）。</li>
+<li>生产者：<code>P(empty) → P(mutex) → 放入数据 → V(mutex) → V(full)</code></li>
+<li>消费者：<code>P(full) → P(mutex) → 取出数据 → V(mutex) → V(empty)</code></li>
+<li><strong>铁律</strong>：<strong>先申请同步资源信号量（<code>empty</code>/<code>full</code>），再申请互斥锁（<code>mutex</code>）！</strong> 若颠倒顺序先 <code>P(mutex)</code> 再 <code>P(empty)</code>，缓冲区满时生产者占锁死等，消费者拿不到锁，<strong>必发生死锁！</strong></li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="sec-43">4.4 死锁全解与银行家算法（<span class="star star-3" title="核心必背">★★★</span> 2027 考纲明确重点！）</h3>
+<h4 id="sec-44">1. 死锁的 4 个必要条件（缺一不可，必须全背！）</h4>
+<ol>
+<li><strong>互斥条件</strong>：资源一次只能被一个进程独占使用；</li>
+<li><strong>占有并等待（请求和保持）</strong>：进程已持有至少一个资源，同时又请求被其他进程占用的新资源；</li>
+<li><strong>不可剥夺（非抢占）</strong>：进程已获得的资源在未使用完前，不能被强行剥夺；</li>
+<li><strong>循环等待</strong>：存在进程资源的环形等待链（<span class="math">P<sub>1</sub></span> 等 <span class="math">P<sub>2</sub></span>，…，<span class="math">P<sub>n</sub></span> 等 <span class="math">P<sub>1</sub></span>）。</li>
+</ol>
+<h4 id="sec-45">2. 死锁处理的四大策略</h4>
+<ul>
+<li><strong>死锁预防（静态破坏 4 条件之一）</strong>：<ul>
+<li>破坏“占有并等待”：一次性静态申请全部所需资源（资源利用率低、易饥饿）；</li>
+<li>破坏“不可剥夺”：申请不到新资源时主动释放已持有资源；</li>
+<li><strong>破坏“循环等待”：资源有序分配法</strong>（给资源编号，规定只能按编号递增顺序申请，最实用）。</li>
+</ul></li>
+<li><strong>死锁避免（动态检查安全状态）</strong>：<strong>银行家算法</strong>。<ul>
+<li>核心结论：<strong>安全状态一定不会死锁；不安全状态不一定立刻死锁，但存在死锁风险</strong>。</li>
+</ul></li>
+<li><strong>死锁检测与解除</strong>：构造资源分配图化简（若不能消去所有边则有死锁）；解除方法：资源剥夺、撤销进程（最小代价）、进程回退。</li>
+<li><strong>鸵鸟策略</strong>：忽略不管（如 PC 桌面死机重启），金融核心系统严禁使用。</li>
+</ul>
+<h4 id="sec-46">3. 死锁临界资源数公式（客观题秒杀公式！）</h4>
+<ul>
+<li><span class="math">m</span> 个进程共享 <span class="math">R</span> 个同类资源，每个进程最多需要 <span class="math">k</span> 个资源，<strong>绝不发生死锁所需的最少资源数</strong>为：<div class="math-block">R<sub>min</sub> = m × (k - 1) + 1</div></li>
+<li><strong>例题</strong>：3 个进程，每个最多需 4 台打印机，至少配几台绝不死锁？→ <span class="math">3 × (4 - 1) + 1 = 10</span> 台！（因为 9 台时可能每人分 3 台全部卡死，多 1 台必有人先完成释放）。</li>
+</ul>
+<h4 id="sec-47">4. 银行家算法安全序列手算演示（<span class="star star-3" title="核心必背">★★★</span> 必会）</h4>
+<blockquote class="callout callout-example"><p><strong>【例题】</strong>：系统有 A、B、C 三类资源，当前可用向量 <code>Available = (3, 3, 2)</code>，各进程最大需求 <code>Max</code>、已分配 <code>Allocation</code> 如下，判断系统是否安全：</p>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:center">进程</th>
+<th style="text-align:center">Max (A,B,C)</th>
+<th style="text-align:center">Allocation (A,B,C)</th>
+<th style="text-align:center"><strong>Need = Max - Alloc</strong></th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:center">P0</td>
+<td style="text-align:center">(7, 5, 3)</td>
+<td style="text-align:center">(0, 1, 0)</td>
+<td style="text-align:center"><strong>(7, 4, 3)</strong></td>
+</tr>
+<tr>
+<td style="text-align:center">P1</td>
+<td style="text-align:center">(3, 2, 2)</td>
+<td style="text-align:center">(2, 0, 0)</td>
+<td style="text-align:center"><strong>(1, 2, 2)</strong></td>
+</tr>
+<tr>
+<td style="text-align:center">P2</td>
+<td style="text-align:center">(9, 0, 2)</td>
+<td style="text-align:center">(3, 0, 2)</td>
+<td style="text-align:center"><strong>(6, 0, 0)</strong></td>
+</tr>
+<tr>
+<td style="text-align:center">P3</td>
+<td style="text-align:center">(2, 2, 2)</td>
+<td style="text-align:center">(2, 1, 1)</td>
+<td style="text-align:center"><strong>(0, 1, 1)</strong></td>
+</tr>
+<tr>
+<td style="text-align:center">P4</td>
+<td style="text-align:center">(4, 3, 3)</td>
+<td style="text-align:center">(0, 0, 2)</td>
+<td style="text-align:center"><strong>(4, 3, 1)</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>手算步骤</strong>：</p>
+<ol>
+<li>先算 <code>Need = Max - Allocation</code>（上表最右列），令 <code>Work = Available = (3, 3, 2)</code>；</li>
+<li>找满足 <code>Need &lt;= Work</code> 的进程：<strong>P1</strong> <code>(1,2,2) &lt;= (3,3,2)</code> ✓ → 执行完归还 Allocation → <code>Work = (3,3,2) + (2,0,0) = (5, 3, 2)</code>；</li>
+<li>找下一个：<strong>P3</strong> <code>(0,1,1) &lt;= (5,3,2)</code> ✓ → <code>Work = (5,3,2) + (2,1,1) = (7, 4, 3)</code>；</li>
+<li>找下一个：<strong>P4</strong> <code>(4,3,1) &lt;= (7,4,3)</code> ✓ → <code>Work = (7,4,3) + (0,0,2) = (7, 4, 5)</code>；</li>
+<li>找下一个：<strong>P0</strong> <code>(7,4,3) &lt;= (7,4,5)</code> ✓ → <code>Work = (7,4,5) + (0,1,0) = (7, 5, 5)</code>；</li>
+<li>最后 <strong>P2</strong> <code>(6,0,0) &lt;= (7,5,5)</code> ✓ → 全部完成！</li>
+</ol>
+<p><strong>结论</strong>：存在安全序列 <code>&lt;P1, P3, P4, P0, P2&gt;</code>（不唯一），系统处于<strong>安全状态</strong>。</p></blockquote>
+<hr>
+<h3 id="sec-48">4.5 内存管理与页面置换（<span class="star star-3" title="核心必背">★★★</span> 2027 考纲明确重点！）</h3>
+<h4 id="sec-49">1. 连续分配与碎片</h4>
+<ul>
+<li><strong>内部碎片</strong>：分配给进程的分区内部未用完的空间（固定分区、<strong>基本分页</strong>会产生内部碎片，无外部碎片）。</li>
+<li><strong>外部碎片</strong>：内存中太小而无法分配的零散空闲块（动态分区、<strong>基本分段</strong>会产生外部碎片，可用“紧凑/拼接”消除）。</li>
+<li><strong>动态分区 4 种适应算法</strong>：<ul>
+<li><strong>首次适应（First Fit）</strong>：按地址从低到高找第一个够大的空闲块（<strong>综合性能通常最好</strong>）；</li>
+<li><strong>最佳适应（Best Fit）</strong>：按容量从小到大找最接近的块（易产生大量极小外部碎片）；</li>
+<li><strong>最坏适应（Worst Fit）</strong>：找最大的空闲块切分（不利于大作业到来）；</li>
+<li><strong>邻近适应（Next Fit）</strong>：从上次查找结束位置继续往后找。</li>
+</ul></li>
+</ul>
+<h4 id="sec-50">2. 分页、分段与地址转换计算（<span class="star star-3" title="核心必背">★★★</span> 必考计算！）</h4>
+<ul>
+<li><strong>分页 vs 分段核心区别</strong>：<ul>
+<li><strong>分页</strong>：物理单位（透明、对用户不可见），<strong>页大小固定</strong>，地址空间<strong>一维</strong>，存在页内碎片；</li>
+<li><strong>分段</strong>：逻辑单位（如代码段/数据段，对用户可见），<strong>段长不固定</strong>，地址空间<strong>二维（段号+段内偏移）</strong>，便于信息共享与保护，存在外部碎片。</li>
+</ul></li>
+<li><strong>分页地址转换手算</strong>：<ul>
+<li>例：页大小 4KB（<span class="math">4<span class="mtext">KB</span> = 2<sup>12</sup><span class="mtext">B</span></span>，即<strong>页内偏移占低 12 位</strong>），32 位逻辑地址中，高 <span class="math">32-12=20</span> 位为页号。</li>
+<li>若逻辑地址为 <code>0x00002345</code>（十六进制每 1 位 = 4 bit，低 3 位即 12 bit）：<ul>
+<li><strong>页内偏移</strong> = <code>0x345</code>；<strong>页号</strong> = <code>0x00002</code> = 2；</li>
+<li>查页表得 2 号页对应物理块号为 <code>0x5</code> → <strong>物理地址 = <code>0x00005345</code></strong>！</li>
+</ul></li>
+<li><strong>快表（TLB）有效访问时间（EAT）</strong>：设查 TLB 耗时 <span class="math">t</span>，访存耗时 <span class="math">m</span>，TLB 命中率 <span class="math">p</span>：<ul>
+<li>命中（先查 TLB 再访存）：<span class="math">t + m</span>；未命中（查 TLB + 查页表 + 访存）：<span class="math">t + 2m</span>；</li>
+<li><span class="math"><span class="mtext">EAT</span> = p(t+m) + (1-p)(t+2m) = t + (2 - p)m</span>（若 TLB 与页表同时查则未命中为 <span class="math">2m</span>）。</li>
+</ul></li>
+</ul></li>
+</ul>
+<h4 id="sec-51">3. 虚拟内存与页面置换算法（<span class="star star-3" title="核心必背">★★★</span> 必考手算！）</h4>
+<ul>
+<li><strong>虚拟内存核心特征</strong>：多次性、对换性、虚拟性（基于时间局部性与空间局部性原理）。</li>
+<li><strong>缺页中断</strong>：属于内中断（异常/故障），访页不在内存时触发，指令重新执行。</li>
+<li><strong>抖动（颠簸）</strong>：刚换出的页马上又要换入，系统把绝大部分时间花在换页 I/O 上，CPU 利用率急剧下降；根因是分配给进程的<strong>物理帧数太少（小于工作集大小）</strong>。</li>
+<li><strong>四大页面置换算法对比</strong>：<ul>
+<li><strong>OPT（最佳置换）</strong>：淘汰<strong>以后最长时间不再使用</strong>的页（缺页率最低，理论最优但无法实现，用作评判基准）。</li>
+<li><strong>FIFO（先进先出）</strong>：淘汰最早进入内存的页；<strong>存在 Belady 异常</strong>（增加物理块数，缺页次数反而可能增加！）。</li>
+<li><strong>LRU（最近最久未使用）</strong>：淘汰<strong>过去最长时间未被访问</strong>的页（最接近 OPT，<strong>无 Belady 异常</strong>，性能好但硬件实现开销大）。</li>
+<li><strong>Clock（时钟/最近未用 NRU）</strong>：循环链表 + 访问位 <code>0/1</code>，扫描遇 1 置 0、遇 0 淘汰（LRU 的低成本近似）。</li>
+</ul></li>
+</ul>
+<blockquote class="callout callout-example"><p><strong>【手算例题：FIFO vs LRU vs OPT 缺页次数对比】</strong> 进程有 <strong>3 个物理块</strong>（初始均为空），页面访问序列：<code>7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2</code>（共 13 次）。</p>
+<ul>
+<li><strong>FIFO（先进先出）</strong>：<ul>
+<li><code>7</code>(缺:[7]) → <code>0</code>(缺:[7,0]) → <code>1</code>(缺:[7,0,1]) → <code>2</code>(缺,汰7:[2,0,1]) → <code>0</code>(命中) → <code>3</code>(缺,汰0:[2,3,1]) → <code>0</code>(缺,汰1:[2,3,0]) → <code>4</code>(缺,汰2:[4,3,0]) → <code>2</code>(缺,汰3:[4,2,0]) → <code>3</code>(缺,汰0:[4,2,3]) → <code>0</code>(缺,汰4:[0,2,3]) → <code>3</code>(命中) → <code>2</code>(命中)</li>
+<li><strong>缺页 10 次</strong>（其中置换 7 次）。</li>
+</ul></li>
+<li><strong>LRU（每次看谁最久没被用过）</strong>：<ul>
+<li><code>7</code>(缺:[7]) → <code>0</code>(缺:[7,0]) → <code>1</code>(缺:[7,0,1]) → <code>2</code>(缺,汰7:[2,0,1]) → <code>0</code>(命中,0最新) → <code>3</code>(缺,汰1:[2,0,3]) → <code>0</code>(命中,0最新) → <code>4</code>(缺,汰2:[4,0,3]) → <code>2</code>(缺,汰3:[4,0,2]) → <code>3</code>(缺,汰0:[4,3,2]) → <code>0</code>(缺,汰4:[0,3,2]) → <code>3</code>(命中) → <code>2</code>(命中)</li>
+<li><strong>缺页 9 次</strong>（其中置换 6 次）。</li>
+</ul></li>
+<li><strong>OPT（往后看谁最晚出现）</strong>：<ul>
+<li><code>7,0,1</code>(缺3) → <code>2</code>(7以后不再出现,汰7:[2,0,1]) → <code>0</code>(命中) → <code>3</code>(1以后不再出现,汰1:[2,0,3]) → <code>0</code>(命中) → <code>4</code>(剩余序列<code>2,3,0,3,2</code>中<code>0</code>最晚出现,汰0:[2,4,3]) → <code>2</code>(命中) → <code>3</code>(命中) → <code>0</code>(剩余序列<code>3,2</code>中<code>4</code>不再出现,汰4:[2,0,3]) → <code>3</code>(命中) → <code>2</code>(命中)</li>
+<li><strong>缺页仅 7 次</strong>（其中置换 4 次）！</li>
+</ul></li>
+</ul></blockquote>
+<hr>
+<h3 id="sec-52">4.6 文件系统与 I/O 管理（<span class="star star-2" title="高频拉分">★★</span> 高频）</h3>
+<ol>
+<li><strong>UNIX/Linux 混合索引最大文件计算（高频计算）</strong>：<ul>
+<li>例：磁盘块 4KB，每个块号指针占 4B，则 1 个间接索引块可存 <span class="math">4<span class="mtext">KB</span>/4<span class="mtext">B</span> = 1024 = 2<sup>10</sup></span> 个块号。</li>
+<li>若索引节点（i-node）含 10 个直接块、1 个一级间址、1 个二级间址：<ul>
+<li>直接块：<span class="math">10 × 4<span class="mtext">KB</span></span></li>
+<li>一级间址：<span class="math">1024 × 4<span class="mtext">KB</span> = 4<span class="mtext">MB</span></span></li>
+<li>二级间址：<span class="math">1024 × 1024 × 4<span class="mtext">KB</span> = 4<span class="mtext">GB</span></span></li>
+<li>最大文件长度 <span class="math">≈ 4<span class="mtext">GB</span> + 4<span class="mtext">MB</span> + 40<span class="mtext">KB</span></span>。</li>
+</ul></li>
+<li><strong>硬链接 vs 软链接（符号链接）</strong>：硬链接共享同一 <code>inode</code>（删原文件仍可读，不能跨文件系统/不能链目录）；软链接有独立 <code>inode</code>，内容存路径名（类似快捷方式，删原文件即失效）。</li>
+</ul></li>
+<li><strong>磁盘调度算法</strong>：<ul>
+<li><code>FCFS</code>（先来先服务）；<code>SSTF</code>（最短寻道时间优先，易饥饿）；<strong><code>SCAN</code>（电梯算法，走到尽头再折返）</strong>；<strong><code>C-SCAN</code>（循环扫描，单向扫描到头直接快速回到起点，避免两头不均）</strong>；<code>LOOK</code>/<code>C-LOOK</code>（走到最远请求即折返，不碰盘边）。</li>
+</ul></li>
+<li><strong>I/O 多路复用（高并发交易网关核心必考！）</strong>：<ul>
+<li><strong><code>select</code></strong>：用位图（bitmap）管理 fd，<strong>默认最大 1024 个连接</strong>；每次调用需把 fd 集合从用户态全量拷贝到内核态，内核 <span class="math">O(n)</span> 轮询。</li>
+<li><strong><code>poll</code></strong>：改用链表存储，<strong>突破 1024 上限</strong>；但依然要全量拷贝并 <span class="math">O(n)</span> 轮询。</li>
+<li><strong><code>epoll</code>（Linux 高并发首选）</strong>：内核用<strong>红黑树</strong>存监听的 fd（增删改 <span class="math">O(log n)</span>），用<strong>就绪双向链表</strong>存事件回调触发的活跃 fd；<code>epoll_wait</code> 直接返回就绪列表 <strong><span class="math">O(1)</span></strong>，支持 <strong>LT（水平触发，默认）</strong> 与 <strong>ET（边缘触发，高效但必须非阻塞读完）</strong>。</li>
+</ul></li>
+<li><strong>零拷贝（Zero-Copy，如 <code>sendfile</code> / <code>mmap</code>）</strong>：传统文件发送需 4 次上下文切换 + 4 次拷贝（磁盘→内核页缓存→用户态→Socket 缓冲区→网卡）；<strong>零拷贝跳过用户态中转</strong>，配合 DMA 甚至直接从页缓存发往网卡，极大降低 CPU 占用（Kafka、高频交易日志落盘/转发核心技术）。</li>
+</ol>
+<hr>
+<h2 id="ch-5" class="chapter-h2"><span class="h2-text">第 5 章 信息安全基础与密码学（<span class="star star-3" title="核心必背">★★★</span> 2027考纲重点 &amp; 外汇交易中心核心职责！）</span><button type="button" class="master-btn" data-chapter="ch-5" onclick="toggleMaster('ch-5')">未掌握</button></h2>
+<blockquote class="callout"><p>本章极高概率同时出现在<strong>客观题</strong>和<strong>主观题</strong>中，因为外汇交易中心 003 岗明确要求“信息安全”且招收“密码（1452）”专业！</p></blockquote>
+<h3 id="sec-53">5.1 信息安全基本属性与安全架构模型</h3>
+<ol>
+<li><strong>五大安全属性（CIA + 扩展）</strong>：<ul>
+<li><strong>机密性（Confidentiality）</strong>：防止信息被未授权者窃取（主要手段：<strong>加密、访问控制</strong>）。</li>
+<li><strong>完整性（Integrity）</strong>：防止信息在传输或存储中被未授权篡改（主要手段：<strong>哈希摘要/MAC、数字签名</strong>）。</li>
+<li><strong>可用性（Availability）</strong>：确保授权用户在需要时能及时正常访问系统与数据（主要手段：<strong>冗余容灾、防 DDoS 攻击、负载均衡</strong>）。</li>
+<li><strong>不可否认性（Non-repudiation / 抗抵赖）</strong>：通信双方无法否认自己发送或接收过交易指令（主要手段：<strong>非对称数字签名 + 可信时间戳 + 日志审计</strong>）。</li>
+<li><strong>可控性与可审计性</strong>：对信息传播和权限使用可管可控、全程留痕可追溯。</li>
+</ul></li>
+<li><strong>动态安全模型</strong>：<strong>PDRR 模型</strong>（Protection 防护、Detection 检测、Response 响应、Recovery 恢复）与 <strong>PPDR 模型</strong>（Policy 策略位于核心，指导防护、检测、响应）。</li>
+<li><strong>零信任架构（Zero Trust Architecture）</strong>：<ul>
+<li>传统边界防护假设“内网安全、外网危险”，一旦攻破边界攻击者可横向移动；</li>
+<li>零信任核心原则：<strong>“永不信任，始终验证（Never Trust, Always Verify）”</strong>、<strong>最小权限原则</strong>、基于身份与设备环境动态持续鉴权（微服务间 <strong>mTLS 双向认证</strong>、动态细粒度访问控制）。</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-54">5.2 密码学核心体系（<span class="star star-3" title="核心必背">★★★</span> 必背）</h3>
+<h4 id="sec-55">1. 对称加密 vs 非对称加密 vs 哈希摘要</h4>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">密码体制</th>
+<th style="text-align:left">密钥数量与特点</th>
+<th style="text-align:left">代表算法</th>
+<th style="text-align:left">优点</th>
+<th style="text-align:left">缺点</th>
+<th style="text-align:left">核心用途</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>对称加密</strong></td>
+<td style="text-align:left">加解密用<strong>同一把密钥</strong></td>
+<td style="text-align:left">DES（56位已不安全）、3DES、<strong>AES</strong>（128/192/256位）、<strong>SM4</strong></td>
+<td style="text-align:left"><strong>速度快</strong>、适合大批量数据加密</td>
+<td style="text-align:left">密钥分发困难、<span class="math">n</span> 人两两通信需 <span class="math">n(n-1)/2</span> 把密钥、<strong>无法抗抵赖</strong></td>
+<td style="text-align:left">大数据/数据库落盘加密、TLS 传输加密</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>非对称加密（公钥密码）</strong></td>
+<td style="text-align:left"><strong>公钥</strong>公开、<strong>私钥</strong>严格保密；用其一加密须另一解密</td>
+<td style="text-align:left"><strong>RSA</strong>（大整数分解难题）、<strong>ECC</strong>（椭圆曲线离散对数，更短密钥同强度）、DH（密钥交换）、<strong>SM2 / SM9</strong></td>
+<td style="text-align:left">密钥管理简单（<span class="math">n</span> 人仅需 <span class="math">n</span> 对密钥）、<strong>支持数字签名抗抵赖</strong></td>
+<td style="text-align:left">运算慢（比对称慢百倍~千倍），不适合加密大文件</td>
+<td style="text-align:left">密钥协商、身份认证、<strong>数字签名</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>哈希（杂凑/单向散列）</strong></td>
+<td style="text-align:left"><strong>无密钥</strong>（带密钥版本称 <strong>HMAC</strong>），单向不可逆、雪崩效应、抗碰撞</td>
+<td style="text-align:left">MD5（128位，已攻破抗碰撞）、SHA-1（160位，不推荐）、<strong>SHA-256</strong>、<strong>SM3</strong></td>
+<td style="text-align:left">定长输出、极速校验</td>
+<td style="text-align:left">不可逆（不能解密还原）</td>
+<td style="text-align:left"><strong>完整性校验</strong>、密码加盐存储（Salt+Hash）、数字签名摘要</td>
+</tr>
+</tbody></table></div>
+<h4 id="sec-56">2. 必须分清的两个流程：加密通信 vs 数字签名（考题最爱挖坑！）</h4>
+<ul>
+<li><strong>加密（保机密性）</strong>：<strong>用接收方的公钥加密 → 接收方用自己的私钥解密</strong>。</li>
+<li><strong>数字签名（保完整性 + 身份认证 + 不可否认性）</strong>：<ol>
+<li>发送方先对原文算哈希得到<strong>摘要</strong>；</li>
+<li>发送方用<strong>自己的私钥</strong>对摘要加密，生成<strong>数字签名</strong>；</li>
+<li>接收方用<strong>发送方的公钥</strong>解密签名得到摘要 A，再对收到的原文独立算哈希得到摘要 B；若 <code>A == B</code>，则证明<strong>未被篡改且一定是发送方发的</strong>！</li>
+</ol></li>
+<li><strong>数字信封（兼顾速度与安全）</strong>：发送方生成随机对称密钥 <span class="math">K</span> → 用 <span class="math">K</span> 加密正文（快） → 用<strong>接收方公钥</strong>加密 <span class="math">K</span>（安全，形成数字信封） → 一起发给接收方。</li>
+</ul>
+<h4 id="sec-57">3. PKI 公钥基础设施与数字证书</h4>
+<ul>
+<li><strong>为什么需要 CA 数字证书？</strong> 防止“中间人攻击”把公钥掉包！</li>
+<li><strong>数字证书（X.509 标准）内容</strong>：持有者身份、<strong>持有者公钥</strong>、有效期、签发机构（CA）名称、以及 <strong>CA 用自己的私钥对上述信息做的数字签名</strong>。</li>
+<li><strong>验证逻辑</strong>：客户端内置受信任的根 CA 公钥 → 用 CA 公钥验签确认证书真伪 → 信任其中的服务器公钥；若证书中途被吊销，通过 <strong>CRL（证书吊销列表）</strong> 或 <strong>OCSP（在线证书状态协议）</strong> 检查。</li>
+</ul>
+<hr>
+<h3 id="sec-58">5.3 国密算法（商用密码）必背全表（<span class="star star-3" title="核心必背">★★★</span> 央行系必考！）</h3>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">算法代号</th>
+<th style="text-align:left">算法类型</th>
+<th style="text-align:left">密钥/输出长度</th>
+<th style="text-align:left">国际对标算法</th>
+<th style="text-align:left">金融/央行核心应用场景</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>SM1</strong></td>
+<td style="text-align:left">分组对称加密（<strong>不公开</strong>，仅以芯片/硬件形态存在）</td>
+<td style="text-align:left">128 位</td>
+<td style="text-align:left">AES</td>
+<td style="text-align:left">金融 IC 卡、加密机（HSM）等硬件模块</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SM2</strong></td>
+<td style="text-align:left"><strong>非对称加密 / 数字签名 / 密钥交换</strong>（基于椭圆曲线 <strong>ECC</strong>）</td>
+<td style="text-align:left">256 位（强度高于 RSA-2048）</td>
+<td style="text-align:left">RSA / ECDSA / ECDH</td>
+<td style="text-align:left">金融数字证书、TLS 国密双向认证、交易报文签名、数字人民币</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SM3</strong></td>
+<td style="text-align:left"><strong>密码杂凑（哈希摘要）算法</strong></td>
+<td style="text-align:left">输出 <strong>256 位</strong>（32字节）</td>
+<td style="text-align:left">SHA-256</td>
+<td style="text-align:left">交易报文完整性防篡改、口令加盐存储、区块链/日志防篡改</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SM4</strong></td>
+<td style="text-align:left"><strong>分组对称加密算法</strong>（公开，软硬件均可实现）</td>
+<td style="text-align:left">分组 128 位 / 密钥 128 位</td>
+<td style="text-align:left">AES-128</td>
+<td style="text-align:left">金融核心数据库敏感字段落盘加密、网络通信数据流加密</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SM9</strong></td>
+<td style="text-align:left"><strong>基于标识的密码算法（IBC）</strong></td>
+<td style="text-align:left">256 位</td>
+<td style="text-align:left">无直接单一对标</td>
+<td style="text-align:left"><strong>无需申请数字证书/CA</strong>，直接用邮箱/手机号/机构代码作为公钥，适合海量终端/物联网与云安全</td>
+</tr>
+</tbody></table></div>
+<blockquote class="callout callout-tip"><p><strong>速记口诀</strong>：<strong>SM2 椭圆非对称，SM3 摘要 256，SM4 公开对称快，SM9 标识免证书，SM1 硬件不公开！</strong></p></blockquote>
+<hr>
+<h3 id="sec-59">5.4 常见网络与 Web 攻击原理及防御（<span class="star star-3" title="核心必背">★★★</span> 必背对比表）</h3>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">攻击类型</th>
+<th style="text-align:left">攻击原理</th>
+<th style="text-align:left">典型危害</th>
+<th style="text-align:left">核心防御手段（客观+主观得分点）</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>SQL 注入（SQLi）</strong></td>
+<td style="text-align:left">将用户输入直接拼接到 SQL 语句中，利用 <code>&#x27; OR 1=1 --</code> 改变原 SQL 语义</td>
+<td style="text-align:left">拖库泄露全表数据、绕过登录、删库</td>
+<td style="text-align:left"><strong>预编译语句 / 参数化查询（PreparedStatement，根本解法）</strong>、ORM 框架、最小数据库账号权限、WAF</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>XSS（跨站脚本）</strong></td>
+<td style="text-align:left">向网页注入恶意 JavaScript，诱导受害者浏览器执行（分<strong>反射型、存储型、DOM型</strong>）</td>
+<td style="text-align:left">窃取用户 Cookie/Session、劫持账号、钓鱼挂马</td>
+<td style="text-align:left"><strong>输入校验 + 输出 HTML 实体编码转义</strong>、设置 Cookie 的 <strong><code>HttpOnly</code></strong>（禁止 JS 读 Cookie）、启用 <strong>CSP（内容安全策略）</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>CSRF（跨站请求伪造）</strong></td>
+<td style="text-align:left">诱导已登录用户在不知情下点击恶意链接/页面，浏览器<strong>自动携带目标站 Cookie</strong> 发起转账等请求</td>
+<td style="text-align:left">冒用受害者身份执行非本意操作</td>
+<td style="text-align:left"><strong>Anti-CSRF Token 随机令牌校验</strong>、设置 Cookie 的 <strong><code>SameSite=Strict/Lax</code></strong>、校验 <code>Referer/Origin</code>、关键资金操作二次验证</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SSRF（服务端请求伪造）</strong></td>
+<td style="text-align:left">诱导服务器去访问攻击者指定的 URL，借服务器身份探测或攻击<strong>内网服务</strong></td>
+<td style="text-align:left">穿透防火墙打内网 Redis/元数据接口</td>
+<td style="text-align:left">禁用不必要协议（<code>file://</code>、<code>gopher://</code>）、目标域名/IP <strong>白名单</strong>、禁止访问内网私网段 IP</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>DDoS / SYN Flood</strong></td>
+<td style="text-align:left">操纵海量肉鸡发送巨量请求（流量型 UDP/ICMP 洪水、连接耗尽型 SYN Flood、应用层 CC 攻击）</td>
+<td style="text-align:left">耗尽带宽或服务器连接数，破坏<strong>可用性</strong></td>
+<td style="text-align:left">高防 IP / CDN <strong>流量清洗</strong>、<strong>SYN Cookie</strong>、限流降级、黑洞路由</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ARP 欺骗 / 中间人（MITM）</strong></td>
+<td style="text-align:left">局域网伪造 ARP 响应冒充网关，劫持并窃听/篡改双方通信</td>
+<td style="text-align:left">窃取明文密码、篡改报文</td>
+<td style="text-align:left">静态 ARP 绑定、交换机开启 <strong>DAI（动态 ARP 检测）</strong>、全程使用 <strong>HTTPS/TLS 双向认证</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>勒索软件 / 供应链攻击</strong></td>
+<td style="text-align:left">漏洞入侵或钓鱼邮件植入木马加密业务文件勒索；或污染开源依赖包</td>
+<td style="text-align:left">业务全面中断、数据不可用</td>
+<td style="text-align:left"><strong>3-2-1 离线不可变备份（空气隔离）</strong>、最小权限与内网微隔离、SBOM 软件物料清单与依赖漏洞扫描</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="sec-60">5.5 安全设备与金融合规标准（<span class="star star-3" title="核心必背">★★★</span> 必背）</h3>
+<ol>
+<li><strong>安全设备核心区分</strong>：<ul>
+<li><strong>传统防火墙</strong>：工作在网络层/传输层（3~4层），按五元组（源/目的 IP、源/目的端口、协议）过滤；</li>
+<li><strong>WAF（Web 应用防火墙）</strong>：工作在<strong>应用层（7层）</strong>，专门防御 SQL 注入、XSS、CC 等 Web 攻击；</li>
+<li><strong>IDS（入侵检测系统）</strong>：<strong>旁路部署（镜像流量）</strong>，只监测告警，<strong>不阻断流量</strong>，不影响业务性能；</li>
+<li><strong>IPS（入侵防御系统）</strong>：<strong>串联部署</strong>在主链路中，检测到攻击可<strong>实时阻断丢包</strong>；</li>
+<li><strong>堡垒机（运维审计系统）</strong>：统一运维入口，实现账号集中管理、权限控制、操作全程录屏审计（4A：认证 Authentication、授权 Authorization、账号 Account、审计 Audit）；</li>
+<li><strong>VPN</strong>：<strong>IPSec VPN</strong> 工作在<strong>网络层</strong>（常用于银行总行与分行/机构间站点到站点加密隧道）；<strong>SSL VPN</strong> 工作在<strong>传输/应用层</strong>（基于浏览器/客户端，常用于员工远程安全接入）。</li>
+</ul></li>
+<li><strong>网络安全等级保护 2.0（等保 2.0，GB/T 22239-2019）</strong>：<ul>
+<li><strong>五个安全保护等级</strong>（由低到高）：<ul>
+<li>一级（自主保护级）→ 二级（指导保护级）→ <strong>三级（监督保护级，重要信息系统，每年至少测评 1 次）</strong> → <strong>四级（强制保护级，金融核心清算/交易基础设施等，每半年测评 1 次）</strong> → 五级（专控保护级，涉及国家安全核心秘密）。</li>
+</ul></li>
+<li><strong>核心技术框架 — “一个中心、三重防护”</strong>：<ul>
+<li><strong>一个中心</strong>：<strong>安全管理中心</strong>（系统管理、审计管理、安全管理“三权分立”）；</li>
+<li><strong>三重防护</strong>：<strong>安全通信网络</strong>、<strong>安全区域边界</strong>、<strong>安全计算环境</strong>。</li>
+</ul></li>
+<li><strong>扩展要求</strong>：新增<strong>云计算、移动互联、物联网、工业控制、大数据</strong>五大扩展安全要求。</li>
+</ul></li>
+<li><strong>密评（商用密码应用安全性评估）</strong>：依据《密码法》与 GB/T 39786，金融行业等保三级及以上信息系统<strong>每年至少开展一次密评</strong>，从“物理和环境、网络和通信、设备和计算、应用和数据”四个层面核查国密算法（SM2/3/4）合规性与密钥管理安全性。</li>
+</ol>
+<hr>
+<h2 id="ch-6" class="chapter-h2"><span class="h2-text">第 6 章 计算机组成原理（<span class="star star-2" title="高频拉分">★★</span> 抓高频高性价比考点）</span><button type="button" class="master-btn" data-chapter="ch-6" onclick="toggleMaster('ch-6')">未掌握</button></h2>
+<h3 id="sec-61">6.1 数制转换、定点数编码与浮点数</h3>
+<ol>
+<li><strong>进制转换速算</strong>：<ul>
+<li>二进制 ↔ 八进制（每 <strong>3 位</strong>一组）；二进制 ↔ 十六进制（每 <strong>4 位</strong>一组）。</li>
+<li>十进制小数转二进制：<strong>乘 2 取整，顺序排列</strong>（如 <span class="math">0.625 × 2 = 1.25 → 1</span>；<span class="math">0.25 × 2 = 0.5 → 0</span>；<span class="math">0.5 × 2 = 1.0 → 1 ⇒ (0.101)<sub>2</sub></span>）。</li>
+</ul></li>
+<li><strong>原码、反码、补码、移码（设字长 <span class="math">n=8</span> 位，最高位为符号位）</strong>：<ul>
+<li><strong>正数</strong>：原码 = 反码 = 补码；</li>
+<li><strong>负数</strong>：反码 = 原码符号位不变、数值位按位取反；<strong>补码 = 反码 + 1</strong>（速算：从右往左找到第一个 <code>1</code>，它及右边不变，它左边除符号位外全取反！）；</li>
+<li><strong>移码</strong>：<strong>补码的符号位取反</strong>（无正负 0 之分，便于浮点阶码直接按无符号数比较大小！）。</li>
+<li><strong>8 位表示范围必记</strong>：<ul>
+<li>原码/反码：<span class="math">-127 ∼ +127</span>（存在 <code>+0</code> 和 <code>-0</code> 两种编码）；</li>
+<li><strong>补码</strong>：<strong><span class="math">-128 ∼ +127</span></strong>（<code>1000 0000</code> 规定表示 <span class="math">-128</span>，0 的编码唯一！）。</li>
+</ul></li>
+<li><strong>补码加减溢出判断</strong>：<ul>
+<li>同号相加异号则溢（正+正=负，或负+负=正）；</li>
+<li><strong>双符号位法（变形补码）</strong>：<code>00</code> 表正、<code>11</code> 表负；结果双符号位为 <strong><code>01</code>（正溢出）</strong> 或 <strong><code>10</code>（负溢出）</strong>，即<strong>两符号位不同就溢出</strong>！</li>
+</ul></li>
+</ul></li>
+<li><strong>IEEE 754 单精度浮点数（32 位）</strong>：<ul>
+<li><strong>1 位符号位（S）+ 8 位阶码（E，移码，偏置值 127）+ 23 位尾数（M，隐含最高位 1）</strong>；</li>
+<li>值 = <span class="math">(-1)<sup>S</sup> × (1.M)<sub>2</sub> × 2<sup>E - 127</sup></span>。（双精度 64 位：1 + 11[偏置1023] + 52）。</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-62">6.2 存储器层次、Cache 与 RAID（<span class="star star-3" title="核心必背">★★★</span> 高频必考！）</h3>
+<ol>
+<li><strong>存储层次与容量计算</strong>：<ul>
+<li>速度由快到慢 / 容量由小到大：<strong>寄存器 → Cache（SRAM）→ 主存（DRAM，需定期刷新）→ 辅存（SSD/HDD）</strong>。</li>
+<li><strong>芯片数量计算</strong>：用 <span class="math">16<span class="mtext">K</span> × 4<span class="mtext">bit</span></span> 的芯片组成 <span class="math">64<span class="mtext">K</span> × 8<span class="mtext">bit</span></span> 的主存，需芯片数 = <span class="math"><span class="frac"><span class="num">64<span class="mtext">K</span> × 8</span><span class="den">16<span class="mtext">K</span> × 4</span></span> = 4 × 2 = 8</span> 片；地址线数由容量 <span class="math">64<span class="mtext">K</span> = 2<sup>16</sup></span> 决定（16 根地址线），数据线 8 根。</li>
+</ul></li>
+<li><strong>Cache 三种地址映射方式对比</strong>：<ul>
+<li><strong>直接映射</strong>：主存块只能放到 Cache 中<strong>唯一固定行</strong>（<code>Cache行号 = 主存块号 mod Cache总行数</code>）。硬件最简单最快，但<strong>冲突率最高（抖动）</strong>。地址划分：<code>[标记 Tag | Cache 行号 | 块内偏移]</code>。</li>
+<li><strong>全相联映射</strong>：主存块可放 Cache <strong>任意空行</strong>。空间利用率最高、冲突最低，但比较器硬件极复杂昂贵。地址划分：<code>[标记 Tag | 块内偏移]</code>。</li>
+<li><strong>组相联映射（现代 CPU 主流，如 4 路组相联）</strong>：组间直接映射、组内全相联，折中了速度与命中率。地址划分：<code>[标记 Tag | 组号 | 块内偏移]</code>。</li>
+<li><strong>Cache 写策略（一致性）</strong>：<ul>
+<li><strong>写直达（Write-Through）</strong>：写 Cache 同时写主存（一致性好，速度慢）；</li>
+<li><strong>写回（Write-Back）</strong>：只写 Cache 并置“脏位（Dirty Bit）=1”，等该行被替换时才写回主存（性能高，现代主流）。</li>
+</ul></li>
+</ul></li>
+<li><strong>RAID 磁盘阵列终极对比表（<span class="star star-3" title="核心必背">★★★</span> 金融存储/运维超高频！）</strong>：</li>
+</ol>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">RAID 级别</th>
+<th style="text-align:left">核心原理</th>
+<th style="text-align:center">最少盘数</th>
+<th style="text-align:center">磁盘空间利用率（<span class="math">N</span> 块同容量盘）</th>
+<th style="text-align:center">最大容错盘数</th>
+<th style="text-align:left">核心特点与场景</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>RAID 0</strong></td>
+<td style="text-align:left"><strong>条带化（Striping）</strong>，无任何冗余</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center"><strong>100%</strong></td>
+<td style="text-align:center"><strong>0 块</strong></td>
+<td style="text-align:left">读写最快，但坏 1 盘全盘数据丢失，<strong>严禁用于金融核心生产</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>RAID 1</strong></td>
+<td style="text-align:left"><strong>镜像（Mirroring）</strong>，完全双备份</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center"><strong>50%</strong></td>
+<td style="text-align:center"><span class="math">N/2</span>（每对坏1块）</td>
+<td style="text-align:left">安全性高、读快，但成本最高（容量减半）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>RAID 5</strong></td>
+<td style="text-align:left">条带化 + <strong>分布式单奇偶校验</strong></td>
+<td style="text-align:center"><strong>3</strong></td>
+<td style="text-align:center"><strong><span class="math">(N-1)/N</span></strong></td>
+<td style="text-align:center"><strong>1 块</strong></td>
+<td style="text-align:left"><strong>性价比之王</strong>，读快、写因算校验稍慢；坏 1 盘可重构，同时坏 2 盘丢数据</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>RAID 6</strong></td>
+<td style="text-align:left">条带化 + <strong>双独立奇偶校验</strong></td>
+<td style="text-align:center"><strong>4</strong></td>
+<td style="text-align:center"><strong><span class="math">(N-2)/N</span></strong></td>
+<td style="text-align:center"><strong>2 块</strong></td>
+<td style="text-align:left">金融大容量存储常用，可容忍<strong>任意 2 块盘同时损坏</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>RAID 10（1+0）</strong></td>
+<td style="text-align:left"><strong>先做 RAID 1 镜像，再做 RAID 0 条带</strong></td>
+<td style="text-align:center"><strong>4</strong></td>
+<td style="text-align:center"><strong>50%</strong></td>
+<td style="text-align:center">每镜像组可坏 1 块</td>
+<td style="text-align:left"><strong>金融核心数据库首选！</strong> 兼顾最高随机 I/O 性能与高可靠性</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="sec-63">6.3 指令系统、流水线与 I/O（<span class="star star-2" title="高频拉分">★★</span> 高频）</h3>
+<ol>
+<li><strong>RISC vs CISC 对比</strong>：<ul>
+<li><strong>CISC（复杂指令集，如 x86）</strong>：指令多且<strong>长度不等</strong>、微程序控制、访存指令多。</li>
+<li><strong>RISC（精简指令集，如 ARM、RISC-V）</strong>：指令少且<strong>等长</strong>、硬布线（组合逻辑）控制、<strong>只有 Load/Store 指令能访存</strong>、大量通用寄存器、<strong>极利于流水线优化</strong>。</li>
+</ul></li>
+<li><strong>常见寻址方式（访存次数速记，不含取指令）</strong>：<ul>
+<li>立即寻址（操作数就在指令中，<strong>0 次访存</strong>）</li>
+<li>寄存器寻址（<strong>0 次访存</strong>）</li>
+<li>直接寻址（指令给操作数地址，<strong>1 次访存</strong>）</li>
+<li>间接寻址（指令给地址的地址，<strong>2 次访存</strong>）</li>
+<li>相对寻址（<code>PC + 偏移量</code>，便于程序浮动与分支跳转）</li>
+<li>变址/基址寻址（适合数组遍历与多道程序重定位）。</li>
+</ul></li>
+<li><strong>指令流水线计算公式（必背 1 条公式！）</strong>：<ul>
+<li>设有 <span class="math">k</span> 级流水线，各段耗时分别为 <span class="math">Δ t<sub>1</sub>, …, Δ t<sub>k</sub></span>，则<strong>流水线时钟周期 <span class="math">Δ t = max(Δ t<sub>i</sub>)</span></strong>（由<strong>最慢那一段</strong>决定！）。</li>
+<li>执行 <span class="math">n</span> 条指令的总时间：<div class="math-block">T<sub><span class="mtext">pipe</span></sub> = (Δ t<sub>1</sub> + … + Δ t<sub>k</sub>) + (n - 1) × Δ t</div><br><em>(若各段等长均为 <span class="math">Δ t</span>，则 <span class="math">T<sub><span class="mtext">pipe</span></sub> = (k + n - 1)Δ t</span>)</em></li>
+<li><strong>流水线三大冒险（冲突）</strong>：<strong>结构冒险</strong>（硬件资源冲突，如同时访存）、<strong>数据冒险</strong>（写后读 RAW 依赖，用“旁路/转发 Forwarding”缓解）、<strong>控制冒险</strong>（分支跳转引起，用“分支预测”缓解）。</li>
+</ul></li>
+<li><strong>中断 vs DMA</strong>：<ul>
+<li><strong>程序中断方式</strong>：每传输 1 个字节/字就中断 CPU 一次，由 CPU 执行中断服务程序搬运数据（适合键盘等低速设备）。</li>
+<li><strong>DMA（直接存储器访问）</strong>：CPU 仅在开头初始化 DMA 控制器（告诉起始地址、长度、方向），<strong>整块数据由 DMA 控制器直接与内存交互（周期窃取），传完一整块才向 CPU 发 1 次中断</strong>（适合磁盘/网卡等高速块设备）。</li>
+</ul></li>
+</ol>
+<hr>
+<h2 id="ch-7" class="chapter-h2"><span class="h2-text">第 7 章 软件工程、项目管理与程序设计读程（<span class="star star-2" title="高频拉分">★★</span> 抓高频拿分点）</span><button type="button" class="master-btn" data-chapter="ch-7" onclick="toggleMaster('ch-7')">未掌握</button></h2>
+<h3 id="sec-64">7.1 软件开发模型、架构原则与 UML</h3>
+<ol>
+<li><strong>软件开发生命周期模型对比</strong>：<ul>
+<li><strong>瀑布模型</strong>：阶段线性推进、文档驱动，适合<strong>需求非常明确且极少变更</strong>的传统项目；缺点是风险暴露太晚。</li>
+<li><strong>原型模型</strong>：快速做原型给用户试用，适合<strong>需求模糊</strong>的项目。</li>
+<li><strong>增量/迭代模型</strong>：分批交付可用核心功能，逐步完善。</li>
+<li><strong>螺旋模型</strong>：瀑布+原型+<strong>显式引入“风险分析”</strong>，适合大型高风险复杂系统。</li>
+<li><strong>敏捷开发（Agile / Scrum）</strong>：短周期迭代（Sprint，1~4 周）、拥抱需求变化、持续集成交付（CI/CD）、每日站会、看板管理。</li>
+<li><strong>DevOps / DevSecOps</strong>：打通开发（Dev）、安全（Sec）、运维（Ops），实现自动化构建、安全扫描、测试、发布与监控闭环。</li>
+</ul></li>
+<li><strong>模块化设计核心原则：高内聚、低耦合</strong>：<ul>
+<li><strong>内聚（模块内部紧密度，从低到高排序，越高越好）</strong>：偶然内聚 &lt; 逻辑内聚 &lt; 时间内聚 &lt; 过程内聚 &lt; 通信内聚 &lt; 顺序内聚 &lt; <strong>功能内聚（最高）</strong>。</li>
+<li><strong>耦合（模块间依赖度，从高到低排序，越低越好）</strong>：内容耦合（最差）&gt; 公共耦合 &gt; 外部耦合 &gt; 控制耦合 &gt; 标记耦合 &gt; <strong>数据耦合</strong> &gt; 非直接耦合（最松）。</li>
+</ul></li>
+<li><strong>UML 常用图速辨</strong>：<ul>
+<li><strong>静态结构图</strong>：<strong>类图</strong>（类间关系：泛化/继承、实现、关联、<strong>聚合[空心菱形，整体部分可分离]</strong>、<strong>组合[实心菱形，同生共死]</strong>、依赖）、对象图、组件图、部署图。</li>
+<li><strong>动态行为图</strong>：<strong>用例图</strong>（参与者与系统功能需求）、<strong>时序图/顺序图</strong>（按<strong>时间先后</strong>展示对象间消息交互）、<strong>活动图</strong>（业务流程与并发分叉，类似流程图）、<strong>状态图</strong>（单个对象的状态迁移，如订单状态机）。</li>
+</ul></li>
+<li><strong>高频设计模式一表通（GOF 23 种常考这 8 个）</strong>：<ul>
+<li><strong>创建型</strong>：<strong>单例模式</strong>（全局唯一实例，如连接池/配置中心）、<strong>工厂模式</strong>（解耦对象创建与使用）、建造者模式。</li>
+<li><strong>结构型</strong>：<strong>代理模式</strong>（控制访问/增强功能，如 Spring AOP/权限校验）、<strong>适配器模式</strong>（转换不兼容接口）、<strong>装饰器模式</strong>（动态叠加新功能，如 Java IO 流）、外观模式（Facade，提供统一简化入口）。</li>
+<li><strong>行为型</strong>：<strong>观察者模式</strong>（发布-订阅，一对多状态通知）、<strong>策略模式</strong>（封装可互换算法族，如不同渠道风控/计费策略）、模板方法模式（父类定骨架、子类填步骤）。</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-65">7.2 软件测试与项目管理（<span class="star star-3" title="核心必背">★★★</span> 软考/央行高频！）</h3>
+<ol>
+<li><strong>软件测试分类</strong>：<ul>
+<li><strong>按阶段（V 模型）</strong>：单元测试（针对函数/类，白盒为主）→ 集成测试（模块接口）→ 系统测试（整体功能、性能、安全、容灾）→ 验收测试（α 内测 / β 公测）。</li>
+<li><strong>回归测试</strong>：修改缺陷或迭代新功能后重新测试，确认<strong>未引入新 Bug</strong>。</li>
+</ul></li>
+<li><strong>黑盒测试（不看代码，只看输入输出）方法</strong>：<ul>
+<li><strong>等价类划分</strong>（有效等价类 + 无效等价类，减少冗余用例）；</li>
+<li><strong>边界值分析</strong>（Bug 最易发生在边界，如 <code>[1, 100]</code> 必测 <code>0, 1, 2, 99, 100, 101</code>）；</li>
+<li>因果图/判定表（多条件组合逻辑）、正交试验法、场景法。</li>
+</ul></li>
+<li><strong>白盒测试（看内部代码逻辑）覆盖强度排序（<span class="star star-3" title="核心必背">★★★</span> 必背！）</strong>：<div class="math-block"><span class="mtext">语句覆盖（最弱）</span> &lt; <span class="mtext">判定/分支覆盖</span> &lt; <span class="mtext">条件覆盖</span> &lt; <span class="mtext">判定-条件覆盖</span> &lt; <span class="mtext">条件组合覆盖</span> &lt; <span class="mtext">路径覆盖（最强）</span></div><ul>
+<li><strong>圈复杂度（McCabe 复杂度）</strong>：衡量程序控制流复杂程度，也是基本路径测试所需的最少独立路径数。公式：<strong><span class="math">V(G) = E - N + 2</span></strong>（边数 <span class="math">-</span> 节点数 <span class="math">+ 2</span>），或速算为：<strong><code>判定节点数（if/while/for/&amp;&amp;/||） + 1</code></strong>！</li>
+</ul></li>
+<li><strong>项目管理</strong>：<ul>
+<li><strong>甘特图（Gantt Chart）</strong>：清晰展示各任务起止时间与进度，但<strong>不能直观反映任务间的依赖关系与关键路径</strong>；</li>
+<li><strong>PERT / 关键路径法（CPM）</strong>：用有向网络图表示任务依赖，<strong>最长的路径就是关键路径</strong>（总浮动时间/松弛时间 = 0），任何关键活动延期都会导致总工期延期。</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-66">7.3 程序设计核心与读程避坑（<span class="star star-2" title="高频拉分">★★</span> 4 道高频读程手推）</h3>
+<h4 id="sec-67">高频语法与内存陷阱清单</h4>
+<ol>
+<li><strong>C / C++ 核心坑点</strong>：<ul>
+<li><strong>指针与数组</strong>：数组名作为函数参数传递时会<strong>退化为指针</strong>（64 位机 <code>sizeof(ptr) == 8</code>，32 位机 <code>== 4</code>）；<code>strlen(&quot;abc&quot;)</code> 不含 <code>&#x27;\0&#x27;</code> 为 <code>3</code>，<code>sizeof(&quot;abc&quot;)</code> 含 <code>&#x27;\0&#x27;</code> 为 <code>4</code>！</li>
+<li><strong>结构体内存对齐</strong>：每个成员偏移量是其自身大小的整数倍，结构体总大小是最大成员大小的整数倍（如 <code>struct { char a; int b; char c; }</code> 占 <code>1+(3补齐)+4+1+(3补齐) = 12</code> 字节，而 <code>{ char a; char c; int b; }</code> 仅占 <code>8</code> 字节！）。</li>
+<li><strong>自增运算符与短路求值</strong>：<code>a++</code> 先用旧值再加 1，<code>++a</code> 先加 1 再用新值；<code>&amp;&amp;</code> 左假则右不执行，<code>||</code> 左真则右不执行！</li>
+<li><strong>C++ 面向对象</strong>：<ul>
+<li><strong>重载（Overload）</strong>：同类同名不同参（编译期静态绑定）；</li>
+<li><strong>重写/覆盖（Override）</strong>：子类重写父类 <strong><code>virtual</code> 虚函数</strong>（运行期通过虚函数表 vtable 动态绑定实现<strong>多态</strong>）；</li>
+<li><strong>构造与析构顺序</strong>：创建子类对象时<strong>先父类构造、再成员对象构造、最后子类构造</strong>；销毁时<strong>严格逆序</strong>（先子类析构、后父类析构；父类析构函数通常要声明为 <code>virtual</code> 防内存泄漏）。</li>
+</ul></li>
+</ul></li>
+<li><strong>Java 核心坑点</strong>：<ul>
+<li><code>==</code> 比较基本类型的值或引用对象的<strong>内存地址</strong>，<code>equals()</code> 比较内容；<code>Integer</code> 在 <code>-128 ~ 127</code> 有常量池缓存（<code>Integer a=100, b=100; a==b</code> 为 <code>true</code>，但 <code>200</code> 为 <code>false</code>）；</li>
+<li><code>String</code> 不可变、<code>StringBuilder</code>（可变、非线程安全、最快）、<code>StringBuffer</code>（可变、线程安全）；</li>
+<li>集合：<code>ArrayList</code>（数组，查询 <span class="math">O(1)</span>）、<code>LinkedList</code>（双向链表）、<code>HashMap</code>（JDK 1.8：数组+链表+红黑树[链表长 <span class="math">≥ 8</span> 且数组长 <span class="math">≥ 64</span> 转换]，非线程安全）、<code>ConcurrentHashMap</code>（CAS + <code>synchronized</code> 锁桶头节点，高并发线程安全）；</li>
+<li><strong>JVM 内存</strong>：线程私有（程序计数器、虚拟机栈、本地方法栈）；线程共享（<strong>堆[存对象实例，GC 主战场]</strong>、元空间/方法区）；垃圾回收算法（标记-清除、标记-复制[新生代]、标记-整理[老年代]、分代收集）。</li>
+</ul></li>
+<li><strong>Python 核心坑点</strong>：<ul>
+<li><strong>可变对象</strong>（<code>list</code>、<code>dict</code>、<code>set</code>）vs <strong>不可变对象</strong>（<code>int</code>、<code>str</code>、<code>tuple</code>）；</li>
+<li><strong>默认参数陷阱</strong>：<code>def f(x, arr=[]):</code> 的默认列表只在函数定义时创建一次，多次调用会共享同一个列表！</li>
+</ul></li>
+</ol>
+<h4 id="sec-68">4 道典型读程题现场手推演示</h4>
+<blockquote class="callout callout-example"><p><strong>【读程 1：C 语言短路求值 + 自增陷阱】</strong></p>
+<div class="code-box"><div class="code-head"><span class="code-lang">C</span><button class="copy-btn" type="button" onclick="copyCode(this)">复制</button></div><pre><code><span class="tok-kw">int</span> a = 1, b = 2, c = 3;
+<span class="tok-kw">if</span> (a++ &gt; 1 &amp;&amp; ++b &gt; 2) {
+    c += 10;
+}
+<span class="tok-kw">printf</span>(<span <span class="tok-kw">class</span>="tok-str">&quot;%d,%d,%d&quot;</span>, a, b, c);</code></pre></div>
+<p><strong>手推</strong>：<code>a++ &gt; 1</code> 先用旧值 <code>1 &gt; 1</code>（假！），随后 <code>a</code> 变为 <code>2</code>；因为 <code>&amp;&amp;</code> 左边为假发生<strong>短路</strong>，<strong><code>++b</code> 根本不执行</strong>，<code>b</code> 保持 <code>2</code>，<code>if</code> 体不进，<code>c</code> 保持 <code>3</code>。 <strong>输出</strong>：<code>2,2,3</code>。</p></blockquote>
+<blockquote class="callout callout-example"><p><strong>【读程 2：C 语言指针与数组偏移】</strong></p>
+<div class="code-box"><div class="code-head"><span class="code-lang">C</span><button class="copy-btn" type="button" onclick="copyCode(this)">复制</button></div><pre><code><span class="tok-kw">int</span> arr[] = {10, 20, 30, 40, 50};
+<span class="tok-kw">int</span> *p = arr + 1;
+<span class="tok-kw">printf</span>(<span <span class="tok-kw">class</span>="tok-str">&quot;%d,%d&quot;</span>, *(p + 2), p[-1]);</code></pre></div>
+<p><strong>手推</strong>：<code>p</code> 指向 <code>arr[1]</code>（值 20）；<code>*(p + 2)</code> = <code>arr[3]</code> = <code>40</code>；<code>p[-1]</code> 等价于 <code>*(p - 1)</code> = <code>arr[0]</code> = <code>10</code>。 <strong>输出</strong>：<code>40,10</code>。</p></blockquote>
+<blockquote class="callout callout-example"><p><strong>【读程 3：递归追踪（必会画调用栈）】</strong></p>
+<div class="code-box"><div class="code-head"><span class="code-lang">C</span><button class="copy-btn" type="button" onclick="copyCode(this)">复制</button></div><pre><code><span class="tok-kw">int</span> f(<span class="tok-kw">int</span> n) {
+    <span class="tok-kw">if</span> (n &lt;= 1) <span class="tok-kw">return</span> 1;
+    <span class="tok-kw">return</span> f(n - 1) + f(n - 2);
+}
+<span class="tok-com">// 问：调用 f(4) 返回什么？函数 f 共被调用了几次？</span></code></pre></div>
+<p><strong>手推</strong>：</p>
+<ul>
+<li><code>f(4) = f(3) + f(2)</code></li>
+<li><code>f(3) = f(2) + f(1) = (f(1)+f(0)) + 1 = 2 + 1 = 3</code></li>
+<li><code>f(2) = f(1) + f(0) = 1 + 1 = 2</code></li>
+<li>返回值 = <code>3 + 2 = 5</code>；总调用次数 = <code>1[f4] + 1[f3] + 2[f2] + 3[f1] + 2[f0] = 9</code> 次！</li>
+</ul></blockquote>
+<blockquote class="callout callout-example"><p><strong>【读程 4：C++/Java 多态动态绑定】</strong></p>
+<div class="code-box"><div class="code-head"><span class="code-lang">CPP</span><button class="copy-btn" type="button" onclick="copyCode(this)">复制</button></div><pre><code><span class="tok-kw">class</span> Base {
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">virtual</span> <span class="tok-kw">void</span> show() { <span class="tok-kw">cout</span> &lt;&lt; <span <span class="tok-kw">class</span>="tok-str">&quot;Base &quot;</span>; }
+    <span class="tok-kw">void</span> print() { <span class="tok-kw">cout</span> &lt;&lt; <span <span class="tok-kw">class</span>="tok-str">&quot;BPrint &quot;</span>; }
+};
+<span class="tok-kw">class</span> Derived : <span class="tok-kw">public</span> Base {
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">void</span> show() <span class="tok-kw">override</span> { <span class="tok-kw">cout</span> &lt;&lt; <span <span class="tok-kw">class</span>="tok-str">&quot;Derived &quot;</span>; }
+    <span class="tok-kw">void</span> print() { <span class="tok-kw">cout</span> &lt;&lt; <span <span class="tok-kw">class</span>="tok-str">&quot;DPrint &quot;</span>; }
+};
+Base *p = <span class="tok-kw">new</span> Derived();
+p-&gt;show();
+p-&gt;print();</code></pre></div>
+<p><strong>手推</strong>：<code>show()</code> 是 <code>virtual</code> 虚函数，走<strong>动态绑定</strong>看实际指向的对象类型 <code>Derived</code> → 输出 <code>Derived </code>；<code>print()</code> <strong>不是虚函数</strong>，走<strong>静态绑定</strong>看指针声明类型 <code>Base*</code> → 输出 <code>BPrint </code>。 <strong>输出</strong>：<code>Derived BPrint</code>。</p></blockquote>
+<hr>
+<div class="part-banner" id="part-2"><h1>第二篇：金融科技、央行基础设施与政策合规（占专业课约 30%~35%，核心拉分项）</h1></div>
+<hr>
+<h2 id="ch-8" class="chapter-h2"><span class="h2-text">第 8 章 央行支付清算体系、数字人民币与外汇交易中心核心业务（<span class="star star-3" title="核心必背">★★★</span> 央行专属必背）</span><button type="button" class="master-btn" data-chapter="ch-8" onclick="toggleMaster('ch-8')">未掌握</button></h2>
+<h3 id="sec-69">8.1 中国支付清算体系全景与 CIPS</h3>
+<ol>
+<li><strong>中国现代化支付系统（CNAPS，央行清算总中心运行）</strong>：<ul>
+<li><strong>大额实时支付系统（HVPS）</strong>：采用 <strong>RTGS（实时全额清算）</strong> 模式——<strong>逐笔发送、实时全额清算</strong>（资金即时到账、不可撤销），主要处理同城/异地大额资金汇划、银行间市场资金结算及央行货币政策操作；无金额上限。</li>
+<li><strong>小额批量支付系统（BEPS）</strong>：采用 <strong>DNS（定时净额清算）</strong> 模式——<strong>批量发送、定时轧差、净额清算</strong>（降低银行流动性占用），7×24 小时运行，处理跨行小额贷记/借记业务（如代发工资、水电费代扣）。</li>
+<li><strong>网上支付跨行清算系统（IBPS，“超级网银”）</strong>：支持网银/手机银行跨行实时小额转账、账户余额查询等，7×24 小时实时轧差、定时清算。</li>
+</ul></li>
+<li><strong>人民币跨境支付系统（CIPS，跨境银行间支付清算有限责任公司运营，总部上海）</strong>：<ul>
+<li><strong>定位</strong>：我国重要的金融市场基础设施，被誉为<strong>人民币国际化的“高速公路”</strong>，专门为境内外金融机构人民币跨境和离岸业务提供资金清算结算服务。</li>
+<li><strong>核心特征</strong>：采用国际通用的 <strong>ISO 20022</strong> 报文标准（兼顾中文与国际兼容）；分<strong>直接参与者</strong>（在 CIPS 开立账户）和<strong>间接参与者</strong>（通过直参代理）；采用<strong>实时全额结算（RTGS）与定时净额结算（DNS）混合机制</strong>，支持流动性节约机制（LSM）；实现全球主要时区全覆盖（5×24+4 小时连续运行）。</li>
+<li><strong>CIPS vs SWIFT 区别（常考！）</strong>：<strong>SWIFT 本身只是跨境金融报文传输网络（只传信息流，不碰资金流）</strong>；而 <strong>CIPS 既能独立传输报文（CIPS 专线），又完成实际的人民币资金清算与最终结算</strong>，显著增强我国金融基础设施自主可控能力。</li>
+</ul></li>
+<li><strong>网联（NUCC）与银联（UnionPay）</strong>：<ul>
+<li><strong>“断直连”机制</strong>：央行规定非银行支付机构（支付宝、微信支付等）不得直接连接商业银行，网络支付业务必须统一通过<strong>网联清算平台（NUCC）</strong>（或银联）转接清算，客户备付金 <strong>100% 集中交存至央行</strong>，防范资金挪用与反洗钱风险。</li>
+<li><strong>银联</strong>：核心负责银行卡跨行交易转接清算；<strong>网联</strong>：核心负责第三方支付机构发起的线上条码/快捷网络支付转接清算。</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-70">8.2 数字人民币（e-CNY）与账户体系（<span class="star star-3" title="核心必背">★★★</span> 高频必背）</h3>
+<ol>
+<li><strong>核心定位</strong>：中国人民银行发行的<strong>法定数字货币</strong>，定位于 <strong>M0（流通中现金）</strong> 的数字化形态，与实物人民币 1:1 兑换、<strong>不计付利息</strong>、具有法偿性。</li>
+<li><strong>核心架构与技术特征（六个关键词全背）</strong>：<ul>
+<li><strong>双层运营体系</strong>：<strong>央行 → 指定运营机构（商业银行等）→ 社会公众</strong>（一币、两库、三中心：认证中心、登记中心、大数据分析中心）。央行不直接面向公众开钱包，避免引发“金融脱媒”冲击商业银行存款。</li>
+<li><strong>中心化管理与分布式架构结合</strong>：不预设单一技术路线，<strong>并非完全去中心化的公链区块链</strong>，而是结合中心化登记账本（满足高并发零售 TPS 需求）与分布式/区块链技术（用于跨机构对账、确权与智能合约）。</li>
+<li><strong>账户松耦合</strong>：<strong>不强制绑定传统银行账户</strong>，只需手机号或硬件介质即可开通数字人民币钱包，支持“支付即结算”。</li>
+<li><strong>可控匿名（小额匿名、大额依法可溯）</strong>：对商户和第三方隐藏用户隐私，但央行及有权机关可依法追踪洗钱、恐怖融资、电信诈骗等大额异常交易。</li>
+<li><strong>双离线支付</strong>：基于 NFC 等近场通信技术，收付双方均无网络信号时仍可完成支付。</li>
+<li><strong>可编程性（智能合约）</strong>：支持条件触发支付（如预付卡资金监管防跑路、定向财政补贴/消费券防挪用、供应链定向融资）。</li>
+</ul></li>
+<li><strong>数字人民币钱包分类分级体系（四类钱包）</strong>：<ul>
+<li><strong>一类钱包</strong>（最高权限）：需到柜面面签实名验证，绑定银行卡，<strong>无余额及交易限额</strong>；</li>
+<li><strong>二类钱包</strong>：远程线上实名 + 绑定银行卡，余额上限 50 万元，单笔上限 5 万元；</li>
+<li><strong>三类钱包</strong>：远程线上实名（不绑卡），余额上限 2 万元，单笔上限 5000 元；</li>
+<li><strong>四类钱包（匿名钱包）</strong>：<strong>仅需手机号即可开通</strong>，余额上限 <strong>1 万元</strong>，单笔上限 <strong>2000 元</strong>（体现“小额匿名”）。</li>
+</ul></li>
+<li><strong>跨境探索 — 多边央行数字货币桥（mBridge）</strong>：由国际清算银行（BIS）创新中心与<strong>中国人民银行数研所</strong>、香港金管局、泰国央行、阿联酋央行等共同发起，基于分布式账本实现点对点、低成本、实时跨境本币支付结算。</li>
+<li><strong>传统个人银行结算账户分类（顺带记牢）</strong>：<ul>
+<li><strong>Ⅰ 类户</strong>（全功能大钱柜，面签，无限额）；</li>
+<li><strong>Ⅱ 类户</strong>（理财/消费钱包，非绑定账户转入转出日累计 1 万、年累计 20 万）；</li>
+<li><strong>Ⅲ 类户</strong>（小额零钱包，余额上限 2000 元，日累计 2000 元、年累计 5 万元）。</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-71">8.3 中国外汇交易中心（CFETS）专属业务与技术画像（笔试案例 &amp; 面试必杀！）</h3>
+<ul>
+<li><strong>机构定位</strong>：全称<strong>中国外汇交易中心暨全国银行间同业拆借中心</strong>（简称 CFETS），总部位于<strong>上海</strong>，是<strong>中国人民银行直属事业单位</strong>（公益二类），承担全国<strong>银行间外汇市场、货币市场（同业拆借/质押式回购）、债券市场</strong>交易系统及交易后处理系统的建设与运行。</li>
+<li><strong>三大权威基准发布</strong>：<ol>
+<li><strong>人民币汇率中间价</strong>（每日早 9:15 公布）与 <strong>CFETS 人民币汇率指数</strong>；</li>
+<li><strong>Shibor</strong>（上海银行间同业拆放利率）；</li>
+<li><strong>LPR</strong>（贷款市场报价利率，每月 20 日公布）。</li>
+</ol></li>
+<li><strong>重点开放与互联互通基础设施</strong>：<strong>债券通</strong>（北向通/南向通）、<strong>互换通</strong>（利率互换互联互通）、<strong>上海自贸区离岸人民币外汇交易试点</strong>（央行 2026 年在沪推动的金融开放重点举措）。</li>
+<li><strong>核心 IT 系统与技术特色（务必和 003 岗职责对应！）</strong>：<ol>
+<li><strong>自主可控的新一代本外币交易平台（C-Trade / 新一代交易系统）</strong>：已实现<strong>系统架构自主设计、核心技术自主可控（信创全栈）</strong>；具有<strong>极低时延（微秒/毫秒级）、高并发撮合与询价（RFQ/ESP/匿名点击）、大流量实时行情分发、资金/成交零差错</strong>的严苛金融级指标。</li>
+<li><strong>iDeal 官方即时通讯平台</strong>：面向银行间交易员的实名认证、<strong>合规留痕</strong>、交易辅助与系统集成通讯平台。</li>
+<li><strong>金融交易通信协议 — FIX 协议（Financial Information eXchange）</strong>：全球机构间外汇、债券、证券电子交易的事实标准协议（键值对 <code>Tag=Value</code> 报文格式，CFETS 广泛用于机构 API 交易直连、报价与成交回报，底层依托专线 + 国密加密链路）。</li>
+<li><strong>上海 003 岗三大职责映射</strong>：<strong>系统建设</strong>（高可用低时延交易与交易后系统、分布式与信创演进）+ <strong>信息安全</strong>（等保四级/三级、国密全链路改造、零信任、防攻击）+ <strong>数据治理</strong>（交易报告库 TR 职能、全市场交易数据监测统计、数据分级分类与安全共享）。</li>
+</ol></li>
+</ul>
+<hr>
+<h2 id="ch-9" class="chapter-h2"><span class="h2-text">第 9 章 金融分布式架构、高可用容灾与云原生（<span class="star star-3" title="核心必背">★★★</span> 客主观双高频！）</span><button type="button" class="master-btn" data-chapter="ch-9" onclick="toggleMaster('ch-9')">未掌握</button></h2>
+<h3 id="sec-72">9.1 分布式系统核心理论</h3>
+<ol>
+<li><strong>CAP 定理</strong>：分布式系统最多只能同时满足以下三项中的两项：<ul>
+<li><strong>C（Consistency 强一致性）</strong>：所有节点同一时刻看到完全相同的数据；</li>
+<li><strong>A（Availability 可用性）</strong>：每个非故障节点在合理时间内必须返回非错误响应；</li>
+<li><strong>P（Partition Tolerance 分区容错性）</strong>：网络出现断连/丢包分区时系统仍能继续运行。</li>
+<li><strong>核心结论</strong>：分布式系统中网络分区（P）必然客观存在，因此实际架构设计是在 <strong>CP</strong> 和 <strong>AP</strong> 之间取舍：<ul>
+<li><strong>CP 架构（强一致优先）</strong>：如金融账务核心、分布式协调组件 <strong>ZooKeeper / etcd</strong>（Raft/Zab 协议），发生分区时宁可拒绝写入也不能出现“双花”或账目错乱；</li>
+<li><strong>AP 架构（高可用优先）</strong>：如金融资讯、外围行情缓存、服务注册中心 <strong>Eureka / Nacos(AP模式)</strong>，允许短暂数据延迟，网络恢复后再同步。</li>
+</ul></li>
+</ul></li>
+<li><strong>BASE 理论</strong>（对 CAP 中 AP 的延伸）：<strong>基本可用（Basically Available）</strong>、<strong>软状态（Soft State）</strong>、<strong>最终一致性（Eventually Consistent）</strong>。</li>
+<li><strong>共识算法 — Raft（极高频概念）</strong>：<ul>
+<li>节点三种角色：<strong>Leader（领导者，处理所有写请求并复制日志）</strong>、<strong>Follower（跟随者）</strong>、<strong>Candidate（候选者）</strong>。</li>
+<li>两大核心过程：<strong>领导人选举</strong>（超时发起投票，获得超过半数 <code>N/2 + 1</code> 选票当选，因此集群节点数通常为<strong>奇数</strong> 3/5/7，防平票与脑裂） + <strong>日志复制</strong>（Leader 收到写请求先写本地日志并广播给 Follower，收到<strong>多数派确认</strong>后才提交 Commit 并返回客户端）。</li>
+</ul></li>
+<li><strong>分布式唯一 ID（雪花算法 Snowflake）</strong>：64 位整数 = <code>1位符号(0) + 41位时间戳(毫秒) + 10位机器ID + 12位同毫秒序列号</code>（单机每毫秒可生 4096 个趋势递增 ID，利于 MySQL B+ 树顺序写入；需注意<strong>时钟回拨</strong>问题）。</li>
+</ol>
+<hr>
+<h3 id="sec-73">9.2 分布式事务与金融防错三件套（<span class="star star-3" title="核心必背">★★★</span> 必背！）</h3>
+<h4 id="sec-74">1. 四种主流分布式事务方案对比</h4>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">方案</th>
+<th style="text-align:center">一致性类型</th>
+<th style="text-align:left">核心机制</th>
+<th style="text-align:left">优缺点与金融适用场景</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>2PC（两阶段提交 / XA）</strong></td>
+<td style="text-align:center">强一致</td>
+<td style="text-align:left">协调者先发 <code>Prepare</code>（各库锁定资源写日志但不提交）→ 全成功再发 <code>Commit</code>，任一失败全 <code>Rollback</code></td>
+<td style="text-align:left">实现简单，但<strong>同步阻塞久、锁持有时间长、协调者单点故障风险</strong>；不适合高并发互联网交易</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>TCC（Try-Confirm-Cancel）</strong></td>
+<td style="text-align:center">最终一致（业务强保障）</td>
+<td style="text-align:left"><strong>Try</strong>：资源检查与<strong>资金冻结预留</strong>；<strong>Confirm</strong>：真正扣款生效；<strong>Cancel</strong>：释放冻结资金回滚</td>
+<td style="text-align:left"><strong>金融核心转账/支付最常用！</strong> 无数据库长锁、吞吐高；缺点是<strong>业务代码侵入强</strong>，必须处理<strong>空回滚、幂等、防悬挂</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Saga 长事务</strong></td>
+<td style="text-align:center">最终一致</td>
+<td style="text-align:left">拆分为多个本地子事务 <span class="math">T<sub>1</sub>, T<sub>2</sub>, …, T<sub>n</sub></span>，若 <span class="math">T<sub>i</sub></span> 失败，按逆序执行补偿操作 <span class="math">C<sub>i-1</sub>, …, C<sub>1</sub></span></td>
+<td style="text-align:left">适合跨机构/长流程业务（如跨境汇款、贷款审批）；无隔离性（需业务层防脏读）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>本地消息表 / RocketMQ 事务消息</strong></td>
+<td style="text-align:center">最终一致</td>
+<td style="text-align:left">业务 DB 更新与写消息表在<strong>同一本地事务</strong>内提交，后台异步投递 MQ，下游<strong>幂等消费</strong></td>
+<td style="text-align:left">性能极高、解耦强，适合<strong>异步通知、积分、记账入库</strong>等非实时强一致链路</td>
+</tr>
+</tbody></table></div>
+<h4 id="sec-75">2. 金融支付/交易一致性防错“三件套”（图 2 重点！）</h4>
+<p>面对经典难题：<strong>“扣款成功，但回调通知丢失/超时怎么办？”</strong></p>
+<ol>
+<li><strong>第一道防线 — 幂等性（防重复扣款/重复成交）</strong>：<ul>
+<li>上游生成<strong>全局唯一请求流水号（Request ID / Order ID）</strong>；</li>
+<li>下游落库建<strong>唯一索引（Unique Key）</strong>或 Redis 分布式锁 + <strong>有限状态机（FSM）严格校验</strong>（例如仅允许 <code>待支付 → 支付中 → 成功/失败</code> 单向流转，已终态拒绝二次执行）。</li>
+</ul></li>
+<li><strong>第二道防线 — 异步阶梯重试 + 主动查单（消除中间未知态）</strong>：<ul>
+<li>渠道侧通过 MQ 按阶梯间隔（15s / 1m / 5m / 30m）重推通知；</li>
+<li>业务侧对超过阈值仍处于<code>处理中</code>的订单，由定时调度任务<strong>主动调用渠道“交易查询接口”</strong>拉取最终真实状态并推进业务。</li>
+</ul></li>
+<li><strong>第三道防线 — 日终/准实时对账 + 差错补偿（资金绝对闭环）</strong>：<ul>
+<li>每日切日后（或准实时 T+0）拉取双方<strong>流水明细对账文件</strong>，逐笔比对金额与状态；</li>
+<li>识别“<strong>长款</strong>（对方扣了款、我方没入账）”和“<strong>短款</strong>（我方入账了、对方没扣款）”等单边账，挂入<strong>差错处理平台</strong>，自动或经双人复核触发<strong>补单、原路退款或会计冲正</strong>，确保总分账绝对平账。</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-76">9.3 金融级高可用与容灾架构（<span class="star star-3" title="核心必背">★★★</span> 必背！）</h3>
+<ol>
+<li><strong>两个核心硬指标（必须记清含义！）</strong>：<ul>
+<li><strong>RPO（Recovery Point Objective，恢复点目标）</strong>：灾难发生时<strong>最多允许丢失多少时间的数据</strong>（衡量<strong>数据完整性</strong>；金融核心账务/交易系统要求 <strong>RPO = 0</strong>，即零数据丢失，需同步强一致复制）。</li>
+<li><strong>RTO（Recovery Time Objective，恢复时间目标）</strong>：灾难发生后<strong>多久能恢复业务对外服务</strong>（衡量<strong>业务连续性</strong>；金融核心通常要求秒级至分钟级）。</li>
+</ul></li>
+<li><strong>主流容灾部署架构演进</strong>：<ul>
+<li><strong>同城主备</strong>：主中心对外服务、同城备中心同步数据热备，故障时切换（存在备机资源闲置，但架构简单）。</li>
+<li><strong>同城双活（Active-Active）</strong>：同城两机房相距 30~80 公里（光纤延迟 &lt; 2ms，满足同步复制），<strong>同时对外承载流量</strong>；单机房断电/断网时，流量秒级切至另一机房，<strong>RPO = 0、RTO 秒级</strong>。</li>
+<li><strong>两地三中心（金融业主流标配！）</strong>：<ul>
+<li><strong>同城双中心</strong>（生产中心 + 同城灾备/双活中心）：采用<strong>同步复制</strong>，保证 <strong>RPO = 0</strong>，应对机房级故障；</li>
+<li><strong>异地灾备中心</strong>（相距 &gt; 300~1000 公里，如上海—北京/深圳/无锡）：受光速延迟限制采用<strong>异步复制</strong>（RPO 秒~分钟级），应对地震/特大灾害等城市级灾难。</li>
+</ul></li>
+<li><strong>三地五中心 &amp; 单元化多活（LDC）</strong>：按机构/用户维度做数据与流量<strong>水平分片（Sharding）</strong>形成多个独立自治单元（Cell），每个单元闭环完成读写，单单元故障爆炸半径最小，可实现真正异地多活。</li>
+</ul></li>
+<li><strong>高可用关键运维机制</strong>：<ul>
+<li><strong>防脑裂（Split-Brain）</strong>：网络抖动导致两个中心都误以为对方宕机而同时升主双写，造成数据灾难！解决：引入<strong>第三方独立仲裁节点（Witness/Quorum）</strong>遵循多数派原则，或采用严格 Fencing 隔离机制（如 STONITH 断电/切断存储写权限）。</li>
+<li><strong>容灾演练与混沌工程</strong>：定期（如每季度/半年）开展<strong>真实业务流量切换演练</strong>与<strong>混沌工程（Chaos Engineering）</strong>故障注入（模拟断网、Kill 节点、磁盘满、延迟注入），验证监控告警、自动化切换脚本与<strong>故障恢复后回切</strong>能力。</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-77">9.4 云原生、微服务与金融信创（<span class="star star-2" title="高频拉分">★★</span> 高频）</h3>
+<ol>
+<li><strong>容器（Docker）vs 传统虚拟机（VM）</strong>：<ul>
+<li><strong>VM</strong>：通过 Hypervisor 虚拟出完整硬件并运行独立 Guest OS，隔离性最强，但启动慢（分钟级）、内存/磁盘开销大；</li>
+<li><strong>Docker 容器</strong>：直接<strong>共享宿主机 Linux 内核</strong>，利用 Linux 内核的 <strong><code>Namespace</code>（实现进程/网络/文件系统等资源隔离）</strong> 和 <strong><code>Cgroups</code>（实现 CPU/内存等资源配额限制）</strong>；启动极快（毫秒/秒级）、镜像轻量、环境一致（“一次构建，处处运行”）。</li>
+</ul></li>
+<li><strong>Kubernetes（K8s）核心概念速记</strong>：<ul>
+<li><strong>Master（控制平面）</strong>：<code>API Server</code>（统一入口）、<strong><code>etcd</code>（分布式 KV 存储，保存集群所有状态，基于 Raft）</strong>、<code>Scheduler</code>（调度 Pod 到节点）、<code>Controller Manager</code>（维持期望状态）。</li>
+<li><strong>Node（工作节点）</strong>：<code>kubelet</code>（管理本机容器）、<code>kube-proxy</code>（维护网络转发规则）。</li>
+<li><strong>核心对象</strong>：<strong><code>Pod</code></strong>（K8s 最小调度单位，可含 1 个或多个共享网络的容器）、<strong><code>Deployment</code></strong>（管理无状态副本数与滚动升级/回滚）、<strong><code>StatefulSet</code></strong>（管理有状态服务，固定网络标识与持久化存储）、<strong><code>Service</code></strong>（四层负载均衡与稳定服务发现）、<strong><code>Ingress</code></strong>（七层 HTTP/HTTPS 路由入口）、<strong><code>HPA</code></strong>（根据 CPU/QPS 自动水平弹性扩缩容）。</li>
+</ul></li>
+<li><strong>微服务治理三大保护伞（防雪崩）</strong>：<ul>
+<li><strong>限流（Rate Limiting）</strong>：防止突发流量打垮服务；常用算法：计数器、滑动窗口、<strong>漏桶算法（恒定速率平滑流出，整形流量）</strong>、<strong>令牌桶算法（恒定速率放令牌，允许一定突发流量）</strong>。</li>
+<li><strong>熔断（Circuit Breaker）</strong>：当下游错误率/超时率超阈值，熔断器打开（<code>Open</code>），<strong>快速失败</strong>不再发起无效调用，隔一段时间进入半开（<code>Half-Open</code>）放少量探针探测，恢复正常再闭合（<code>Closed</code>）。</li>
+<li><strong>降级（Degradation）</strong>：高峰或故障时主动关闭非核心功能（如历史报表、智能推荐、非关键日志），<strong>优先保障核心交易/清算主链路可用</strong>。</li>
+</ul></li>
+<li><strong>金融信创（信息技术应用创新 / 自主可控）</strong>：<ul>
+<li>全栈国产替代体系：芯片（鲲鹏 ARM / 海光 x86 / 飞腾 / 龙芯）→ 服务器 → 操作系统（麒麟 Kylin / 统信 UOS / openEuler）→ 数据库（OceanBase / GaussDB / TiDB / TDSQL / 达梦）→ 中间件（东方通 / 宝兰德 / RocketMQ）→ 国密密码硬件（SM2/3/4）。</li>
+</ul></li>
+</ol>
+<hr>
+<h2 id="ch-10" class="chapter-h2"><span class="h2-text">第 10 章 数据治理、数据安全合规与央行最新政策（<span class="star star-3" title="核心必背">★★★</span> 2027 考纲 &amp; 外汇中心 003 岗绝对重头戏！）</span><button type="button" class="master-btn" data-chapter="ch-10" onclick="toggleMaster('ch-10')">未掌握</button></h2>
+<h3 id="sec-78">10.1 国家网络与数据安全上位“三法”（必背要点）</h3>
+<ol>
+<li><strong>《中华人民共和国网络安全法》（2017年施行）</strong>：确立<strong>网络安全等级保护制度</strong>、<strong>关键信息基础设施（CII）重点保护</strong>（金融是典型 CII，重要数据与个人信息须在境内存储）、网络运营者实名制与日志留存不少于 <strong>6 个月</strong>。</li>
+<li><strong>《中华人民共和国数据安全法》（2021年9月1日施行）</strong>：确立<strong>数据分类分级保护制度</strong>（国家核心数据 &gt; 重要数据 &gt; 一般数据）、数据安全风险评估与监测预警、数据安全审查制度、促进数据开发利用与安全并重。</li>
+<li><strong>《中华人民共和国个人信息保护法》（2021年11月1日施行）</strong>：<ul>
+<li>核心原则：<strong>合法、正当、必要、诚信</strong>；<strong>目的明确、最小必要</strong>；公开透明；</li>
+<li><strong>敏感个人信息</strong>（生物识别、宗教信仰、医疗健康、<strong>金融账户</strong>、行踪轨迹、不满 14 周岁未成年人信息）：必须具有特定目的和充分必要性，并取得个人<strong>单独同意</strong>；</li>
+<li><strong>个人信息跨境提供合法路径</strong>：安全评估（国家网信办）、个人信息保护认证、或订立标准合同（SCC）。</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-79">10.2 央行令〔2025〕第 3 号《中国人民银行业务领域数据安全管理办法》（<span class="star star-3" title="核心必背">★★★</span> 2025–2026 最核心必考规章！）</h3>
+<blockquote class="callout"><p><strong>发布与施行</strong>：2025 年 5 月 1 日公布（中国人民银行令〔2025〕第 3 号），<strong>自 2025 年 6 月 30 日起施行</strong>，共七章。这是中国人民银行针对金融数据安全出台的最权威部门规章，<strong>无论客观题还是主观题，只要考数据安全，写出它的名称和核心机制必拿高分！</strong></p></blockquote>
+<ol>
+<li><strong>适用范围与核心治理原则</strong>：<ul>
+<li>覆盖<strong>货币信贷、宏观审慎、跨境人民币、银行间市场（含外汇/债券/货币市场）、金融业综合统计、支付清算、人民币发行流通、经理国库、征信、反洗钱</strong>等中国人民银行业务领域数据处理活动；</li>
+<li>治理原则：<strong>“谁管业务，谁管业务数据，谁管数据安全”</strong>；坚持安全与发展并重，鼓励依法合规促进业务数据开发利用。</li>
+</ul></li>
+<li><strong>数据分类分级保护制度（极高频！）</strong>：<ul>
+<li><strong>重要程度三层</strong>：<strong>一般数据 → 重要数据 → 核心数据</strong>（央行负责制定行业重要数据识别标准与目录，数据处理者定期梳理并向央行报送重要数据目录，每年开展风险评估）。</li>
+<li><strong>敏感性层级逐项标识</strong>：<ul>
+<li><strong>结构化数据项</strong>应当逐一标识敏感性层级；</li>
+<li><strong>非结构化数据项</strong>（文档、图片、录音等）应当优先按照可拆分的各结构化数据项的<strong>最高敏感性层级</strong>（就高原则）进行标识。</li>
+</ul></li>
+<li><strong>衔接金融行业标准《金融数据安全 数据安全分级指南》（JR/T 0197-2020）五级体系（必须熟记！）</strong>：<ul>
+<li><strong>1 级</strong>：公开信息，受损影响极微（如公开行情公告、产品宣传）；</li>
+<li><strong>2 级</strong>：内部低敏感数据，受损影响轻微（如一般内部管理文档、脱敏后统计指标）；</li>
+<li><strong>3 级</strong>：重要业务/一般个人信息，受损造成中等影响（如客户姓名/手机号、一般交易记录、机构内部运营数据）；</li>
+<li><strong>4 级</strong>：高敏感数据，受损造成严重影响（如<strong>身份证号、银行卡号、交易密码哈希、核心账务/清算交易明细、未公开关键业务指标</strong>）；</li>
+<li><strong>5 级</strong>：最高敏感/核心数据，受损危害国家金融安全或社会公共利益（如<strong>系统根密钥/主密钥、核心鉴权凭据、关系国家金融稳定的宏观机密数据</strong>）。</li>
+</ul></li>
+</ul></li>
+<li><strong>全生命周期安全管理与高危红线（主观题必背得分点！）</strong>：<ul>
+<li><strong>采集</strong>：合法合规、最小必要、明示同意；</li>
+<li><strong>存储与传输</strong>：按级别采用<strong>国密算法（SM4/SM2/SM3）加密存储与加密传输</strong>，核心密钥独立安全托管（HSM/KMS）；</li>
+<li><strong>使用与加工（开发测试红线！）</strong>：<strong>研发、测试环境原则上严禁直接使用真实敏感生产数据！</strong> 如确需使用，必须经过严格审批与<strong>不可逆脱敏/仿真数据合成</strong>；</li>
+<li><strong>数据共享与对外提供</strong>：严格遵循“<strong>最小够用</strong>”原则，核验接收方安全保障能力，签订数据安全协议明确权责，优先采用<strong>API 控权输出、隐私计算（数据可用不可见）</strong>并加注<strong>数据水印</strong>实现泄露溯源；</li>
+<li><strong>外包与委外处理边界</strong>：数据安全<strong>主体责任严禁外包转移</strong>（数据处理者负总责）；对外包人员实施<strong>账号实名、堡垒机录屏、最小权限、代码与数据导出严格审批、离场即时回收权限、严禁私自留存副本</strong>；</li>
+<li><strong>销毁</strong>：建立数据留存期限与安全销毁机制（覆写/消磁/物理销毁），留存销毁审批记录。</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-80">10.3 数据治理工程体系与隐私计算（<span class="star star-2" title="高频拉分">★★</span> 高频）</h3>
+<ol>
+<li><strong>数据治理核心组件</strong>：<ul>
+<li><strong>数据标准</strong>：统一业务术语、代码标准、数据格式（消除“口径不一”，如同一笔外汇交易在不同系统里的币种/金额精度统一）；</li>
+<li><strong>元数据管理</strong>：描述“数据的数据”（技术元数据：表结构/字段类型；业务元数据：字段业务含义；操作元数据：调度耗时）；</li>
+<li><strong>主数据管理（MDM）</strong>：维护全机构跨系统共享的唯一权威“黄金记录”（如统一金融机构代码、统一客户主档）；</li>
+<li><strong>数据血缘（Lineage）</strong>：追踪数据从源表 → ETL/加工逻辑 → 目标表/报表的完整流向，便于<strong>影响分析与问题溯源</strong>；</li>
+<li><strong>数据质量六大评估维度（必背！）</strong>：<strong>完整性</strong>（无缺失）、<strong>准确性</strong>（符合真实业务）、<strong>一致性</strong>（跨系统口径一致）、<strong>及时性</strong>（按时产出）、<strong>唯一性</strong>（无重复主键）、<strong>规范性/有效性</strong>（符合格式与值域规则）。</li>
+</ul></li>
+<li><strong>数据架构演进</strong>：<ul>
+<li><strong>数据仓库（DW）</strong>：面向主题、集成的、稳定的、随时间变化的，擅长结构化 <strong>OLAP</strong> 离线分析（Schema-on-Write）；</li>
+<li><strong>数据湖（Data Lake）</strong>：低成本存储海量结构化/半结构化/非结构化原始数据（Schema-on-Read）；</li>
+<li><strong>湖仓一体（Lakehouse）</strong>：融合数据湖的低成本多模态存储与数据仓库的 ACID 事务管理、高性能分析能力（如 Iceberg / Hudi / Delta Lake）。</li>
+</ul></li>
+<li><strong>隐私计算四大核心技术（实现“数据可用不可见”，金融跨机构共享高频考点！）</strong>：<ul>
+<li><strong>联邦学习（Federated Learning）</strong>：<strong>数据不动模型动</strong>——各机构本地用自有数据训练，只交换加密梯度/模型参数，不泄露原始明细（分横向联邦、纵向联邦）；</li>
+<li><strong>多方安全计算（MPC）</strong>：基于秘密分享/混淆电路等密码学协议，多方在互不暴露明文输入的前提下协同计算函数结果；</li>
+<li><strong>可信执行环境（TEE）</strong>：基于 CPU 硬件隔离安全区（如 Intel SGX、鲲鹏 TrustZone），数据在硬件加密飞地内解密计算，外部 OS 无法窥探；</li>
+<li><strong>差分隐私（Differential Privacy）</strong>：在统计查询结果中加入可控数学随机噪声，确保攻击者无法反推出单条个体记录。</li>
+</ul></li>
+</ol>
+<hr>
+<h2 id="ch-11" class="chapter-h2"><span class="h2-text">第 11 章 金融大模型（AI）、监管科技与风控建模（<span class="star star-3" title="核心必背">★★★</span> 图1/图2 标红热点！）</span><button type="button" class="master-btn" data-chapter="ch-11" onclick="toggleMaster('ch-11')">未掌握</button></h2>
+<h3 id="sec-81">11.1 大语言模型（LLM）核心技术速通</h3>
+<ol>
+<li><strong>核心架构与训练三阶段</strong>：<ul>
+<li><strong>Transformer 架构</strong>：核心是 <strong>Self-Attention（自注意力机制）</strong> 与多头注意力，彻底摆脱 RNN 的顺序依赖，实现高度并行训练与长距离上下文捕捉；现代主流生成式大模型（GPT、DeepSeek、Qwen 等）多采用 <strong>Decoder-only</strong> 架构（及 <strong>MoE 混合专家稀疏架构</strong> 降低推理算力成本）。</li>
+<li><strong>训练流程</strong>：<ol>
+<li><strong>预训练（Pre-training）</strong>：海量无标注语料上做“预测下一个 Token”自监督学习，习得通用语言与世界知识（基座模型）；</li>
+<li><strong>监督微调（SFT）</strong>：用高质量金融领域问答/指令对微调；常用参数高效微调技术 <strong>LoRA（低秩自适应）</strong>，冻结原参数只训练极小低秩矩阵，大幅降低显存成本；</li>
+<li><strong>人类反馈强化学习（RLHF / DPO）</strong>：让模型输出与人类价值观、金融合规安全准则对齐。</li>
+</ol></li>
+</ul></li>
+<li><strong>RAG（检索增强生成，Retrieval-Augmented Generation — 金融落地最核心架构！）</strong>：<ul>
+<li><strong>原理与流程</strong>：将央行法规、交易规则、内部制度切片 → 通过 <strong>Embedding 向量模型</strong> 转为向量存入<strong>向量数据库</strong> → 用户提问时先检索最相关的权威知识片段（可结合关键词 BM25 + 向量混合检索 + Rerank 重排）→ 将检索到的原文拼入 <strong>Prompt 上下文</strong> 交给大模型生成回答并<strong>附带引用出处</strong>。</li>
+<li><strong>为什么金融领域首选 RAG 而不是频繁重新训练模型？</strong><ol>
+<li><strong>大幅缓解大模型“幻觉”</strong>，做到有据可查、可溯源；</li>
+<li><strong>知识实时更新成本极低</strong>（新发政策只需更新向量库，无需重新微调）；</li>
+<li><strong>天然支持文档级权限隔离（RBAC）</strong>，防止越权访问机密文档。</li>
+</ol></li>
+</ul></li>
+<li><strong>AI Agent（智能体）与工具调用（Function Calling / MCP）</strong>：<ul>
+<li>公式：<code>Agent = 大模型（规划与推理大脑） + 记忆（短期上下文/长期向量库） + 工具调用（查数据库、调风控引擎/计算器 API） + 执行反思闭环</code>；金融领域可利用工具调用把精确数值计算和账务查询交给确定性代码，避免模型算数出错。</li>
+</ul></li>
+<li><strong>推理优化与私有化部署</strong>：<strong>模型量化</strong>（FP16 → INT8/INT4 压缩显存）、<strong>知识蒸馏</strong>（大模型教小模型）、<strong>KV Cache</strong> 加速推理、适配<strong>国产信创 AI 算力</strong>（如昇腾 NPU）实现完全断网本地私有化部署。</li>
+</ol>
+<hr>
+<h3 id="sec-82">11.2 大模型在金融场景的落地与风险治理（<span class="star star-3" title="核心必背">★★★</span> 主观题必考热点！）</h3>
+<ol>
+<li><strong>四大典型金融落地场景</strong>：<ul>
+<li><strong>智能客服与市场服务</strong>：面向银行间成员机构解答交易规则、接口规范、制度政策咨询（RAG 精准溯源）；</li>
+<li><strong>智能研发与运维（AIOps）</strong>：辅助代码生成、自动化单元测试、存量老代码解读、安全漏洞扫描、故障日志根因定位；</li>
+<li><strong>智能风控、合规与反洗钱</strong>：解析非结构化公告/新闻/舆情/合同文本，自动核对监管制度合规条款，生成可疑交易分析报告；</li>
+<li><strong>金融市场投研与宏观分析</strong>：海量财经研报摘要、跨境政策比对、多维度市场监测简报辅助生成。</li>
+</ul></li>
+<li><strong>四大金融级风险与对应管控护栏（必须滚瓜烂熟！）</strong>：<ul>
+<li><strong>风险 1 — 模型幻觉与决策不可靠</strong>（编造不存在的监管条款、算错利率/汇率）：<ul>
+<li><em>管控</em>：严格执行<strong>“辅助而非替代”</strong>原则，严禁大模型直接输出最终定价、交易撮合或信贷审批结论；采用 <strong>RAG 强制溯源 + 确定性规则引擎/计算工具校验 + 人工复核（Human-in-the-Loop）</strong>。</li>
+</ul></li>
+<li><strong>风险 2 — 数据泄露与隐私合规风险</strong>（员工将内部交易数据/客户信息粘贴到公网大模型）：<ul>
+<li><em>管控</em>：严禁敏感业务调用公网 API，实行<strong>本地私有化部署 + 物理/逻辑网络隔离</strong>；输入输出端增加 <strong>DLP 敏感信息识别与自动脱敏网关</strong>；严格实施按岗位分级的知识库访问权限（RBAC）。</li>
+</ul></li>
+<li><strong>风险 3 — 新型 AI 安全攻击</strong>（<strong>提示词注入 Prompt Injection</strong>、数据投毒、模型越狱绕过安全护栏）：<ul>
+<li><em>管控</em>：部署<strong>输入/输出双向安全护栏（Guardrails）</strong>、区分系统指令与用户输入权限边界、对微调数据集严格溯源审核、限制 Agent 工具调用为“只读优先、写操作强审批”。</li>
+</ul></li>
+<li><strong>风险 4 — 黑盒不可解释、审计缺失与依赖单一</strong>：<ul>
+<li><em>管控</em>：全链路留存提示词、检索引用、模型版本与输出结果<strong>审计日志</strong>；建立<strong>应急降级开关</strong>（模型异常时一键回退传统规则系统）；建立模型上线前安全红队测评与全生命周期模型风险管理（MRM）。</li>
+</ul></li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="sec-83">11.3 监管科技（RegTech）、风控建模与央行顶层政策（<span class="star star-2" title="高频拉分">★★</span> 高频）</h3>
+<ol>
+<li><strong>机器学习与风控建模基础概念（客观题常考）</strong>：<ul>
+<li><strong>监督学习 vs 无监督学习</strong>：监督学习有标签（分类：欺诈识别、违约预测；回归：价格/流动性预测）；无监督学习无标签（聚类 K-Means、异常检测 Isolation Forest，常用于发现新型未知洗钱/异常交易团伙）。</li>
+<li><strong>常用风控模型</strong>：<strong>逻辑回归（LR）</strong>（可解释性极强，传统金融评分卡主力）、<strong>决策树 / 随机森林 / XGBoost / LightGBM</strong>（表格型金融风控数据效果最好）、<strong>图神经网络（GNN）与知识图谱</strong>（挖掘团伙欺诈、关联交易与隐蔽反洗钱资金链路）。</li>
+<li><strong>核心评估指标（必记！）</strong>：<ul>
+<li><strong>混淆矩阵</strong>：TP（真正例）、FP（假正例/误报）、FN（假负例/漏报）、TN（真负例）；</li>
+<li><strong>精确率（Precision）</strong> = <span class="math">TP/(TP+FP)</span>（报出来的坏交易里真坏的比例，关注防误杀）；</li>
+<li><strong>召回率（Recall）</strong> = <span class="math">TP/(TP+FN)</span>（所有真坏交易里抓出来的比例，反欺诈/反洗钱极其看重防漏抓）；</li>
+<li><strong>F1 值</strong>：精确率与召回率的调和平均；</li>
+<li><strong>AUC-ROC</strong>（越接近 1 排序区分能力越强）与金融风控专属指标 <strong>KS 值</strong>（衡量好坏样本累积分布最大差异，一般 KS &gt; 0.3 说明模型有较好区分度）。</li>
+</ul></li>
+<li><strong>过拟合（Overfitting）</strong>：训练集表现极好、测试集很差；解决：<strong>增加训练数据、L1/L2 正则化、交叉验证、剪枝（树模型）、Dropout（神经网络）、早停（Early Stopping）</strong>。</li>
+</ul></li>
+<li><strong>监管科技（RegTech）</strong>：利用大数据、AI、知识图谱、API 嵌入式监管、隐私计算等技术提升金融监管穿透性与实时性；典型模式包括<strong>监管沙盒（金融科技创新监管工具）</strong>、<strong>机器可读监管规则</strong>、实时交易异常监测与反洗钱穿透分析。</li>
+<li><strong>央行顶层政策必背关键词（用于拔高论述题立意）</strong>：<ul>
+<li><strong>中央金融工作会议“五篇大文章”</strong>：科技金融、绿色金融、普惠金融、养老金融、<strong>数字金融</strong>。</li>
+<li><strong>《推动数字金融高质量发展行动方案》</strong>（2024 年 11 月中国人民银行等七部门联合印发）：明确提出到 <strong>2027 年底</strong>，基本建成与数字经济发展高度适应的金融体系；强调<strong>“以数据要素和数字技术为关键驱动”</strong>、<strong>“加快金融机构数字化转型”</strong>、<strong>“夯实自主可控安全高效的金融基础设施底座”</strong>、<strong>“强化数字金融风险防控与科技伦理治理”</strong>。</li>
+</ul></li>
+</ol>
+<hr>
+<div class="part-banner" id="part-3"><h1>第三篇：主观题 / 案例论述题满分范文模板库（<span class="star star-3" title="核心必背">★★★</span> 直接背诵框架！）</h1></div>
+<blockquote class="callout"><p><strong>央行主观题阅卷核心逻辑</strong>：不考背书式名词堆砌，考的是<strong>“面对金融核心场景，你怎么设计架构、为什么这么选、出了极端异常怎么兜底控风险”</strong>。</p>
+<p><strong>万能四步答题框架（每道大题必须严格按这 4 段分点写！）</strong>：</p>
+<ol>
+<li><strong>拆业务、定指标</strong>：先点明金融场景的刚性约束（如 RPO=0、资金零差错、高并发低时延、强合规审计）。</li>
+<li><strong>选架构、讲取舍</strong>：提出总体架构方案，并<strong>用一句话讲清“为什么这样选而不是那样选”</strong>（最高得分点！）。</li>
+<li><strong>点技术、落方案</strong>：展开 3~4 个核心落地技术模块（术语精准，环环相扣）。</li>
+<li><strong>兜风险、重合规</strong>：必须以监控告警、灰度回滚、演练审计与法规合规收尾。</li>
+</ol></blockquote>
+<hr>
+<h2 id="essay-1" class="chapter-h2"><span class="h2-text">母题 1：金融核心系统从集中式向分布式（含信创自主可控）迁移的步骤与风险控制</span><button type="button" class="master-btn" data-chapter="essay-1" onclick="toggleMaster('essay-1')">未掌握</button></h2>
+<blockquote class="callout callout-prompt"><p><strong>典型问法</strong>：某金融基础设施/银行核心交易系统长期运行在传统小型机+集中式数据库上，面临扩展瓶颈与自主可控要求，请设计向分布式架构迁移的演进步骤及核心风险控制措施。</p></blockquote>
+<h3 id="sec-84">【标准满分答题范文】</h3>
+<p><strong>一、拆业务与定目标（明确硬约束）</strong> 金融核心系统（如银行间交易、支付清算、核心账务）承载高并发、低时延且<strong>零容错</strong>的资金与交易指令，迁移过程必须死守<strong>“业务连续性不中断、数据零丢失（RPO=0）、资金账务零差错、性能不劣化、技术全栈自主可控”</strong>五大底线。因此<strong>绝不能采取高风险的“一夜停机大爆炸切换”</strong>，而应采用<strong>渐进式、可灰度、可核对、可随时回滚</strong>的平滑演进路径。</p>
+<p><strong>二、选架构与讲取舍（为何选“单元化分布式 + 双轨并行”）</strong></p>
+<ol>
+<li><strong>服务与数据架构选型</strong>：选用<strong>“微服务拆分 + 分布式关系型数据库（信创） + 单元化部署”</strong>架构。相较于传统集中式垂直扩容存在单机硬件天花板与单点故障风险，单元化分布式按机构/账户维度水平分片，既能线性扩展吞吐量，又能将故障影响面隔离在单一单元内（缩小爆炸半径），同时适配国产芯片、操作系统与分布式数据库生态。</li>
+<li><strong>迁移策略选型</strong>：采用<strong>“先外围后核心、先查询后交易、先增量后存量、双轨并行+灰度切流”</strong>策略，把未知风险提前暴露在低敏感外围环节，确保核心账务切换万无一失。</li>
+</ol>
+<p><strong>三、关键实施步骤与技术落地</strong></p>
+<ol>
+<li><strong>第一阶段：现状盘点与解耦筑基</strong><ul>
+<li>梳理存量系统业务边界、接口依赖与数据血缘，通过<strong>领域驱动设计（DDD）</strong>将强耦合单体拆分为交易、账务、风控、行情等独立域；</li>
+<li>搭建底层<strong>信创云原生底座</strong>（K8s、分布式消息队列、配置中心、全链路追踪）与双活数据同步链路（基于日志解析 CDC 实现集中式库与分布式库实时双向/准实时同步）。</li>
+</ul></li>
+<li><strong>第二阶段：外围剥离与读流量验证（旁路比对）</strong><ul>
+<li>优先迁移查询、报表、行情分发等无状态外围模块；</li>
+<li>引入<strong>生产流量录制与旁路回放（影子流量）</strong>技术，将生产真实请求复制一份打向新分布式系统，通过自动化比对引擎核验新旧系统返回结果、交易时延及落库数据 <strong>100% 一致</strong>。</li>
+</ul></li>
+<li><strong>第三阶段：核心双轨运行与灰度切流</strong><ul>
+<li>建立<strong>路由网关层</strong>，按“内部测试机构 → 少量中小机构 → 逐步放量（1%→10%→50%→100%）”的灰度策略切分真实写入流量；</li>
+<li>切流期间保持<strong>新库向老库反向同步数据</strong>，形成热备双轨，确保一旦新系统异常，路由层可在秒级/分钟级<strong>无损回切</strong>至原集中式系统。</li>
+</ul></li>
+<li><strong>第四阶段：全量切换与老系统安全下线</strong><ul>
+<li>全量稳定运行并经历多个完整业务周期（含月末/季末/大促峰值）核对平账后，冻结老系统写入、归档历史数据，完成旧硬件平稳退役。</li>
+</ul></li>
+</ol>
+<p><strong>四、兜底风险与治理保障</strong></p>
+<ol>
+<li><strong>数据一致性风险防控</strong>：部署<strong>实时核对 + 日终全量总分账核对</strong>双校验机制，任何字段或金额偏差立即触发告警并阻断继续放量。</li>
+<li><strong>分布式事务与性能风险防控</strong>：跨分片账务采用 <strong>TCC 或分布式数据库强一致协议</strong>保障资金不重不漏；上线前开展<strong>全链路压力测试与混沌工程演练</strong>，提前消除分布式锁热点、长尾延迟与跨网络调用放大问题。</li>
+<li><strong>研发运维与安全合规兜底</strong>：全流程落实<strong>等保 2.0</strong> 与<strong>国密算法（SM2/SM3/SM4）</strong>改造；建立<strong>一键回滚熔断开关</strong>、全链路可观测监控（指标/日志/链路）及应急预案演练，确保迁移全程可控、可测、可退。</li>
+</ol>
+<hr>
+<h2 id="essay-2" class="chapter-h2"><span class="h2-text">母题 2：金融核心系统高可用与容灾架构设计（同城双活、两地三中心、故障切换与演练）</span><button type="button" class="master-btn" data-chapter="essay-2" onclick="toggleMaster('essay-2')">未掌握</button></h2>
+<blockquote class="callout callout-prompt"><p><strong>典型问法</strong>：针对高并发金融交易/支付清算核心系统，请设计满足金融级高可用标准的“两地三中心”容灾架构，并说明如何防止切换脑裂及开展常态化容灾演练。</p></blockquote>
+<h3 id="sec-85">【标准满分答题范文】</h3>
+<p><strong>一、拆业务与定指标（金融级连续性标准）</strong> 金融核心交易与清算基础设施直接关系市场稳定，必须抵御<strong>单节点宕机、单机房断电/断网、乃至极端城市级自然灾害</strong>三层风险。架构目标设定为：</p>
+<ul>
+<li><strong>机房级故障（同城）</strong>：<strong>RPO = 0</strong>（数据绝对零丢失），<strong>RTO ≤ 秒级/分钟级</strong>（业务无感知或极短恢复）；</li>
+<li><strong>城市级灾难（异地）</strong>：<strong>RPO 尽可能小（秒级~分钟级）</strong>，<strong>RTO ≤ 分钟级/规定监管窗口</strong>，保障国家金融基础设施极端情况下的底线生存能力。</li>
+</ul>
+<p><strong>二、选架构与讲取舍（“两地三中心”与同城双活原理）</strong> 采用金融业经典的<strong>“两地三中心”</strong>架构（即<strong>同城双活主备中心 + 异地灾备中心</strong>）：</p>
+<ul>
+<li><strong>为什么同城选“双活+同步复制”？</strong> 同城两中心相距约 30~80 公里，裸光纤网络往返延迟通常 <strong>&lt; 2ms</strong>，完全满足数据库<strong>强同步复制（RPO=0）</strong>的性能要求；同时双活让两个机房共同分担线上流量，既避免备机资源浪费，又通过日常真实跑流量保证备中心“时刻真实可用”。</li>
+<li><strong>为什么异地选“异步复制”而非强同步？</strong> 异地中心相距数百至上千公里（如上海—北京/深圳），光速物理传输延迟高达数十毫秒，若强行跨省同步写库会导致核心交易时延暴增、吞吐崩塌；因此异地采用<strong>异步增量复制</strong>，在日常低时延性能与极端城市级灾备之间取得最优平衡。</li>
+</ul>
+<p><strong>三、核心技术落地设计</strong></p>
+<ol>
+<li><strong>接入层与流量调度</strong>：部署全局流量调度（GSLB / 智能 DNS）+ 专线双运营商多链路冗余 + 高可用 API 网关，实现流量按权重或单元规则分发，探测到某中心健康检查连续失败时自动摘除故障中心流量。</li>
+<li><strong>应用层无状态与微服务韧性</strong>：业务计算层设计为<strong>无状态（Stateless）</strong>，会话与热点数据抽离至跨机房分布式缓存集群；叠加<strong>限流（令牌桶）、熔断、非核心功能降级</strong>，防止局部故障引发全链路雪崩。</li>
+<li><strong>数据层同步与防脑裂机制（核心难点！）</strong>：<ul>
+<li>同城采用<strong>分布式数据库多数派强同步（Raft/Paxos）</strong>或存储级同步双活，落盘需得到同城对端确认才返回成功（确保 <strong>RPO=0</strong>）；</li>
+<li><strong>严防脑裂（Split-Brain）</strong>：若同城机房之间专线闪断，两机房可能都以为对方宕机而同时升主双写，造成致命账务冲突！必须引入位于<strong>第三独立物理地点的仲裁节点（Witness / Quorum 多数派机制）</strong>，只有获得多数派票数的中心才能继续提供写服务，另一侧强制降级只读或执行 <strong>Fencing 隔离</strong>。</li>
+</ul></li>
+<li><strong>异地灾备与不可变备份</strong>：核心交易日志通过异步专线实时落盘异地灾备中心，同时保留<strong>离线空气隔离的不可变冷备份</strong>，防范极端勒索软件同时加密在线主备库。</li>
+</ol>
+<p><strong>四、故障切换与常态化演练治理</strong></p>
+<ol>
+<li><strong>分级故障切换预案</strong>：明确一键自动化切换（同城应用/节点级故障）与指挥决策+自动化脚本切换（机房级/城市级大灾，避免误切引发次生灾害）的触发阈值与审批链条；切流后同步验证账户余额与未决交易状态。</li>
+<li><strong>常态化真切换演练与混沌工程</strong>：克服“备而不演、演而不真”通病，每季度开展<strong>同城真实业务流量切换与回切演练</strong>，每年开展异地容灾接管演练，结合<strong>混沌工程</strong>定期注入断网、高延迟、节点失联等故障，持续验证监控告警准确度、切换耗时（实测 RTO）及应急团队响应协同能力。</li>
+</ol>
+<hr>
+<h2 id="essay-3" class="chapter-h2"><span class="h2-text">母题 3：高并发支付与交易一致性保障（扣款成功但通知失败：幂等、查单、对账、补偿）</span><button type="button" class="master-btn" data-chapter="essay-3" onclick="toggleMaster('essay-3')">未掌握</button></h2>
+<blockquote class="callout callout-prompt"><p><strong>典型问法</strong>：在跨系统/跨机构支付或资金交收场景中，经常出现“渠道扣款已经成功，但因网络超时/系统重启导致回调通知失败，业务侧仍显示支付中/失败”的不一致问题。请设计端到端的分布式一致性保障与资金兜底方案。</p></blockquote>
+<h3 id="sec-86">【标准满分答题范文】</h3>
+<p><strong>一、拆业务与定痛点（资金零差错底线）</strong> 在分布式网络环境下，跨机构调用存在天然的<strong>第三态——“未知态/超时态”</strong>（不能把“调用超时”等同于“交易失败”）。若处理不当，极易引发<strong>用户重复发起导致重复扣款</strong>，或<strong>扣了款却未入账/未交收（长款单边账）</strong>，引发严重资损与客诉。因此核心目标是在高并发前提下保证<strong>“最终强一致、绝不重复扣款、每笔资金有闭环”</strong>。</p>
+<p><strong>二、选架构与讲取舍（为何不用 2PC，而选“事前防重 + 事中闭环 + 事后对账”）</strong> 跨机构支付链路跨越不同银行、清算机构与外部网络，无法使用强耦合、长时间持锁的数据库两阶段提交（2PC/XA），否则极易拖垮并发吞吐并受制于外部系统阻塞。因此遵循 <strong>BASE 最终一致性思路</strong>，构建<strong>“幂等防重（事前） + 异步重试与主动查单（事中） + 日终对账与差错补偿（事后）”</strong>的三道纵深防线，确保任何单点丢失最终都能自动收敛平账。</p>
+<p><strong>三、关键技术落地机制</strong></p>
+<ol>
+<li><strong>第一道防线：全链路幂等性 + 严格状态机（防重复扣款）</strong><ul>
+<li><strong>全局唯一流水号</strong>：业务侧下单时生成全局唯一业务单号（如雪花 ID），无论前端双击还是超时重试，均携带同一流水号请求；</li>
+<li><strong>落库防重与状态机约束</strong>：支付/账务侧以 <code>(业务类型, 唯一流水号)</code> 建<strong>数据库唯一索引</strong>，配合 Redis 分布式锁防并发击穿；严格控制订单<strong>有限状态机</strong>只允许单向流转（<code>INIT → PROCESSING → SUCCESS / FAIL</code>），已处于终态的请求直接返回原结果，绝不二次扣款；</li>
+<li><strong>高并发资金预留（TCC）</strong>：涉及内部多账户联动时采用 <strong>TCC 模式</strong>（Try 冻结余额 → Confirm 正式扣减 → Cancel 解冻），并显式做好防空回滚与防悬挂控制。</li>
+</ul></li>
+<li><strong>第二道防线：阶梯异步重试 + 定时主动查单（消除未知态）</strong><ul>
+<li><strong>通知方（渠道/清算侧）</strong>：扣款成功后将通知事件可靠落库（<strong>本地消息表或事务消息</strong>），由 MQ 按指数退避阶梯间隔（如 15s、1m、5m、15m、1h）持续重试回调，直至收到业务侧明确的 <code>ACK</code> 确认；</li>
+<li><strong>接收方（业务侧）</strong>：绝不被动死等回调！部署<strong>定时查单任务（补单引擎）</strong>，扫描超过阈值（如 30 秒）仍处于 <code>PROCESSING</code> 状态的订单，主动调用渠道“交易结果查询接口”，拉取真实终态并幂等推进本地状态更新与入账。</li>
+</ul></li>
+<li><strong>第三道防线：日终/准实时对账 + 自动化差错补偿（绝对资金闭环）</strong><ul>
+<li>每日切日后（核心场景辅以每小时准实时对账），拉取双方<strong>全量成交/清算明细账单</strong>，通过大数据批处理/对账引擎逐笔核对单号、币种、金额、手续费与状态；</li>
+<li>自动分拣三类差错：<ul>
+<li><strong>长款</strong>（对方成功、我方未成功/未入账）→ 核验业务有效期，有效则自动<strong>补单入账</strong>，若订单已超时关闭则自动发起<strong>原路退款</strong>；</li>
+<li><strong>短款</strong>（我方已记成功、对方无记录或失败）→ 立即冻结对应资金/权益并发出最高级告警，触发<strong>会计冲正</strong>；</li>
+<li><strong>金额不符</strong> → 挂入差错台账，人工双人复核调账，做到<strong>“账实相符、总分相符、日清日结”</strong>。</li>
+</ul></li>
+</ul></li>
+</ol>
+<p><strong>四、兜底风险与监控治理</strong></p>
+<ol>
+<li><strong>实时监控与熔断告警</strong>：监控支付成功率、掉单率、MQ 堆积量与对账不平笔数；若单一渠道连续超时暴增，自动触发熔断限流并切换备用通道。</li>
+<li><strong>防错与审计合规</strong>：所有补单、退款、冲正均走<strong>红字冲销/新增流水</strong>方式（<strong>严禁直接 SQL <code>UPDATE/DELETE</code> 篡改历史账务表</strong>），全链路 TraceID 贯通，满足金融监管审计留痕要求。</li>
+</ol>
+<hr>
+<h2 id="essay-4" class="chapter-h2"><span class="h2-text">母题 4：金融数据治理与安全合规体系建设（分级分类、个保、外包与共享边界）</span><button type="button" class="master-btn" data-chapter="essay-4" onclick="toggleMaster('essay-4')">未掌握</button></h2>
+<blockquote class="callout callout-prompt"><p><strong>典型问法</strong>：结合金融行业监管要求，谈谈金融机构（或央行金融基础设施）应如何建立健全数据分级分类保护体系，并在研发测试、外包合作及跨机构数据共享中划清安全边界？</p></blockquote>
+<h3 id="sec-87">【标准满分答题范文】</h3>
+<p><strong>一、拆业务与明合规底线（紧扣“三法”+ 央行 2025 年 3 号令）</strong> 金融数据高度聚集着国家金融宏观态势、银行间核心交易清算明细与海量敏感个人信息，一旦泄露或篡改将直接威胁金融稳定与公众利益。体系建设必须严格对标上位法<strong>《网络安全法》《数据安全法》《个人信息保护法》</strong>，以及中国人民银行最新施行的<strong>《中国人民银行业务领域数据安全管理办法》（中国人民银行令〔2025〕第 3 号，2025 年 6 月 30 日起施行）</strong>与行业标准 <strong>JR/T 0197《金融数据安全 数据安全分级指南》</strong>，坚持<strong>“谁管业务、谁管业务数据、谁管数据安全”</strong>与<strong>“安全与发展并重”</strong>原则。</p>
+<p><strong>二、选架构与讲取舍（“管技结合、分级防护”而非“一刀切”）</strong> 数据安全不能“一刀切”全锁死（否则扼杀数据要素价值），也不能粗放管理（导致高危裸奔）。因此采取<strong>“以数据资产目录与分类分级为基础、全生命周期技术防护为抓手、外包与共享零信任管控为边界”</strong>的治理架构，把最高密级的资源精准聚焦到核心与重要数据上。</p>
+<p><strong>三、关键落地举措与技术方案</strong></p>
+<ol>
+<li><strong>夯实数据治理底座与分类分级打标</strong><ul>
+<li><strong>摸清家底</strong>：建立全机构统一<strong>数据资产目录、元数据与数据血缘</strong>，通过自动化敏感数据发现扫描工具定期盘点库表与非结构化文件；</li>
+<li><strong>双维度定级</strong>：按重要程度划分为<strong>一般数据、重要数据、核心数据</strong>（定期梳理并按要求向央行报送重要数据目录、每年开展风险评估）；按敏感性遵循 <strong>JR/T 0197 分为 1~5 级</strong>（如公开信息 1 级，客户身份/账户/交易明细 3~4 级，根密钥/核心宏观机密 5 级），落实央行 3 号令要求——<strong>结构化数据逐项标识敏感性，非结构化数据按可拆分项“就高”标识</strong>。</li>
+</ul></li>
+<li><strong>全生命周期差异化技术防护与个人信息保护</strong><ul>
+<li><strong>采集与存储</strong>：严格执行个保法<strong>“最小必要、知情同意（敏感个人信息须单独同意）”</strong>；3~5 级数据落盘及跨网传输强制采用<strong>国密算法（SM4 对称加密、SM2 签名认证、SM3 摘要校验）</strong>，密钥由专业硬件密码机（HSM/KMS）统一托管、与数据分离存储；</li>
+<li><strong>使用与访问</strong>：落实<strong>基于角色的最小权限控制（RBAC/ABAC）</strong>、多因素认证与动态脱敏（前端展示自动掩码），操作全量审计日志留存不少于 6 个月；</li>
+<li><strong>开发测试严控红线</strong>：严格隔离生产环境与开发测试环境，<strong>严禁在开发/测试环境直接使用未脱敏的真实生产数据</strong>，统一通过自动化<strong>不可逆脱敏引擎</strong>或仿真数据生成工具供给测试数据。</li>
+</ul></li>
+<li><strong>严划“外包合作”与“跨机构共享”两大高危边界</strong><ul>
+<li><strong>外包研发/运维边界（责任绝不外包！）</strong>：<ul>
+<li>坚持<strong>“业务可委外、安全主体责任严禁转移”</strong>；</li>
+<li>外包人员实行实名制管理、签署严格保密协议，<strong>禁止直接触碰生产核心库</strong>；确需维护时必须经审批通过<strong>堡垒机</strong>限时限权接入、全程录屏审计；代码与文档外发经 <strong>DLP（数据防泄漏）</strong> 严格拦截审查，人员离场当日自动回收全部账号与 VPN 权限。</li>
+</ul></li>
+<li><strong>跨机构数据共享与出境边界（数据可用不可见！）</strong>：<ul>
+<li>严格核验接收方合法资质与安全能力，签立数据安全协议限定用途与留存期；</li>
+<li>技术上严禁原始大表直接打包导出，优先通过<strong>受控 API 接口（最小字段返回 + 频次限流）</strong>、<strong>联邦学习 / 多方安全计算（MPC）/ 可信执行环境（TEE）等隐私计算技术</strong>实现“原始数据不出域、数据可用不可见”；对导出文件与接口数据嵌入<strong>隐式数字水印</strong>以便泄露溯源；涉及数据跨境流动的，严格履行国家数据出境安全评估/标准合同等法定程序。</li>
+</ul></li>
+</ul></li>
+</ol>
+<p><strong>四、兜底风险与长效运营</strong> 建立覆盖全网的<strong>数据安全态势感知与异常行为监测平台（UEBA）</strong>，对深夜批量拖库、高频接口爬取、敏感表越权查询实时阻断告警；制定数据泄露应急预案并定期开展攻防演练，确保发生安全事件时能按央行 3 号令时限要求快速止损、溯源追责与合规上报。</p>
+<hr>
+<h2 id="essay-5" class="chapter-h2"><span class="h2-text">母题 5：大模型（AI）在金融场景（客服、研发、风控）的落地路径与风险防控</span><button type="button" class="master-btn" data-chapter="essay-5" onclick="toggleMaster('essay-5')">未掌握</button></h2>
+<blockquote class="callout callout-prompt"><p><strong>典型问法</strong>：随着生成式大模型快速发展，金融机构正积极探索将其应用于智能客服、软件研发、合规风控等场景。请结合金融业强监管、零容错特点，设计大模型安全落地的总体技术架构，并阐述核心风险及应对措施。</p></blockquote>
+<h3 id="sec-88">【标准满分答题范文】</h3>
+<p><strong>一、拆业务与定原则（稳慎有序、辅助为主）</strong> 金融场景具有<strong>高合规、高精度、强隐私</strong>三大特征，而大语言模型天然存在<strong>概率生成“幻觉”、黑盒不可解释、数据泄露与提示词攻击</strong>等固有短板。因此，金融大模型落地必须遵循央行关于推动数字金融高质量发展的导向，坚持<strong>“场景分级、先内后外、辅助决策（绝不直接替代核心交易/定价/审批决策）、安全可控”</strong>的核心原则：</p>
+<ul>
+<li>优先落地<strong>内部提效与非资金决策场景</strong>（制度问答、研发编码、研报摘要、合规初审）；</li>
+<li>审慎推进<strong>对客服务与智能风控辅助</strong>（强制溯源 + 人工复核）；</li>
+<li><strong>严禁</strong>大模型直接接入核心交易撮合、资金划拨与无复核自动放款。</li>
+</ul>
+<p><strong>二、选架构与讲取舍（为何选“私有化基座 + RAG + 轻量化微调 + 工具调用”）</strong></p>
+<ol>
+<li><strong>部署形态选型</strong>：坚决采用<strong>本地私有化部署（适配国产信创算力集群）</strong>，与互联网物理/逻辑隔离，彻底杜绝将内部制度、市场交易数据及客户信息传向外部公网 API 的泄密风险。</li>
+<li><strong>知识注入架构取舍</strong>：以 <strong>RAG（检索增强生成）为主、LoRA 领域微调为辅</strong>。原因在于：金融法规与业务规则更新频繁，单纯靠全量训练/微调成本极高且无法消除幻觉；采用 <strong>RAG 外挂权威知识库</strong>，既能实现政策变动分钟级更新、显著压低幻觉并给出原文出处，又天然支持文档级权限隔离；仅在需要统一金融专业话术与特定格式输出时辅以 <strong>LoRA 微调</strong>。</li>
+<li><strong>精确计算与执行取舍</strong>：引入 <strong>Agent + Function Calling（确定性工具调用）</strong>，让大模型只负责自然语言理解与任务拆解，把利率计算、SQL 指标统计、风控规则校验交给确定性代码和传统规则引擎执行。</li>
+</ol>
+<p><strong>三、三大核心场景落地设计</strong></p>
+<ol>
+<li><strong>智能客服 / 市场机构服务（制度与接口问答）</strong>：构建“央行政策 + 外汇/债券交易规则 + API 技术规范”分层向量知识库，通过<strong>混合检索（BM25+向量）+ Rerank 重排</strong>生成带条文引用的精准答复；对置信度低或涉资金争议的问题无缝转接人工坐席。</li>
+<li><strong>智能研发与运维（DevSecOps + AIOps）</strong>：在内网 IDE 集成私有代码大模型，辅助代码补全、单元测试生成、存量系统代码解读与安全漏洞扫描（生成代码必须经过静态代码扫描 SAST 与人工 Code Review 才可合入）；运维侧结合日志与指标库加速告警聚类与根因定位。</li>
+<li><strong>智能风控、合规与反洗钱</strong>：利用大模型解析非结构化公告、新闻舆情、合同文本与可疑交易报告，自动抽取实体关系写入<strong>金融知识图谱</strong>，与传统 <strong>XGBoost 评分模型 + 确定性风控规则</strong>融合，大幅提升异常交易与洗钱团伙的线索挖掘效率。</li>
+</ol>
+<p><strong>四、全链路 AI 风险防控与治理兜底</strong></p>
+<ol>
+<li><strong>防幻觉与准确性兜底</strong>：强制启用 <strong>RAG 引用溯源</strong> + 规则引擎二次核验 + 高风险场景<strong>人工复核（Human-in-the-Loop）</strong>，并设置<strong>“拒答机制”</strong>（知识库未检索到依据时明确回答“暂无依据”，禁止胡编）。</li>
+<li><strong>防数据泄露与越权</strong>：在模型网关层部署 <strong>DLP 敏感信息识别与脱敏过滤</strong>（自动拦截身份证、卡号、密钥等输入）；知识库检索强制叠加<strong>用户身份权限（RBAC）过滤</strong>，防止低权限员工借大模型套取高密级文档。</li>
+<li><strong>防对抗与新型攻击</strong>：构建<strong>输入/输出双向安全护栏（Guardrails）</strong>，拦截<strong>提示词注入（Prompt Injection）</strong>、越狱诱导与违规内容输出；严格把控微调语料来源防数据投毒；对 Agent 工具调用实行最小权限（默认只读，写操作必须强审批）。</li>
+<li><strong>可审计、可追溯与应急降级</strong>：全链路留存请求者、Prompt、检索上下文、模型版本与输出结果<strong>不可篡改审计日志</strong>；建立大模型上线前安全红队测评机制与<strong>一键熔断降级开关</strong>（一旦模型异常输出或算力抖动，秒级回退至传统检索与规则系统），确保金融业务绝对稳健。</li>
+</ol>
+<hr>
+<div class="part-banner" id="part-4"><h1>第四篇：考前 10 分钟一页纸终极速记总表 &amp; 120 分钟实战攻略</h1></div>
+<h2 id="sec-89">一、考前必扫 7 张核心速记表（进考场前再过一遍！）</h2>
+<h3 id="sec-90">1. 八大排序一句话速记</h3>
+<ul>
+<li><strong>不稳定 4 兄弟</strong>：“<strong>快些选一堆</strong>” → <strong>快排、希尔、简单选择、堆排</strong>；其余（插、冒、归、基）全<strong>稳定</strong>！</li>
+<li><strong>最坏仍保 <span class="math">O(nlog n)</span></strong>：<strong>堆排（空间 <span class="math">O(1)</span>）</strong>、<strong>归并（空间 <span class="math">O(n)</span>，稳定）</strong>。</li>
+<li><strong>基本有序最快</strong>：<strong>直接插入 / 冒泡（<span class="math">O(n)</span>）</strong>；<strong>快排遇有序退化最坏 <span class="math">O(n<sup>2</sup>)</span></strong>。</li>
+</ul>
+<h3 id="sec-91">2. 数据库隔离级别速记</h3>
+<ul>
+<li><strong>RU</strong>：脏读✓、不可重复读✓、幻读✓</li>
+<li><strong>RC（Oracle/PG 默认）</strong>：解决脏读</li>
+<li><strong>RR（MySQL InnoDB 默认）</strong>：解决脏读、不可重复读（InnoDB 靠 <strong>MVCC + 临键锁</strong> 基本解决幻读）</li>
+<li><strong>Serializable</strong>：全解决，性能最低。</li>
+</ul>
+<h3 id="sec-92">3. 国密算法速记</h3>
+<ul>
+<li><strong>SM1</strong>：对称分组 128 位（不公开，硬件芯片）</li>
+<li><strong>SM2</strong>：<strong>非对称 / 签名</strong>（椭圆曲线 ECC 256 位，代 RSA）</li>
+<li><strong>SM3</strong>：<strong>哈希摘要</strong>（256 位，代 SHA-256）</li>
+<li><strong>SM4</strong>：<strong>对称分组</strong>（128 位公开，代 AES）</li>
+<li><strong>SM9</strong>：<strong>标识密码</strong>（无需 CA 证书）。</li>
+</ul>
+<h3 id="sec-93">4. RAID 磁盘阵列速记</h3>
+<ul>
+<li><strong>RAID 0</strong>：条带，利用 100%，容错 <strong>0</strong></li>
+<li><strong>RAID 1</strong>：镜像，利用 50%，每对容错 1</li>
+<li><strong>RAID 5</strong>：单校验（<span class="math">≥ 3</span> 盘），利用 <span class="math">(N-1)/N</span>，容错 <strong>1</strong></li>
+<li><strong>RAID 6</strong>：双校验（<span class="math">≥ 4</span> 盘），利用 <span class="math">(N-2)/N</span>，容错 <strong>2</strong></li>
+<li><strong>RAID 10</strong>：先镜像后条带（<span class="math">≥ 4</span> 盘），利用 50%，<strong>金融核心库首选</strong>。</li>
+</ul>
+<h3 id="sec-94">5. 网络协议端口 &amp; 路由速记</h3>
+<ul>
+<li>端口：<code>SSH 22</code>、<code>Telnet 23</code>、<code>SMTP 25</code>、<code>DNS 53</code>、<code>HTTP 80</code>、<code>POP3 110</code>、<code>HTTPS 443</code>、<code>BGP 179(TCP)</code>、<code>RIP 520(UDP)</code>。</li>
+<li>私网段：<code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>、<code>192.168.0.0/16</code>。</li>
+<li>路由：<strong>RIP（IGP/距离向量/最大15跳/UDP）</strong>、<strong>OSPF（IGP/链路状态 Dijkstra/IP）</strong>、<strong>BGP（EGP/路径向量/TCP）</strong>。</li>
+<li>拥塞控制：超时 → <code>ssthresh = cwnd/2, cwnd = 1</code>；3 个重复 ACK（快恢复）→ <code>ssthresh = cwnd/2, cwnd = ssthresh</code>。</li>
+</ul>
+<h3 id="sec-95">6. 操作系统核心公式速记</h3>
+<ul>
+<li>死锁四必要条件：<strong>互斥、占有并等待、不可剥夺、循环等待</strong>。</li>
+<li>不死锁最少资源数：<span class="math">R<sub>min</sub> = m(k-1) + 1</span>。</li>
+<li>页面置换异常：仅 <strong>FIFO</strong> 有 <strong>Belady 异常</strong>；<strong>LRU / OPT</strong> 无。</li>
+<li>高并发复用：<strong><code>select</code>（1024上限/<span class="math">O(n)</span>） &lt; <code>poll</code>（无上限/<span class="math">O(n)</span>） &lt; <code>epoll</code>（红黑树+回调就绪链表/<span class="math">O(1)</span>）</strong>。</li>
+</ul>
+<h3 id="sec-96">7. 央行专属政策与基础设施速记</h3>
+<ul>
+<li><strong>CNAPS</strong>：HVPS（大额实时全额 RTGS）、BEPS（小额批量净额 DNS）、IBPS（超级网银）；<strong>CIPS</strong>（人民币跨境支付，ISO 20022，既传报文又做资金清算）。</li>
+<li><strong>数字人民币（e-CNY）</strong>：<strong>M0、双层运营、可控匿名、松耦合、双离线、智能合约</strong>；四类钱包限额（四类匿名 1 万/2 千）。</li>
+<li><strong>外汇交易中心（CFETS）</strong>：银行间外汇/货币/债券市场，发布<strong>汇率中间价、Shibor、LPR</strong>，系统含自主可控交易平台、<strong>iDeal</strong>、FIX 协议。</li>
+<li><strong>央行令〔2025〕第 3 号</strong>：《中国人民银行业务领域数据安全管理办法》，<strong>2025年6月30日施行</strong>，原则“谁管业务、谁管业务数据、谁管数据安全”，三层（一般/重要/核心）+ JR/T 0197 五级敏感性，<strong>开发测试严禁直用未脱敏生产数据，安全主体责任不可外包</strong>。</li>
+<li><strong>等保 2.0</strong>：1~5 级（金融核心三/四级），<strong>“一个中心（安全管理中心）、三重防护（通信网络/区域边界/计算环境）”</strong>。</li>
+<li><strong>七部门行动方案</strong>：《推动数字金融高质量发展行动方案》（2024.11），目标到 <strong>2027年底</strong> 基本建成与数字经济高度适应的金融体系。</li>
+</ul>
+<hr>
+<h2 id="sec-97">二、120 分钟“职测 + 计算机专业知识”实战拿分策略（在职党必看）</h2>
+<ol>
+<li><strong>核心认知</strong>：120 分钟同时考<strong>职业能力测验 + 计算机专业知识</strong>，本质是<strong>时间管理与弃车保帅的博弈</strong>。进面只需排前 15 名（约 5:1），目标不是拿 100 分，而是<strong>稳抓 80%+ 的中低难度基础题 + 写满规范结构的主观题</strong>。</li>
+<li><strong>考场黄金时间分配建议</strong>（拿到试卷先花 <strong>1 分钟</strong>浏览全卷题量与是否有主观题，动态微调）：<ul>
+<li><strong>场景 A：纯客观题卷（职测 + 计算机客观题）</strong><ul>
+<li>先做<strong>计算机专业客观题（55 分钟）</strong>：你的专业主场，概念题 20 秒一题快速秒杀，子网/二叉树/LRU 等计算题 1.5 分钟稳拿，遇到偏怪冷门题（如极偏硬件细节）标记后直接跳过不纠缠！</li>
+<li>再做<strong>职测（55 分钟）</strong>：按性价比顺序做：<strong>资料分析（15分钟，正确率最高必须稳拿！） → 判断推理（18分钟） → 言语理解（15分钟） → 常识/政治理论（4分钟快扫） → 数量关系（挑 2~3 道简单题做，其余合理猜蒙，绝不卡死！）</strong>。</li>
+<li><strong>最后 10 分钟</strong>：统一核对答题卡填涂 + 回头攻克标记题。</li>
+</ul></li>
+<li><strong>场景 B：含主观题卷（职测 + 计算机客观题 + 1~2 道主观论述题）</strong><ul>
+<li><strong>计算机客观题（40~45 分钟）</strong> → <strong>职测（45 分钟，同样保资料/判断/言语、舍难数量）</strong> → <strong>计算机主观题（25 分钟，严格套用第三篇“拆业务→选架构→点技术→兜风险”四段法，先列小标题、字迹工整、要点饱满！）</strong> → <strong>最后 5~10 分钟</strong>涂卡查漏。</li>
+</ul></li>
+</ul></li>
+<li><strong>在职党职测保底 4 条秘诀</strong>（每天只需 10~15 分钟，不挤占专业课时间）：<ul>
+<li><strong>资料分析</strong>：只需牢记增长率 <span class="math">r = <span class="frac"><span class="num"><span class="mtext">现期</span>-<span class="mtext">基期</span></span><span class="den"><span class="mtext">基期</span></span></span></span>、基期 = <span class="math"><span class="frac"><span class="num"><span class="mtext">现期</span></span><span class="den">1+r</span></span></span>、现期比重与两期比重差公式，用<strong>截位直除法</strong>提速；</li>
+<li><strong>判断推理</strong>：翻译推理记“如果就（前推后）、只有才（后推前）、否后必否前”；加强削弱优先找“搭桥/拆桥”；</li>
+<li><strong>言语理解</strong>：抓转折词（但是/然而）、因果词（因此/所以）、对策词（必须/应当）后的核心主旨句；</li>
+<li><strong>政治理论/金融时政</strong>：记住中央金融工作会议“<strong>金融强国</strong>”与“<strong>五篇大文章（科技、绿色、普惠、养老、数字金融）</strong>”以及央行防范化解系统性金融风险的核心提法。</li>
+</ul></li>
+</ol>
+<blockquote class="callout"><p><strong>祝你 12 月 27 日笔试发挥出色，一战上岸中国外汇交易中心！</strong></p></blockquote>
+  </article>
+</main>
+
+<button id="back-top" type="button" title="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const STORE_PLAN = "pboc2027_plan_done_v1";
+const STORE_MASTER = "pboc2027_mastered_v1";
+const STORE_THEME = "pboc2027_theme_v1";
+const STORE_SIZE = "pboc2027_size_v1";
+
+// 1. Countdown & confirmation badge
+(function initDates() {
+  const now = new Date();
+  const exam = new Date("2026-12-27T09:00:00+08:00");
+  const confirmEnd = new Date("2026-12-10T12:00:00+08:00");
+  const diffDays = Math.ceil((exam - now) / (1000 * 60 * 60 * 24));
+  const cdEl = document.getElementById("countdown-chip");
+  if (diffDays > 0) cdEl.textContent = "⏱ 距 12.27 笔试还有 " + diffDays + " 天";
+  else if (diffDays === 0) cdEl.textContent = "🔥 今天考试，加油上岸！";
+  else cdEl.textContent = "📅 2026.12.27 笔试归档";
+
+  if (now > confirmEnd) {
+    document.getElementById("confirm-chip").style.display = "none";
+  }
+})();
+
+// 2. 19-Day study plan checkboxes (localStorage)
+function loadJson(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; }
+}
+function saveJson(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+}
+
+const planDone = loadJson(STORE_PLAN, {});
+const checks = document.querySelectorAll(".day-check");
+function updatePlanUI() {
+  let cnt = 0;
+  checks.forEach(cb => {
+    const day = cb.dataset.day;
+    const isDone = !!planDone[day];
+    cb.checked = isDone;
+    cb.closest("tr").classList.toggle("checked", isDone);
+    if (isDone) cnt++;
+  });
+  const pct = checks.length ? Math.round((cnt / checks.length) * 100) : 0;
+  document.getElementById("plan-progress-chip").textContent = `✓ 打卡 ${cnt}/${checks.length} 天 (${pct}%)`;
+}
+checks.forEach(cb => {
+  cb.addEventListener("change", () => {
+    planDone[cb.dataset.day] = cb.checked;
+    saveJson(STORE_PLAN, planDone);
+    updatePlanUI();
+  });
+});
+updatePlanUI();
+
+// 3. Chapter mastery toggle
+const masteredMap = loadJson(STORE_MASTER, {});
+function refreshMasterUI() {
+  document.querySelectorAll(".master-btn").forEach(btn => {
+    const ch = btn.dataset.chapter;
+    const m = !!masteredMap[ch];
+    btn.classList.toggle("mastered", m);
+    btn.textContent = m ? "✓ 已掌握" : "未掌握";
+  });
+  document.querySelectorAll(".toc-done").forEach(sp => {
+    sp.classList.toggle("is-done", !!masteredMap[sp.dataset.done]);
+  });
+}
+window.toggleMaster = function(ch) {
+  masteredMap[ch] = !masteredMap[ch];
+  saveJson(STORE_MASTER, masteredMap);
+  refreshMasterUI();
+};
+refreshMasterUI();
+
+// 4. Theme & Font Size & Recite Mode
+const htmlEl = document.documentElement;
+const themeBtn = document.getElementById("theme-btn");
+function applyTheme(t) {
+  htmlEl.dataset.theme = t;
+  themeBtn.innerHTML = t === "dark" ? '☀️ <span class="btn-lbl">浅色模式</span>' : '🌙 <span class="btn-lbl">护眼暗色</span>';
+  try { localStorage.setItem(STORE_THEME, t); } catch {}
+}
+applyTheme(localStorage.getItem(STORE_THEME) || "light");
+themeBtn.addEventListener("click", () => applyTheme(htmlEl.dataset.theme === "dark" ? "light" : "dark"));
+
+const sizes = ["sm", "md", "lg"];
+let curSize = localStorage.getItem(STORE_SIZE) || "md";
+htmlEl.dataset.size = curSize;
+document.getElementById("size-btn").addEventListener("click", () => {
+  curSize = sizes[(sizes.indexOf(curSize) + 1) % sizes.length];
+  htmlEl.dataset.size = curSize;
+  try { localStorage.setItem(STORE_SIZE, curSize); } catch {}
+});
+
+const reciteBtn = document.getElementById("recite-btn");
+reciteBtn.addEventListener("click", () => {
+  const on = document.body.classList.toggle("recite-mode");
+  reciteBtn.classList.toggle("active", on);
+  if (!on) {
+    document.querySelectorAll("strong.revealed").forEach(el => el.classList.remove("revealed"));
+  }
+});
+document.getElementById("article-body").addEventListener("click", (e) => {
+  if (document.body.classList.contains("recite-mode") && e.target.tagName === "STRONG") {
+    e.target.classList.toggle("revealed");
+  }
+});
+
+// 5. Copy code
+window.copyCode = function(btn) {
+  const code = btn.closest(".code-box").querySelector("pre").innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    const old = btn.textContent;
+    btn.textContent = "已复制 ✓";
+    setTimeout(() => btn.textContent = old, 1400);
+  });
+};
+
+// 6. Mobile sidebar drawer
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+function closeDrawer() {
+  sidebar.classList.remove("open");
+  overlay.classList.remove("open");
+}
+document.getElementById("menu-toggle").addEventListener("click", () => {
+  sidebar.classList.toggle("open");
+  overlay.classList.toggle("open");
+});
+overlay.addEventListener("click", closeDrawer);
+document.querySelectorAll(".toc-link, .quick-links a").forEach(a => {
+  a.addEventListener("click", () => { if (window.innerWidth <= 980) closeDrawer(); });
+});
+
+// 7. Reading progress bar + Back to top + Scroll-Spy
+const progressBar = document.getElementById("read-progress");
+const backTop = document.getElementById("back-top");
+const headings = Array.from(document.querySelectorAll("#article-body h2[id], #article-body h3[id]"));
+const tocLinks = Array.from(document.querySelectorAll(".toc-link[data-target]"));
+const tocById = new Map(tocLinks.map(a => [a.dataset.target, a]));
+
+let scrollTick = false;
+window.addEventListener("scroll", () => {
+  if (scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(() => {
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+    progressBar.style.width = pct + "%";
+    backTop.style.display = window.scrollY > 400 ? "flex" : "none";
+
+    // Scroll spy
+    let current = null;
+    const offset = 96;
+    for (const h of headings) {
+      if (h.getBoundingClientRect().top <= offset) current = h.id;
+      else break;
+    }
+    if (current) {
+      tocLinks.forEach(a => a.classList.remove("active"));
+      const activeA = tocById.get(current);
+      if (activeA) activeA.classList.add("active");
+    }
+    scrollTick = false;
+  });
+});
+
+// 8. Full-text live search with highlight navigation
+const searchInput = document.getElementById("search-input");
+const searchNav = document.getElementById("search-nav");
+const searchCount = document.getElementById("search-count");
+let marks = [];
+let markIdx = -1;
+
+function clearHighlights() {
+  document.querySelectorAll("mark.search-hl").forEach(m => {
+    const p = m.parentNode;
+    p.replaceChild(document.createTextNode(m.textContent), m);
+    p.normalize();
+  });
+  marks = [];
+  markIdx = -1;
+}
+
+function doSearch(q) {
+  clearHighlights();
+  q = q.trim();
+  if (!q) {
+    searchNav.style.display = "none";
+    return;
+  }
+  const root = document.getElementById("article-body");
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const tag = node.parentNode && node.parentNode.tagName;
+      if (tag === "SCRIPT" || tag === "STYLE") return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const qLower = q.toLowerCase();
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+  for (const node of textNodes) {
+    const val = node.nodeValue;
+    const lower = val.toLowerCase();
+    let pos = lower.indexOf(qLower);
+    if (pos === -1) continue;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    while (pos !== -1) {
+      if (pos > last) frag.appendChild(document.createTextNode(val.slice(last, pos)));
+      const mk = document.createElement("mark");
+      mk.className = "search-hl";
+      mk.textContent = val.slice(pos, pos + q.length);
+      frag.appendChild(mk);
+      marks.push(mk);
+      last = pos + q.length;
+      pos = lower.indexOf(qLower, last);
+    }
+    if (last < val.length) frag.appendChild(document.createTextNode(val.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+
+  searchNav.style.display = "flex";
+  if (marks.length > 0) {
+    jumpMark(0);
+  } else {
+    searchCount.textContent = "0 个匹配";
+  }
+}
+
+function jumpMark(idx) {
+  if (!marks.length) return;
+  if (markIdx >= 0 && marks[markIdx]) marks[markIdx].classList.remove("current");
+  markIdx = (idx + marks.length) % marks.length;
+  const target = marks[markIdx];
+  target.classList.add("current");
+  target.scrollIntoView({ behavior: "smooth", block: "center" });
+  searchCount.textContent = `${markIdx + 1} / ${marks.length}`;
+}
+
+let searchTimer = null;
+searchInput.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => doSearch(searchInput.value), 220);
+});
+searchInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    if (marks.length) jumpMark(e.shiftKey ? markIdx - 1 : markIdx + 1);
+  } else if (e.key === "Escape") {
+    searchInput.value = "";
+    doSearch("");
+  }
+});
+document.getElementById("search-next").addEventListener("click", () => jumpMark(markIdx + 1));
+document.getElementById("search-prev").addEventListener("click", () => jumpMark(markIdx - 1));
+document.getElementById("search-clear").addEventListener("click", () => {
+  searchInput.value = "";
+  doSearch("");
+});
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
