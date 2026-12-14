@@ -450,9 +450,9 @@ body.recite-mode .hero strong, body.recite-mode .q-stem strong {
   <div class="container" id="content-root">
 
     <section class="hero">
-      <span class="hero-tag">Web前端 / iOS / Android → 金融级后端架构跃迁指南</span>
-      <h1>后端开发完整知识体系 × 央行/外汇交易中心金融系统专攻</h1>
-      <p>以前你站在<strong>客户端视角</strong>发出一个 <code>fetch()</code> / <code>OkHttp</code> / <code>URLSession</code> 请求，等着收 JSON 渲染页面；现在我们把视角切到<strong>机房内部</strong>，从流量入口、并发线程、通信协议、缓存消息队列、微服务 K8s，一直讲到<strong>金融级零差错账务、容灾与央行合规</strong>。既帮你彻底搭起后端知识大厦，又直接打通 2027 央行笔试核心考点与面试加分项！</p>
+      <span class="hero-tag">Web前端 / iOS / Android → 金融级后端深度精讲版（建议 1.5~2 天吃透）</span>
+      <h1>后端开发完整知识体系 × 央行/外汇交易中心金融系统深度教程</h1>
+      <p>以前你站在<strong>客户端视角</strong>发出一个 <code>fetch()</code> / <code>OkHttp</code> / <code>URLSession</code> 请求，等着收 JSON 渲染页面；本教程<strong>彻底拆开后端机房里的每一个黑盒</strong>——配齐真实 Nginx/K8s/Docker/Java/Lua/FIX 报文代码、一致性哈希与 MQ/JVM/两地三中心 SVG 原理图、Redis 分布式锁 4 代演进踩坑史、TCC 空回滚与防悬挂、QPS 容量手算与 CPU 100% 排障实战，保证读完真正<strong>从底层原理理解透彻</strong>！</p>
       <div class="pill-row">
         <span>🌉 客户端→后端思维桥接</span>
         <span>🗺️ 完整分层 SVG 架构全景图</span>
@@ -658,6 +658,71 @@ body.recite-mode .hero strong, body.recite-mode .q-stem strong {
           <li><strong>Reactor 线程模型（Netty 核心）</strong>：把活分成两拨人——<strong>Boss 线程组</strong>只负责接客建连接（Accept），<strong>Worker 线程组</strong>负责 epoll 读写编解码，耗时 DB/业务逻辑甩给后面的<strong>业务线程池</strong>，彻底不阻塞网络收发！<strong>外汇交易中心高频行情推送与低时延 FIX 网关底层清一色采用类似架构。</strong></li>
         </ul>
       </div>
+
+      <h3>1.4 【深度精讲】看懂真实 Nginx 配置、一致性哈希环图解与 epoll 内核三函数</h3>
+      <h4>① 真实生产机房的 Nginx 反向代理 + 负载均衡 + 限流配置长什么样？</h4>
+      <div class="code-block">
+        <div class="code-head"><span>nginx.conf 生产极简实战（每一行都是真实后端日常！）</span></div>
+<pre><span class="com"># 1. 定义限流区：按客户端 IP 限制每秒最多 20 次请求，防恶意刷接口</span>
+limit_req_zone $binary_remote_addr zone=api_limit:10m rate=20r/s;
+
+<span class="com"># 2. 定义后端业务服务器集群（加权轮询 + 健康检查）</span>
+upstream fx_trade_cluster {
+    server 10.0.1.11:8080 weight=<span class="num">3</span> max_fails=<span class="num">3</span> fail_timeout=30s;  <span class="com"># 性能强，分 3/5 流量</span>
+    server 10.0.1.12:8080 weight=<span class="num">2</span> max_fails=<span class="num">3</span> fail_timeout=30s;  <span class="com"># 连续失败3次摘除30秒</span>
+    server 10.0.1.13:8080 backup;                                  <span class="com"># 仅前两台全挂时启用的热备</span>
+}
+
+server {
+    listen <span class="num">443</span> ssl http2;                      <span class="com"># 开启 HTTPS + HTTP/2 多路复用</span>
+    server_name api.cfets-demo.cn;
+
+    location /api/trade/ {
+        limit_req zone=api_limit burst=<span class="num">10</span> nodelay;  <span class="com"># 令牌桶突发允许 10 个，超出直接返回 503</span>
+        proxy_pass http://fx_trade_cluster;         <span class="com"># 反向代理转发给上面定义的后端集群</span>
+        proxy_set_header X-Real-IP $remote_addr;    <span class="com"># 透传真实客户端 IP（否则后端看到的都是 Nginx 的 IP！）</span>
+        proxy_connect_timeout 2s;                   <span class="com"># 必须设超时，防止后端卡死拖垮 Nginx</span>
+        proxy_read_timeout    5s;
+    }
+}</pre>
+      </div>
+
+      <h4>② 彻底看懂「一致性哈希（Consistent Hashing）」为什么能防缓存扩容雪崩</h4>
+      <p>假设有 3 台 Redis 缓存服务器（Node 0/1/2），原本用 <code>hash(key) % 3</code> 决定数据放哪台。现在业务火了，加 1 台变成 4 台（<code>hash(key) % 4</code>）：你会发现原来 <code>hash=5</code> 的数据 <code>5%3=2</code> 变成了 <code>5%4=1</code>，<strong>约 75% 的缓存全部瞬间找不到（集体失效 → 缓存雪崩打爆数据库）！</strong>而一致性哈希把 0 ~ 2<sup>32</sup>-1 弯成一个圆环：</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 740 210" width="720" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+          <!-- Circle ring -->
+          <circle cx="155" cy="105" r="78" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6,4"/>
+          <text x="155" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">0 ~ 2³²-1</text>
+          <text x="155" y="119" text-anchor="middle" font-size="11" fill="#64748b">顺时针找最近节点</text>
+          <!-- Nodes on ring -->
+          <circle cx="155" cy="27" r="14" fill="#2563eb"/><text x="155" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">N1</text>
+          <circle cx="228" cy="134" r="14" fill="#2563eb"/><text x="228" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">N2</text>
+          <circle cx="82" cy="134" r="14" fill="#2563eb"/><text x="82" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">N3</text>
+          <!-- New Node N4 -->
+          <circle cx="222" cy="64" r="13" fill="#10b981" stroke="#065f46" stroke-width="2"/><text x="222" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">新N4</text>
+          <!-- Keys -->
+          <circle cx="195" cy="39" r="5" fill="#dc2626"/><text x="198" y="25" font-size="10.5" font-weight="700" fill="#dc2626">K1(受影响)</text>
+          <circle cx="155" cy="183" r="5" fill="#059669"/><text x="155" y="200" text-anchor="middle" font-size="10.5" fill="#059669">K2(仍归N3,不受影响!)</text>
+
+          <!-- Right explanation box -->
+          <rect x="290" y="18" width="435" height="174" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="310" y="45" font-size="13" font-weight="700" fill="#1e3a8a">✨ 新增一台服务器 N4 到环上（在 N1 和 N2 之间）：</text>
+          <text x="310" y="72" font-size="12" fill="#1e293b">1. 只有落在 N1 → N4 这一小段弧上的数据（如 K1），顺时针会改归 N4；</text>
+          <text x="310" y="96" font-size="12" fill="#1e293b">2. 环上其余 N4→N2、N2→N3、N3→N1 上的所有数据（如 K2）<tspan font-weight="700" fill="#047857">原封不动！</tspan></text>
+          <text x="310" y="122" font-size="12" fill="#1e293b">3. <tspan font-weight="700" fill="#b45309">虚拟节点（Virtual Nodes）</tspan>：如果只有 3 台机器，可能凑巧挤在环的</text>
+          <text x="310" y="142" font-size="12" fill="#1e293b">   同一侧导致负载极不均匀。给每台物理机在环上映射 100~200 个虚拟</text>
+          <text x="310" y="162" font-size="12" fill="#1e293b">   分身（N1#1, N1#2...），整圈瞬间极其均匀！</text>
+        </svg>
+        <div class="svg-caption">图 1-1：一致性哈希环 + 虚拟节点原理（Redis Cluster、分布式存储、Nginx 哈希路由核心底座）</div>
+      </div>
+
+      <h4>③ 拆开 Linux <code>epoll</code> 黑盒：3 个系统调用是怎么跑起来的？</h4>
+      <ol>
+        <li><strong><code>epoll_create()</code></strong>：在 Linux 内核开辟一块事件表空间，里面包含一棵<strong>红黑树</strong>（存放你关注的所有客户端 Socket）和一个<strong>就绪双向链表</strong>（存放刚收到数据的活跃 Socket）；</li>
+        <li><strong><code>epoll_ctl(ADD/DEL)</code></strong>：每来一个新客户端连接，只做一次 O(log n) 注册挂到红黑树上，并给网卡驱动绑定一个<strong>回调函数</strong>（以后再也不用像 <code>select</code> 那样每次重复把几万个 fd 从用户态拷贝进内核态！）；</li>
+        <li><strong><code>epoll_wait()</code></strong>：当网卡收到某客户端的数据包触发硬件中断时，内核自动执行回调把该 Socket 扔进<strong>就绪双向链表</strong>；你的后端事件循环线程调 <code>epoll_wait()</code> <strong>直接领走这个非空链表（O(1)）</strong>精准处理，零无效空转！</li>
+      </ol>
     </section>
 
     <!-- ======================== LESSON 2 ======================== -->
@@ -739,6 +804,81 @@ body.recite-mode .hero strong, body.recite-mode .q-stem strong {
           </ul>
         </li>
       </ol>
+
+      <h3>2.4 【深度精讲】CPU 缓存可见性、CAS 与 ABA 问题、JVM 分代 GC 图解与真实分层代码</h3>
+
+      <h4>① 为什么没加 <code>volatile</code> 会死循环？+ CAS 底层与 ABA 坑点</h4>
+      <ul>
+        <li><strong>CPU 多级缓存引发的“可见性 Bug”</strong>：现代服务器有 16/64 个 CPU 核心，每个核心有私有的高速 L1/L2 Cache。线程 A 在核 1 上把 <code>flag = true</code> 改完，可能还暂存在核 1 缓存里没刷回主内存；核 2 上的线程 B 一直死读自己 L1 缓存里的旧值 <code>false</code>，导致死循环！加上 <strong><code>volatile</code></strong> 会在指令里插入<strong>内存屏障</strong>，强制写后立刻刷回主存并让其他核的缓存失效重读。</li>
+        <li><strong>CAS（无锁乐观并发）怎么干活？+ 什么是 ABA 问题？</strong>
+          <br>CAS 指令 <code>CAS(内存地址V, 期望旧值A, 新值B)</code> 由 CPU 硬件单条原子指令完成：“只有当 V 当前真的等于 A 时，才把它改成 B，否则失败重试（自旋）”。
+          <br><strong>ABA 问题真实案例</strong>：账户原本有 <code>100</code> 元，线程 1 想扣 50（期望旧值 100），刚停顿了一下；线程 2 扣了 50 变成 50，紧接着线程 3 又充了 50 变回 100。线程 1 醒来一看“哦还是 100 没变过”，继续执行！虽然金额巧合对上，但在链表指针或订单状态流转场景会引发致命逻辑错乱。<strong>解法</strong>：加单调递增版本号（Java <code>AtomicStampedReference</code> / 数据库 <code>version</code> 列），变成 <code>100(v1) → 50(v2) → 100(v3)</code>，版本号一比就穿帮！
+        </li>
+        <li><strong>线程池大小怎么定（经验公式，面试必问！）</strong>：
+          <ul>
+            <li><strong>CPU 密集型</strong>（如国密加解密、复杂定价计算，CPU 一直满转）：线程数 ≈ <strong><code>CPU 核数 + 1</code></strong>（开太多线程反而频繁上下文切换更慢）；</li>
+            <li><strong>I/O 密集型</strong>（大部分业务后端，90% 时间都在等数据库/Redis/RPC 返回）：线程数 ≈ <strong><code>2 × CPU 核数</code></strong>（或精确公式 <code>核数 × (1 + 等待时间 / 计算时间)</code>），并配合压测微调。</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4>② 一张 SVG 看懂 JVM 分代内存与 GC 为什么会引起 STW 卡顿</h4>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 195" width="740" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+          <rect x="10" y="14" width="430" height="142" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="225" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">新生代 Young Generation（约占堆 1/3 · 复制算法）</text>
+          <rect x="26" y="50" width="215" height="90" rx="7" fill="#fff" stroke="#60a5fa"/>
+          <text x="133" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Eden 伊甸园区 (80%)</text>
+          <text x="133" y="99" text-anchor="middle" font-size="11" fill="#475569">绝大多数 new 出的临时对象</text>
+          <text x="133" y="117" text-anchor="middle" font-size="10.5" fill="#047857">98% 用完即死（朝生夕死）</text>
+
+          <rect x="255" y="50" width="80" height="90" rx="7" fill="#fff" stroke="#60a5fa"/>
+          <text x="295" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">S0 (10%)</text>
+          <text x="295" y="106" text-anchor="middle" font-size="10" fill="#64748b">幸存区From</text>
+
+          <rect x="347" y="50" width="80" height="90" rx="7" fill="#fff" stroke="#60a5fa"/>
+          <text x="387" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">S1 (10%)</text>
+          <text x="387" y="106" text-anchor="middle" font-size="10" fill="#64748b">幸存区To</text>
+
+          <!-- Old Gen -->
+          <rect x="462" y="14" width="288" height="142" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+          <text x="606" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">老年代 Old Generation（约占堆 2/3）</text>
+          <rect x="478" y="50" width="256" height="90" rx="7" fill="#fff" stroke="#f59e0b"/>
+          <text x="606" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">标记-清除 / 标记-整理算法</text>
+          <text x="606" y="98" text-anchor="middle" font-size="11" fill="#475569">躲过 15 次 Minor GC 或超大对象晋升于此</text>
+          <text x="606" y="119" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">老年代满 → 触发 Full GC（STW 数百毫秒！）</text>
+
+          <text x="380" y="180" text-anchor="middle" font-size="11.8" fill="#475569">💡 堆外另有：线程私有「虚拟机栈(存局部变量/方法调用帧)」与「元空间 Metaspace(存类定义)」</text>
+        </svg>
+        <div class="svg-caption">图 2-1：为什么 Minor GC 极快（只复制 2% 活对象），而 Full GC 是金融低时延交易系统的头号性能杀手</div>
+      </div>
+
+      <h4>③ 真实金融后端三层代码骨架（看看前端调的接口在后端究竟怎么写！）</h4>
+      <div class="code-block">
+        <div class="code-head"><span>标准 Spring Boot / 通用后端三层结构示例（交易下单）</span></div>
+<pre><span class="com">// ① Controller 层：只管接参数、校验、返回 VO，绝不写业务逻辑</span>
+@PostMapping(<span class="str">"/api/v1/fx/order"</span>)
+<span class="kw">public</span> ApiResp&lt;OrderVO&gt; createOrder(@Valid @RequestBody CreateOrderDTO dto) {
+    OrderVO vo = tradeService.placeOrder(dto);
+    <span class="kw">return</span> ApiResp.ok(vo);
+}
+
+<span class="com">// ② Service 业务层：掌控幂等、风控、核心逻辑与 @Transactional 数据库事务边界</span>
+@Transactional(rollbackFor = Exception.class)
+<span class="kw">public</span> OrderVO placeOrder(CreateOrderDTO dto) {
+    <span class="com">// 1. 幂等校验（防客户端弱网重复提交）</span>
+    <span class="kw">if</span> (orderDao.existsByReqId(dto.getRequestId())) <span class="kw">return</span> orderDao.findByReqId(dto.getRequestId());
+    <span class="com">// 2. 调风控 RPC 校验机构授信额度</span>
+    riskRpcClient.checkQuota(dto.getOrgId(), dto.getAmount());
+    <span class="com">// 3. 乐观锁冻结余额 + 插入订单流水（在同一数据库事务内，失败全回滚！）</span>
+    <span class="kw">int</span> rows = accountDao.freezeBalance(dto.getOrgId(), dto.getAmount());
+    <span class="kw">if</span> (rows == <span class="num">0</span>) <span class="kw">throw new</span> BizException(<span class="str">"余额不足或并发冲突"</span>);
+    orderDao.insert(OrderDO.from(dto));
+    <span class="com">// 4. 事务提交后发 MQ 异步通知清结算与行情推送</span>
+    mqProducer.sendAfterCommit(<span class="str">"fx_order_created"</span>, dto.getRequestId());
+    <span class="kw">return</span> OrderVO.success(dto.getRequestId());
+}</pre>
+      </div>
     </section>
 
     <!-- ======================== LESSON 3 ======================== -->
@@ -800,6 +940,54 @@ Headers:
   X-Signature:  SM2_Sign(org_priv_key,  <span class="com">// ③ 国密 SM2 数字签名：用机构私钥对“参数+时间戳+Nonce”签名</span>
                 SM3(body + ts + nonce)) <span class="com">//    后端用机构公钥验签 → 改1个小数点立刻验签失败 + 不可抵赖！</span>
 Transport: 国密 TLS 双向认证（mTLS） + 敏感字段 SM4 加密</pre>
+      </div>
+
+      <h3>3.3 【深度精讲】剥开 RPC 黑盒、解剖真实 FIX 报文、JWT 三段与 RBAC 表设计</h3>
+
+      <h4>① RPC 到底怎么把“跨机器网络调用”伪装成“本地函数调用”？（6 步拆解！）</h4>
+      <p>你看到代码里写了一句 <code>riskRpcClient.checkQuota(orgId, amt)</code>，背后框架自动帮你干了 6 件事：</p>
+      <ol>
+        <li><strong>动态代理（Proxy）</strong>：<code>riskRpcClient</code> 其实是个框架生成的假代理对象，拦住你的方法调用，拿到类名、方法名和参数；</li>
+        <li><strong>服务发现 + 负载均衡</strong>：去注册中心（Nacos）查 <code>risk-service</code> 现在活着的 IP 列表，按策略选 1 台（如 <code>10.0.2.8:9090</code>）；</li>
+        <li><strong>二进制序列化（Protobuf）</strong>：把参数对象压成极紧凑的二进制字节流（比 JSON 小 60%+，解析快 5 倍）；</li>
+        <li><strong>自定义协议帧头（防 TCP 粘包/拆包！）</strong>：TCP 是无边界字节流，连续发两个包可能粘在一起！所以在 Body 前加上固定帧头 <code>[魔数 2B | 协议版本 1B | 序列号 8B | Body长度 4B | Body字节]</code>，接收方先读长度字段再精准切包；</li>
+        <li><strong>Netty 异步收发</strong>：复用已建立好的 TCP 长连接发出去，当前线程挂起等待对应 <code>序列号</code> 的回包；</li>
+        <li><strong>服务端解码反射执行</strong>：对端收到后反序列化、用反射调真实 <code>RiskServiceImpl.checkQuota()</code>，把结果序列化原路发回！</li>
+      </ol>
+
+      <h4>② 亲眼看懂一条真实的外汇交易 FIX 4.4 报文（面试外汇交易中心极加分！）</h4>
+      <div class="code-block">
+        <div class="code-head"><span>一条真实银行间即期外汇买入下单 FIX 报文（分隔符原为 ASCII SOH 0x01，展示用 |）</span></div>
+<pre>8=FIX.4.4 | 35=D | 49=ICBC_SH | 56=CFETS | 34=1082 | 11=ORD20261214001 | 55=USD/CNY | 54=1 | 38=1000000 | 44=7.1850 | 10=219</pre>
+      </div>
+      <ul>
+        <li><code>8=FIX.4.4</code>（协议版本） · <code>35=D</code>（消息类型：D=新下单 NewOrderSingle；8=成交回报；0=心跳）</li>
+        <li><code>49=ICBC_SH</code>（发送方：工行上海） · <code>56=CFETS</code>（接收方：中国外汇交易中心） · <code>34=1082</code>（严格递增报文序号，断线后靠它逐条补发绝不丢单！）</li>
+        <li><code>11=ORD...</code>（客户唯一单号，用于幂等） · <code>55=USD/CNY</code>（货币对） · <code>54=1</code>（买卖方向：1=买，2=卖） · <code>38=1000000</code>（数量 100 万美元） · <code>44=7.1850</code>（限价汇率） · <code>10=219</code>（报文校验和）</li>
+      </ul>
+
+      <h4>③ 拆开看真实 JWT 三段 + RBAC 标准 5 表设计</h4>
+      <div class="grid-2">
+        <div class="card">
+          <h4>🔑 JWT 三段结构真身</h4>
+          <p style="font-size:12.5px;word-break:break-all"><code>eyJhbGciOiJIUzI1NiJ9</code> . <code>eyJ1aWQiOjEwMSwicm9sZSI6InRyYWRlciIsImV4cCI6MTc5NzIwfQ</code> . <code>SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</code></p>
+          <ul style="font-size:13px">
+            <li><strong>Header</strong>（Base64）：<code>{"alg":"HS256"}</code>（算法名）</li>
+            <li><strong>Payload</strong>（Base64，<strong>纯明文！</strong>）：<code>{"uid":101,"role":"trader","exp":...}</code></li>
+            <li><strong>Signature</strong>：用服务端秘密密钥对前两段算签名 → 黑客只要把 <code>role</code> 改成 <code>admin</code>，签名立刻对不上被踢出！</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🏛️ RBAC 权限管理标准 5 张表</h4>
+          <ul style="font-size:13px">
+            <li><code>users</code>（用户表：张三）</li>
+            <li><code>roles</code>（角色表：交易员、复核员、审计员）</li>
+            <li><code>permissions</code>（权限表：<code>fx:order:create</code>、<code>fx:order:approve</code>）</li>
+            <li><code>user_roles</code>（用户↔角色多对多关联表）</li>
+            <li><code>role_permissions</code>（角色↔权限多对多关联表）</li>
+          </ul>
+          <p style="font-size:12.5px;color:var(--text-2)">👉 解耦人与权限，岗位轮换只需换角色，且可强约束<strong>“交易员”与“复核员”互斥（四眼原则）</strong>！</p>
+        </div>
       </div>
     </section>
 
@@ -866,6 +1054,91 @@ Transport: 国密 TLS 双向认证（mTLS） + 敏感字段 SM4 加密</pre>
         <li><strong>服务注册与发现（注册中心）</strong>：后端 20 台订单服务随时扩容、缩容、宕机换 IP，调用方绝不能把 IP 写死在代码里！服务启动时主动把自己的 <code>IP:Port</code> 注册到注册中心并定时发心跳续约，调用方从注册中心拉取健康实例列表做客户端负载均衡。</li>
         <li><strong>集中配置中心</strong>：以前改一个风控限额阈值要改代码、重新打包、重启 20 台机器；有了配置中心（如 Nacos / Apollo），管理员在后台点一下发布（经双人复核审批），所有后端实例<strong>秒级热更新内存配置（无需重启！）</strong>。</li>
       </ul>
+
+      <h3>4.4 【深度精讲】Redis 分布式锁 4 代演进史、MQ 内部架构图与 RocketMQ 事务消息</h3>
+
+      <h4>① 彻底悟透 Redis 分布式锁：看看前辈踩过的 4 个坑！</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>演进版本</th><th>当时怎么写的？</th><th>踩了什么致命大坑？</th></tr></thead>
+          <tbody>
+            <tr class="warn-row"><td>V1（青铜）</td><td><code>SETNX lock_key 1</code> → 干活 → <code>DEL lock_key</code></td><td>干活中途服务器断电重启，没跑到 <code>DEL</code> → <strong>锁永久不释放，全网死锁！</strong></td></tr>
+            <tr class="warn-row"><td>V2（白银）</td><td><code>SETNX lock_key 1</code> 紧接着 <code>EXPIRE lock_key 30</code></td><td>两条命令<strong>不原子</strong>！刚执行完 <code>SETNX</code> 就断电，依然没设上过期时间 → 照样死锁！</td></tr>
+            <tr class="warn-row"><td>V3（黄金）</td><td>一条原子命令 <code>SET lock_key 1 NX PX 30000</code></td><td>线程 A 业务卡顿跑了 35 秒，第 30 秒锁自动过期被线程 B 抢到；第 35 秒 A 跑完执行 <code>DEL</code>，<strong>把线程 B 的锁给误删了！</strong></td></tr>
+            <tr class="hl-row"><td><strong>V4（生产王者）</strong></td><td><code>SET lock_key &lt;唯一UUID&gt; NX PX 30000</code> + <strong>Watchdog 自动续期</strong> + <strong>Lua 原子校验解锁</strong></td><td>✅ 彻底解决死锁、超时与误删！</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><span>V4 解锁必备 Lua 脚本（Redis 单线程原子执行，校验与删除不可分割）</span></div>
+<pre><span class="kw">if</span> redis.call(<span class="str">"get"</span>, KEYS[<span class="num">1</span>]) == ARGV[<span class="num">1</span>] <span class="kw">then</span>   <span class="com">-- 只有锁里存的 UUID 是我自己的</span>
+    <span class="kw">return</span> redis.call(<span class="str">"del"</span>, KEYS[<span class="num">1</span>])          <span class="com">-- 才允许删锁！</span>
+<span class="kw">else</span>
+    <span class="kw">return</span> <span class="num">0</span>                                   <span class="com">-- 锁早就不是我的了，严禁乱删！</span>
+<span class="kw">end</span></pre>
+      </div>
+
+      <h4>② 一张 SVG 看懂消息队列核心模型：Topic、Partition、Offset 与消费组（Consumer Group）</h4>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 220" width="740" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+          <defs>
+            <marker id="amq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+            </marker>
+          </defs>
+          <!-- Producer -->
+          <rect x="14" y="68" width="118" height="76" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="73" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">交易服务</text>
+          <text x="73" y="118" text-anchor="middle" font-size="11" fill="#475569">Producer 生产者</text>
+
+          <line x1="132" y1="92" x2="180" y2="62" stroke="#d97706" stroke-width="1.8" marker-end="url(#amq)"/>
+          <line x1="132" y1="120" x2="180" y2="148" stroke="#d97706" stroke-width="1.8" marker-end="url(#amq)"/>
+
+          <!-- Topic & Partitions -->
+          <rect x="184" y="18" width="266" height="178" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+          <text x="317" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Topic: fx_deal_topic（顺序追加磁盘日志）</text>
+
+          <text x="196" y="66" font-size="11" font-weight="700" fill="#b45309">Partition 0:</text>
+          <rect x="266" y="51" width="38" height="24" fill="#fef3c7" stroke="#d97706"/><text x="285" y="67" text-anchor="middle" font-size="10.5">off=0</text>
+          <rect x="304" y="51" width="38" height="24" fill="#fef3c7" stroke="#d97706"/><text x="323" y="67" text-anchor="middle" font-size="10.5">off=1</text>
+          <rect x="342" y="51" width="38" height="24" fill="#fde68a" stroke="#d97706"/><text x="361" y="67" text-anchor="middle" font-size="10.5">off=2</text>
+          <rect x="380" y="51" width="52" height="24" fill="#fff" stroke="#d97706" stroke-dasharray="3,2"/><text x="406" y="67" text-anchor="middle" font-size="10">新追加→</text>
+
+          <text x="196" y="148" font-size="11" font-weight="700" fill="#b45309">Partition 1:</text>
+          <rect x="266" y="133" width="38" height="24" fill="#fef3c7" stroke="#d97706"/><text x="285" y="149" text-anchor="middle" font-size="10.5">off=0</text>
+          <rect x="304" y="133" width="38" height="24" fill="#fef3c7" stroke="#d97706"/><text x="323" y="149" text-anchor="middle" font-size="10.5">off=1</text>
+          <rect x="342" y="133" width="38" height="24" fill="#fde68a" stroke="#d97706"/><text x="361" y="149" text-anchor="middle" font-size="10.5">off=2</text>
+          <rect x="380" y="133" width="52" height="24" fill="#fff" stroke="#d97706" stroke-dasharray="3,2"/><text x="406" y="149" text-anchor="middle" font-size="10">新追加→</text>
+          <text x="317" y="182" text-anchor="middle" font-size="10.5" fill="#78350f">同一账户按 account_id % 2 固定落入同一分区保序！</text>
+
+          <!-- Consumer Groups -->
+          <line x1="450" y1="63" x2="496" y2="55" stroke="#059669" stroke-width="1.6" marker-end="url(#amq)"/>
+          <line x1="450" y1="145" x2="496" y2="95" stroke="#059669" stroke-width="1.6" marker-end="url(#amq)"/>
+          <line x1="450" y1="145" x2="496" y2="165" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#amq)"/>
+
+          <rect x="500" y="20" width="246" height="92" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+          <text x="623" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">消费组 A：清算系统（组内互斥分摊）</text>
+          <rect x="514" y="48" width="104" height="26" rx="5" fill="#fff" stroke="#6ee7b7"/><text x="566" y="65" text-anchor="middle" font-size="10.5">节点A1 ← 读P0</text>
+          <rect x="628" y="48" width="104" height="26" rx="5" fill="#fff" stroke="#6ee7b7"/><text x="680" y="65" text-anchor="middle" font-size="10.5">节点A2 ← 读P1</text>
+          <text x="623" y="96" text-anchor="middle" font-size="10" fill="#047857">每条成交记录清算组只消费 1 次！</text>
+
+          <rect x="500" y="128" width="246" height="68" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+          <text x="623" y="149" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">消费组 B：监管审计系统（独立广播）</text>
+          <text x="623" y="170" text-anchor="middle" font-size="10.5" fill="#475569">独立维护自己的 Offset，完整收到同一份成交！</text>
+          <text x="623" y="186" text-anchor="middle" font-size="10" fill="#6d28d9">→ 实现“一发多收、零耦合扩展”！</text>
+        </svg>
+        <div class="svg-caption">图 4-1：理解了「组内负载均衡、组间广播独立 Offset」，你就彻底理解了 Kafka / RocketMQ 的灵魂！</div>
+      </div>
+
+      <h4>③ RocketMQ 事务消息：如何彻底解决“扣数据库成功，但发 MQ 消息网络断了”？</h4>
+      <p>普通写法里，本地数据库事务和发 MQ 消息是两个独立系统，无论先写库再发 MQ，还是先发 MQ 再写库，中间只要断电就会出现“钱扣了但没通知清算”或“没扣钱却通知清算了”。<strong>RocketMQ 事务消息 6 步解法</strong>：</p>
+      <ol>
+        <li>交易服务先向 RocketMQ 发一条<strong>半消息（Half Message）</strong>（存入 MQ，但<strong>对下游消费者暂时不可见！</strong>）；</li>
+        <li>MQ 回复“半消息收到 OK” → 交易服务再安心执行本地数据库事务（扣款+插订单）；</li>
+        <li>本地 DB 事务成功 → 发 <strong>Commit</strong> 指令给 MQ → 半消息立刻变成正式消息供下游消费；若本地 DB 失败 → 发 <strong>Rollback</strong> 销毁半消息；</li>
+        <li><strong>终极兜底（定时回查）</strong>：万一交易服务刚提交完 DB 就断电，没来得及发 Commit/Rollback 怎么办？RocketMQ 会定时回调交易服务的<strong>“本地事务状态回查接口”</strong>，交易服务查一下本地订单表发现已经入库，立刻回复 Commit 补发消息，确保 100% 最终一致！</li>
+      </ol>
+      <p><small>📌 <strong>顺带理解注册中心 CAP 选型</strong>：为什么微服务注册中心常用 <strong>AP 模式（如 Nacos AP / Eureka）</strong> 而少用强一致 CP（ZooKeeper）？因为发生机房网络闪断时，<strong>宁可让调用方暂时拿着 5 秒前的旧 IP 列表继续调用（可用性优先）</strong>，也绝不能像 ZooKeeper 那样为了重新选主而把整个注册中心卡住几十秒导致全站微服务拒绝服务！</small></p>
     </section>
 
     <!-- ======================== LESSON 5 ======================== -->
@@ -923,6 +1196,79 @@ Transport: 国密 TLS 双向认证（mTLS） + 敏感字段 SM4 加密</pre>
           </div>
         </li>
       </ul>
+
+      <h3>5.3 【深度精讲】看懂 K8s 生产集群架构图、真实 YAML 与 Dockerfile</h3>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 215" width="740" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+          <defs>
+            <marker id="ak8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <!-- Master Control Plane -->
+          <rect x="12" y="14" width="230" height="186" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+          <text x="127" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">Master 控制平面（大脑）</text>
+          <rect x="26" y="48" width="202" height="28" rx="6" fill="#fff" stroke="#c4b5fd"/><text x="127" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#4c1d95">API Server（唯一控制入口）</text>
+          <rect x="26" y="84" width="96" height="44" rx="6" fill="#fff" stroke="#c4b5fd"/><text x="74" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">etcd</text><text x="74" y="119" text-anchor="middle" font-size="9.5" fill="#64748b">Raft 状态库</text>
+          <rect x="132" y="84" width="96" height="44" rx="6" fill="#fff" stroke="#c4b5fd"/><text x="180" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">Scheduler</text><text x="180" y="119" text-anchor="middle" font-size="9.5" fill="#64748b">挑选空闲节点</text>
+          <rect x="26" y="138" width="202" height="48" rx="6" fill="#fff" stroke="#c4b5fd"/><text x="127" y="157" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">Controller Manager</text><text x="127" y="174" text-anchor="middle" font-size="9.8" fill="#475569">巡检：少1个Pod立刻重建补齐！</text>
+
+          <!-- Traffic Flow into Worker Nodes -->
+          <rect x="278" y="14" width="470" height="186" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="513" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">Worker 工作节点群（真正跑业务的服务器）</text>
+
+          <rect x="294" y="68" width="84" height="58" rx="7" fill="#eff6ff" stroke="#2563eb"/><text x="336" y="93" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">Ingress</text><text x="336" y="110" text-anchor="middle" font-size="9.5" fill="#475569">域名/TLS入口</text>
+          <line x1="378" y1="97" x2="408" y2="97" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ak8)"/>
+
+          <rect x="412" y="68" width="92" height="58" rx="7" fill="#fffbeb" stroke="#d97706"/><text x="458" y="93" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Service</text><text x="458" y="110" text-anchor="middle" font-size="9.5" fill="#475569">固定虚拟IP/LB</text>
+          <line x1="504" y1="84" x2="544" y2="68" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ak8)"/>
+          <line x1="504" y1="97" x2="544" y2="104" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ak8)"/>
+          <line x1="504" y1="110" x2="544" y2="140" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ak8)"/>
+
+          <rect x="548" y="48" width="184" height="32" rx="6" fill="#fff" stroke="#10b981"/><text x="640" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Pod #1（fx-trade:v2 · 10.244.1.5）</text>
+          <rect x="548" y="88" width="184" height="32" rx="6" fill="#fff" stroke="#10b981"/><text x="640" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Pod #2（fx-trade:v2 · 10.244.2.8）</text>
+          <rect x="548" y="128" width="184" height="32" rx="6" fill="#fff" stroke="#10b981"/><text x="640" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Pod #3（fx-trade:v2 · 10.244.3.2）</text>
+          <text x="513" y="184" text-anchor="middle" font-size="10.5" fill="#047857">每台宿主机驻守 kubelet（管容器启停） + kube-proxy（维护 Service 转发规则）</text>
+
+          <line x1="242" y1="106" x2="274" y2="106" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#ak8)"/>
+        </svg>
+        <div class="svg-caption">图 5-1：Kubernetes 声明式运维核心——你只需写 YAML 告诉大脑“我要 3 个副本”，它 24 小时自动巡检拉齐！</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="code-block" style="margin:0">
+          <div class="code-head"><span>1. Dockerfile 逐行看懂（分层只读镜像）</span></div>
+<pre><span class="com"># 基础镜像层（所有Java服务共享这一层，极省磁盘）</span>
+<span class="kw">FROM</span> eclipse-temurin:17-jre-alpine
+<span class="kw">WORKDIR</span> /app
+<span class="com"># 拷贝编译好的 Jar 包（只读新层）</span>
+<span class="kw">COPY</span> target/fx-trade.jar app.jar
+<span class="kw">EXPOSE</span> <span class="num">8080</span>
+<span class="com"># 启动容器时在顶部加一层可写层（写时复制 CoW）</span>
+<span class="kw">ENTRYPOINT</span> [<span class="str">"java"</span>,<span class="str">"-Xmx2g"</span>,<span class="str">"-jar"</span>,<span class="str">"app.jar"</span>]</pre>
+        </div>
+        <div class="code-block" style="margin:0">
+          <div class="code-head"><span>2. K8s Deployment YAML 逐行看懂</span></div>
+<pre><span class="kw">kind:</span> Deployment
+<span class="kw">metadata:</span> { name: fx-trade }
+<span class="kw">spec:</span>
+  <span class="kw">replicas:</span> <span class="num">3</span>                 <span class="com"># 始终维持 3 个 Pod</span>
+  <span class="kw">template:</span>
+    <span class="kw">spec:</span>
+      <span class="kw">containers:</span>
+      - <span class="kw">name:</span> fx-trade
+        <span class="kw">image:</span> registry/fx-trade:v2.1
+        <span class="kw">resources:</span>            <span class="com"># Cgroups 配额防抢爆宿主机</span>
+          <span class="kw">limits:</span> { cpu: <span class="str">"2"</span>, memory: <span class="str">"4Gi"</span> }
+        <span class="kw">readinessProbe:</span>       <span class="com"># 就绪探针：没就绪绝不切流量!</span>
+          <span class="kw">httpGet:</span> { path: /health, port: <span class="num">8080</span> }</pre>
+        </div>
+      </div>
+
+      <div class="box box-warn">
+        <div class="box-title">⚖️ 架构师清醒认知：单体拆微服务的 5 个真实代价（切忌盲目吹微服务！）</div>
+        <p style="margin-bottom:0">① 进程内函数调用（纳秒级）变成跨网络 RPC（毫秒级），<strong>延迟增加且可能超时失败</strong>；② 本地 ACID 事务失效，被迫引入复杂的<strong>分布式事务</strong>；③ 一个请求跨 10 个服务，<strong>日志排查必须上全链路追踪</strong>；④ 测试联调和 CI/CD 运维复杂度飙升；⑤ 存在服务雪崩风险。<strong>结论：只有业务体量大、团队协作拆分明确、且需要独立弹性扩缩容时才拆微服务！</strong></p>
+      </div>
     </section>
 
     <!-- ======================== LESSON 6 ======================== -->
@@ -988,6 +1334,96 @@ Transport: 国密 TLS 双向认证（mTLS） + 敏感字段 SM4 加密</pre>
           </ul>
         </li>
       </ul>
+
+      <h3>6.4 【深度精讲】复式记账手推、TCC 三大必杀坑防线、两地三中心防脑裂拓扑与撮合引擎</h3>
+
+      <h4>① 真实账本演示：「复式记账」与错账「红字冲正」到底怎么记？</h4>
+      <p>假设工行（账户 1001）以 <code>7.1850</code> 汇率买入 <code>100 万美元</code>（需付 <code>718.5 万人民币</code>），系统发现误录成了 <code>719.5 万</code>（多扣了 1 万），正确金融账务流水必须这样记（<strong>绝对不许 <code>UPDATE/DELETE</code> 第 1 笔！</strong>）：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>流水号</th><th>业务说明</th><th>借方（Debit，资金去向/扣减）</th><th>贷方（Credit，资金来源/增加）</th><th>金额（CNY）</th></tr></thead>
+          <tbody>
+            <tr><td>L001</td><td>原错账交易（保留不可删！）</td><td>工行人民币备付金户（-719.5万）</td><td>外汇交易清算过渡户（+719.5万）</td><td>7,195,000.00</td></tr>
+            <tr class="warn-row"><td><strong>L002</strong></td><td><strong>红字冲正（反向全额抵消 L001）</strong></td><td>外汇交易清算过渡户（-719.5万）</td><td>工行人民币备付金户（+719.5万）</td><td><strong>-7,195,000.00</strong></td></tr>
+            <tr class="hl-row"><td><strong>L003</strong></td><td><strong>补录正确交易分录</strong></td><td>工行人民币备付金户（-718.5万）</td><td>外汇交易清算过渡户（+718.5万）</td><td><strong>7,185,000.00</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><small>👉 结果：三笔合起来余额严丝合缝（-718.5万），而且央行审计员能把“几点几分谁录错了、几点几分谁审批冲正的”查得一清二楚！</small></p>
+
+      <h4>② 彻底吃透 TCC 分布式事务的「三大必杀坑」（笔面试高级拉分题！）</h4>
+      <p>TCC（Try 冻结余额 → Confirm 正式扣减 → Cancel 解冻回滚）在真实复杂网络下会出现 3 种诡异异常，<strong>只要建一张「事务状态控制表 <code>tcc_tx_log(tx_id, status)</code>」就能 100% 全部防死</strong>：</p>
+      <ol>
+        <li><strong>坑 1 — 幂等性（Confirm/Cancel 重复执行）</strong>：协调者发 Confirm 超时重发了第 2 次 → <strong>解法</strong>：执行前先查 <code>tcc_tx_log</code>，如果 <code>status</code> 已经是 <code>CONFIRMED</code> / <code>CANCELED</code>，直接返回成功不再扣第二次！</li>
+        <li><strong>坑 2 — 空回滚（Try 根本没执行，却先收到了 Cancel！）</strong>：原因：Try 请求在网络里堵车超时了，协调者触发全局回滚把 Cancel 发过来了！如果 Cancel 盲目执行“解冻 +1000”，没冻结却给用户白加了 1000 元！→ <strong>解法</strong>：Cancel 查 <code>tcc_tx_log</code> 发现<strong>根本没有 Try 的记录</strong>，于是<strong>不解冻资金，直接插入一条 <code>status = CANCELED</code> 的记录并返回成功</strong>！</li>
+        <li><strong>坑 3 — 防悬挂（Cancel 先做完了空回滚，迟到的 Try 包半分钟后突然到达！）</strong>：如果让迟到的 Try 冻结了用户 1000 元，后续再也不会有 Confirm/Cancel，这 1000 元就永久死冻！→ <strong>解法</strong>：Try 执行前先查 <code>tcc_tx_log</code>，发现<strong>已经存在 <code>status = CANCELED</code> 记录</strong>，直接拒绝执行 Try！</li>
+      </ol>
+
+      <h4>③ SVG 拓扑图：「两地三中心 + 第三独立仲裁节点防脑裂」全景</h4>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 225" width="740" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+          <defs>
+            <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+            </marker>
+            <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+            </marker>
+          </defs>
+          <!-- City A box -->
+          <rect x="12" y="14" width="486" height="196" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="255" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">同城（如上海 · 张江 + 外高桥，相距 30~60km，裸光纤 &lt; 2ms）</text>
+
+          <rect x="28" y="54" width="182" height="90" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="119" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">生产中心 A（主）</text>
+          <text x="119" y="96" text-anchor="middle" font-size="11" fill="#475569">承载 50% 双活流量</text>
+          <text x="119" y="114" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">主库 / Raft Leader</text>
+          <text x="119" y="132" text-anchor="middle" font-size="10" fill="#64748b">投票权: 1 票</text>
+
+          <rect x="300" y="54" width="182" height="90" rx="8" fill="#fff" stroke="#10b981" stroke-width="1.6"/>
+          <text x="391" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">同城双活中心 B</text>
+          <text x="391" y="96" text-anchor="middle" font-size="11" fill="#475569">承载 50% 双活流量</text>
+          <text x="391" y="114" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">强同步热备 (RPO = 0)</text>
+          <text x="391" y="132" text-anchor="middle" font-size="10" fill="#64748b">投票权: 1 票</text>
+
+          <!-- Sync arrow between A and B -->
+          <line x1="210" y1="96" x2="298" y2="96" stroke="#059669" stroke-width="2.4" marker-end="url(#ab)" marker-start="url(#ab)"/>
+          <text x="254" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">强同步复制</text>
+          <text x="254" y="112" text-anchor="middle" font-size="10.5" fill="#047857">RPO=0 / RTO秒级</text>
+
+          <!-- Third-party Witness -->
+          <rect x="164" y="158" width="182" height="40" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="255" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">⚖️ 第三独立仲裁节点 Witness</text>
+          <text x="255" y="191" text-anchor="middle" font-size="9.8" fill="#b91c1c">投票权: 1 票 → 2/3多数派防脑裂!</text>
+          <line x1="119" y1="144" x2="180" y2="158" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,2"/>
+          <line x1="391" y1="144" x2="330" y2="158" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,2"/>
+
+          <!-- Async arrow to Remote -->
+          <line x1="482" y1="98" x2="554" y2="98" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#aa)"/>
+          <text x="518" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">跨省异步</text>
+          <text x="518" y="113" text-anchor="middle" font-size="9.8" fill="#b45309">&gt;1000km</text>
+
+          <!-- City B Remote -->
+          <rect x="558" y="14" width="190" height="196" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+          <text x="653" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">异地灾备中心 C</text>
+          <text x="653" y="56" text-anchor="middle" font-size="10.5" fill="#78350f">（如北京/无锡/深圳）</text>
+          <rect x="572" y="70" width="162" height="122" rx="8" fill="#fff" stroke="#f59e0b"/>
+          <text x="653" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">应对城市级自然灾害</text>
+          <text x="653" y="118" text-anchor="middle" font-size="10.8" fill="#475569">• 异步复制不拖慢交易</text>
+          <text x="653" y="138" text-anchor="middle" font-size="10.8" fill="#475569">• RPO 秒~分钟级</text>
+          <text x="653" y="158" text-anchor="middle" font-size="10.8" fill="#475569">• 叠加离线空气隔离备份</text>
+          <text x="653" y="178" text-anchor="middle" font-size="10.5" fill="#dc2626">防勒索软件全网加密</text>
+        </svg>
+        <div class="svg-caption">图 6-1：金融核心“两地三中心”架构 — 为什么 A、B 专线断了不会脑裂？因为只有连得上仲裁节点凑够 2 票的那一侧才能继续写入！</div>
+      </div>
+
+      <h4>④ 外汇交易中心彩蛋：低时延「撮合引擎 OrderBook」核心数据结构长什么样？</h4>
+      <p>撮合引擎的核心规则就八个字：<strong>「价格优先，时间优先」</strong>！它在纯内存中维护两张实时订单簿：</p>
+      <ul>
+        <li><strong>买盘（Bid，谁出价高谁排最前）</strong>：按价格<strong>降序</strong>排（红黑树 / 跳表），同价格挂一个 <strong>FIFO 队列</strong>（先挂单先成交）；</li>
+        <li><strong>卖盘（Ask，谁要价低谁排最前）</strong>：按价格<strong>升序</strong>排，同价格挂 FIFO 队列；</li>
+        <li><strong>撮合瞬间</strong>：当买一价（最高买价）≥ 卖一价（最低卖价）时，单线程内存引擎<strong>零锁直接撮合成交</strong>，同时把成交事件通过 <strong>Disruptor 无锁环形队列</strong>异步扔给落盘线程和行情广播线程，单核每秒轻松撮合数十万笔！</li>
+      </ul>
     </section>
 
     <!-- ======================== LESSON 7 ======================== -->
@@ -1032,6 +1468,38 @@ Transport: 国密 TLS 双向认证（mTLS） + 敏感字段 SM4 加密</pre>
           </ol>
         </li>
       </ul>
+
+      <h3>7.3 【深度精讲】QPS 容量规划手算 &amp; 生产环境「CPU 100% / OOM」实战排障手册</h3>
+
+      <div class="box box-key">
+        <div class="box-title">🧮 后端容量规划手算模板（二八定律，面试架构设计常考！）</div>
+        <p><strong>题目</strong>：某金融平台预计每天有 <strong>500 万笔</strong>交易请求，单台 4核8G 服务器压测稳定扛 <strong>500 QPS</strong>，至少需要部署几台服务器？</p>
+        <ol style="margin-bottom:0">
+          <li><strong>套用二八定律算峰值 QPS</strong>（80% 的流量集中在 20% 的交易高峰时间内，1天 = 86,400 秒）：
+            <br><code>峰值 QPS = (5,000,000 × 80%) ÷ (86,400 × 20%) = 4,000,000 ÷ 17,280 ≈ <strong>232 QPS</strong></code>；</li>
+          <li><strong>按金融冗余标准预留安全余量</strong>（考虑早盘瞬间尖刺 × 3 倍峰值 + 同城双活单机房故障冗余 × 2）：
+            <br><code>目标容量 ≈ 232 × 3 ≈ 700 QPS</code> → 单机房至少 <code>⌈700 / 500⌉ = 2 台</code>（取 3 台更稳）→ <strong>同城双活共部署 6 台（每机房 3 台）</strong>，哪怕整个机房断电，另一机房 3 台依然稳稳扛住 1500 QPS！</li>
+          <li><strong>数据库连接池大小误区</strong>：连接池<strong>绝不是越大越好</strong>（开 500 个连接只会让 DB CPU 疯狂上下文切换反而变慢！），经典经验公式约为 <strong><code>CPU 核数 × 2 + 有效磁盘数</code></strong>（如 8 核 SSD 数据库，整个应用集群连它的活跃连接数控制在几十到百余即可）。</li>
+        </ol>
+      </div>
+
+      <h4>🔧 真实线上救急手册：半夜收到「服务器 CPU 飙升 100%」怎么 3 分钟抓出元凶？</h4>
+      <div class="code-block">
+        <div class="code-head"><span>Linux + JVM 线上 CPU 100% 精准排障 4 条救命命令（先止血切流，再留 1 台机器查！）</span></div>
+<pre><span class="com"># 第 1 步：找到占 CPU 最高的进程号 PID（假设查出是 Java 进程 12345）</span>
+top
+
+<span class="com"># 第 2 步：查该进程里到底是哪一个线程把 CPU 打满（记住最飙高的线程号 TID，如 12388）</span>
+top -Hp <span class="num">12345</span>
+
+<span class="com"># 第 3 步：把十进制线程号转成十六进制（因为 jstack 堆栈里线程号是 16 进制！12388 -> 0x3064）</span>
+printf <span class="str">"%x\n"</span> <span class="num">12388</span>
+
+<span class="com"># 第 4 步：导出线程堆栈并精准定位到具体哪一行代码！</span>
+jstack <span class="num">12345</span> | grep -A <span class="num">30</span> <span class="str">"0x3064"</span>
+<span class="com"># 👉 结果立见分晓：要么是业务代码里写了死循环/正则回溯爆炸，要么是 GC 线程在疯狂 Full GC（说明内存快 OOM 了！）</span></pre>
+      </div>
+      <p><small>💡 <strong>如果线上报 <code>OutOfMemoryError (OOM)</code> 怎么办？</strong> 启动参数务必提前配好 <code>-XX:+HeapDumpOnOutOfMemoryError</code>，发生 OOM 时自动把内存现场转储成 <code>.hprof</code> 文件，拖进 <strong>MAT / VisualVM</strong> 一眼就能看到哪个静态 <code>Map</code> 或未关闭的连接对象把内存吃光了！</small></p>
     </section>
 
     <!-- ======================== FINAL EXAM + INTERVIEW EDGE ======================== -->

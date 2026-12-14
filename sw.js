@@ -1,4 +1,4 @@
-const CACHE_NAME = "pboc-2027-cs-v1";
+const CACHE_NAME = "pboc-2027-cs-v2";
 const ASSETS = [
   "./",
   "./index.html",

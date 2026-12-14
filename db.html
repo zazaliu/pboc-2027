@@ -480,9 +480,9 @@ body.recite-mode .hero strong, body.recite-mode .q-stem strong {
   <div class="container" id="content-root">
 
     <section class="hero">
-      <span class="hero-tag">零基础保姆级专攻 · 无需任何前置知识</span>
-      <h1>零基础 3.5 小时通关「数据库系统」</h1>
-      <p>专为没有学过数据库的 2027 央行直属事业单位（外汇交易中心计算机岗）考生打造。抛弃晦涩课本定义，全部用<strong>银行与外汇交易真实小表 + SVG 结构图 + 交互式演示器 + 28 道带解析随堂自测</strong>手把手带你从 0 冲到考场拿高分！</p>
+      <span class="hero-tag">零基础保姆级深度精讲 · 建议花 1~1.5 天彻底吃透底层原理</span>
+      <h1>零基础深度通关「数据库系统」（原理 + 推演 + 实战全解）</h1>
+      <p>专为没有学过数据库的 2027 央行直属事业单位（外汇交易中心计算机岗）考生打造。<strong>绝不止步于概念速记</strong>，每一课都带你从“为什么会有这个设计”出发，配齐<strong>SQL 逐步中间表、找候选码神技、B+ 树容量手算与 EXPLAIN 诊断、MVCC ReadView 逐行推演、两阶段提交崩溃反证、缓存双写并发时序图</strong>与 28 道交互自测，让你真正理解而不是死背！</p>
       <div class="roadmap-pills">
         <span>✅ 第0-1课：表、键与约束（打地基）</span>
         <span>✅ 第2课：SQL 读写与 JOIN（必考）</span>
@@ -830,6 +830,57 @@ body.recite-mode .hero strong, body.recite-mode .q-stem strong {
         </li>
       </ol>
 
+      <h3>2.5 【深度精讲】看透 SQL 底层执行、子查询、CASE WHEN 与视图/存储过程</h3>
+      <h4>① 慢动作拆解：数据库到底是怎么一步步跑出结果的？</h4>
+      <p>以这条综合 SQL 为例：<code>SELECT o.city, COUNT(*) AS cnt, SUM(t.amount) AS total FROM orgs o INNER JOIN fx_trades t ON o.org_id = t.org_id WHERE t.status = 'SUCCESS' GROUP BY o.city HAVING SUM(t.amount) &gt;= 1000 ORDER BY total DESC;</code></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>执行步骤</th><th>执行了哪一句？</th><th>内存里的“中间虚拟表”变成了什么样？（拿第1课两张表手推！）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>第 1 步</strong></td><td><code>FROM orgs o INNER JOIN fx_trades t ON ...</code></td><td>先把两张表按 <code>org_id</code> 拼成一张 6 行的临时宽表（每行都有 <code>city, trade_id, amount, status</code>；没交易的 4号深圳招行直接丢掉）</td></tr>
+            <tr><td><strong>第 2 步</strong></td><td><code>WHERE t.status = 'SUCCESS'</code></td><td>把失败的那一行 <code>T04(上海, 200, FAIL)</code> 划掉，剩下 <strong>5 行</strong>（北京4行：500,300,800,400；上海1行：600）</td></tr>
+            <tr><td><strong>第 3 步</strong></td><td><code>GROUP BY o.city</code></td><td>把 5 行按 <code>city</code> 折成 <strong>2 个组</strong>：<code>北京组 [500,300,800,400]</code>、<code>上海组 [600]</code></td></tr>
+            <tr><td><strong>第 4 步</strong></td><td><code>HAVING SUM(t.amount) &gt;= 1000</code></td><td>算每组总额：北京=2000(留✓)，上海=600(删✗)，只剩 <strong>1 个组（北京）</strong></td></tr>
+            <tr><td><strong>第 5 步</strong></td><td><code>SELECT ... ORDER BY ...</code></td><td>挑出要显示的 3 列并起别名：输出 <code>(北京, 4, 2000)</code>，再排序返回！</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>② 进阶高频 SQL 写法（子查询 IN vs EXISTS、CASE WHEN 条件统计、自连接）</h4>
+      <div class="sql-block">
+        <div class="sql-head"><span>4 个面试和笔试最容易考到的进阶 SQL 场景</span></div>
+<pre><span class="com">-- 1. 标量子查询：查出“成交额大于全表平均成交额”的交易</span>
+<span class="kw">SELECT</span> trade_id, amount <span class="kw">FROM</span> fx_trades
+<span class="kw">WHERE</span> amount &gt; (<span class="kw">SELECT AVG</span>(amount) <span class="kw">FROM</span> fx_trades);
+
+<span class="com">-- 2. IN vs EXISTS 区别（必懂性能原理！）</span>
+<span class="com">-- IN：先执行里面子查询算出一个小集合 (1,2)，再拿外表的 org_id 去比对（适合“内表小、外表大”）</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> fx_trades <span class="kw">WHERE</span> org_id <span class="kw">IN</span> (<span class="kw">SELECT</span> org_id <span class="kw">FROM</span> orgs <span class="kw">WHERE</span> city = <span class="str">'北京'</span>);
+<span class="com">-- EXISTS：遍历外表每一行，去内表里看“存不存在至少1条匹配记录”，找到1条立刻停（适合“外表小、内表大且有索引”）</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> orgs o <span class="kw">WHERE EXISTS</span> (
+    <span class="kw">SELECT</span> <span class="num">1</span> <span class="kw">FROM</span> fx_trades t <span class="kw">WHERE</span> t.org_id = o.org_id <span class="kw">AND</span> t.amount &gt; <span class="num">500</span>
+);
+
+<span class="com">-- 3. CASE WHEN 条件聚合：1 条 SQL 同时统计每个机构的“成功总额”和“失败笔数”！（金融报表神器）</span>
+<span class="kw">SELECT</span> org_id,
+       <span class="kw">SUM</span>(<span class="kw">CASE WHEN</span> status = <span class="str">'SUCCESS'</span> <span class="kw">THEN</span> amount <span class="kw">ELSE</span> <span class="num">0</span> <span class="kw">END</span>) <span class="kw">AS</span> ok_amt,
+       <span class="kw">SUM</span>(<span class="kw">CASE WHEN</span> status = <span class="str">'FAIL'</span>    <span class="kw">THEN</span> <span class="num">1</span>      <span class="kw">ELSE</span> <span class="num">0</span> <span class="kw">END</span>) <span class="kw">AS</span> fail_cnt
+<span class="kw">FROM</span> fx_trades
+<span class="kw">GROUP BY</span> org_id;
+
+<span class="com">-- 4. 自连接（同一张表起两个别名自己连自己）：查员工及其直属领导姓名</span>
+<span class="com">-- 表 emp(emp_id, emp_name, mgr_id)</span>
+<span class="kw">SELECT</span> e.emp_name <span class="kw">AS</span> 员工, m.emp_name <span class="kw">AS</span> 直属领导
+<span class="kw">FROM</span> emp e <span class="kw">LEFT JOIN</span> emp m <span class="kw">ON</span> e.mgr_id = m.emp_id;</pre>
+      </div>
+
+      <h4>③ 三个常考数据库对象（概念选择题高频出现！）</h4>
+      <ul>
+        <li><strong>视图（View）</strong>：把一条复杂的 <code>SELECT</code> 查询语句存起来起个名字，像普通表一样查询。<strong>本质是一张“虚拟表”，本身不存真实数据（只存 SQL 定义）</strong>！作用：① 简化复杂查询；② <strong>数据安全隔离</strong>（比如只给外包人员查脱敏后的视图，不让碰原始客户表！）。</li>
+        <li><strong>存储过程（Stored Procedure）</strong>：把多条 SQL + <code>IF/LOOP</code> 流程控制预先编译存在数据库服务器里的“数据库函数”。优点是减少网络往返、预编译快；缺点是<strong>难以版本管理、移植性差、把算力压力全堆在昂贵的数据库 CPU 上</strong>（现代互联网/分布式金融趋势是把业务逻辑放后端微服务，少用存储过程）。</li>
+        <li><strong>触发器（Trigger）</strong>：绑定在表上的“隐形钩子”，当发生 <code>INSERT / UPDATE / DELETE</code> 时自动触发执行一段 SQL（如自动写审计日志）。<strong>金融高并发系统慎用触发器</strong>，因为隐式执行排查困难且极易引发锁竞争和性能抖动。</li>
+      </ul>
+
       <!-- Lesson 2 Quiz -->
       <div class="quiz-box">
         <div class="quiz-box-title"><span>📝 第 2 课随堂自测（SQL 实战排坑）</span><span>4 题</span></div>
@@ -960,6 +1011,52 @@ body.recite-mode .hero strong, body.recite-mode .q-stem strong {
       <div class="box box-analogy">
         <div class="box-title">🔧 实战反转：为什么工程里有时会故意“反范式化”？</div>
         <p>范式拆得越细，表就越多，查一张报表可能要 <code>JOIN</code> 8 张表，性能极慢！所以金融查询/报表系统常适度<strong>反范式化</strong>（例如在交易流水表里顺手冗余存一个 <code>org_name</code> 字段），用一点点存储空间换取极速查询（<strong>空间换时间</strong>）。</p>
+      </div>
+
+      <h3>3.3 【深度精讲】30 秒找出任意表的候选码（L/R/LR 分类法）与无损分解</h3>
+      <p>很多没学过数据库的同学，看到题目给一堆 <code>R(A, B, C, D, E)</code> 和函数依赖集 <code>F = { A→B, BC→D, D→E }</code>，直接懵了：“我连谁是主键/候选码都不知道，怎么判范式？”学会下面这个<strong>万能 3 步找候选码神技</strong>，这辈子不再怕范式题！</p>
+
+      <div class="box box-good">
+        <div class="box-title">🧩 万能 3 步找候选码法（L / R / LR 分类 + 求闭包）</div>
+        <ol>
+          <li><strong>第 1 步：把所有属性按在依赖箭头的哪边出现，分成 4 类</strong>：
+            <ul>
+              <li><strong>L 类（只出现在箭头左边，或压根没出现过）</strong>：<strong>绝对必须包含在每一个候选码里！</strong>（因为没人能推出它，不把它放进起点，永远推不出它自己）；</li>
+              <li><strong>R 类（只出现在箭头右边）</strong>：<strong>绝对不可能出现在任何候选码里！</strong>（它只能被别人推出，毫无推动别人的能力）；</li>
+              <li><strong>LR 类（左右两边都出现过）</strong>：待定候补。</li>
+            </ul>
+          </li>
+          <li><strong>第 2 步：拿「全部 L 类属性」作为起点，求它的“属性闭包”</strong>（像多米诺骨牌一样看从它出发能推出哪些列）：
+            <ul>
+              <li>如果光靠 L 类就能推出<strong>全部属性</strong> → 恭喜！<strong>L 类就是唯一候选码，直接结束！</strong></li>
+            </ul>
+          </li>
+          <li><strong>第 3 步：如果推不全</strong>，把 L 类依次搭配 1 个 LR 类属性试着推闭包，能推出全集的最小组合就是候选码！</li>
+        </ol>
+      </div>
+
+      <div class="box box-key">
+        <div class="box-title">✍️ 真题级手推演示：给 <code>R(A, B, C, D, E)</code>，依赖 <code>F = { A→B, BC→D, D→E }</code>，求候选码并判最高第几范式？</div>
+        <ol>
+          <li><strong>分类</strong>：
+            <ul>
+              <li><code>A</code> 只在左（L）；<code>C</code> 只在左（L）；</li>
+              <li><code>E</code> 只在右（R，踢出候选）；</li>
+              <li><code>B</code>、<code>D</code> 左右都有（LR）。</li>
+            </ul>
+          </li>
+          <li><strong>算 L 类 <code>(A, C)</code> 的闭包 <code>(AC)<sup>+</sup></code></strong>：
+            <br>起点 <code>{A, C}</code> → 由 <code>A→B</code> 得 <code>{A, B, C}</code> → 有了 B 和 C，由 <code>BC→D</code> 得 <code>{A, B, C, D}</code> → 由 <code>D→E</code> 得 <code>{A, B, C, D, E}</code>（全集！）。
+            <br>👉 <strong>唯一候选码 = <code>(A, C)</code></strong>！主属性是 <code>A, C</code>；非主属性是 <code>B, D, E</code>。
+          </li>
+          <li><strong>秒判范式</strong>：检查非主属性对候选码 <code>(A, C)</code> 的依赖：
+            <br>第一条 <code>A → B</code> 就中招了！非主属性 <code>B</code> 只依赖联合主键 <code>(A, C)</code> 的一部分 <code>A</code>（<strong>部分依赖</strong>）→ <strong>不满足 2NF，最高仅满足 1NF！</strong>
+          </li>
+          <li><strong>什么是“无损连接分解”？（拆表底线）</strong>：
+            <br>拆表后，必须保证把拆开的小表重新做<strong>自然连接（JOIN）</strong>时，能 100% 还原出原表（<strong>既不丢行，也不凭空多出假行</strong>）。
+            <br><strong>判断两表 <code>R1, R2</code> 无损连接的黄金公式</strong>：两张表的<strong>公共列 <code>(R1 ∩ R2)</code></strong> 必须能函数决定 <code>R1</code> 或 <code>R2</code> 的其余列（即公共列至少是其中一张表的超码！）。
+          </li>
+        </ol>
       </div>
 
       <!-- Lesson 3 Quiz -->
@@ -1202,6 +1299,71 @@ body.recite-mode .hero strong, body.recite-mode .q-stem strong {
         </ol>
       </div>
 
+      <h3>4.4 【深度精讲】硬核手算 B+ 树容量、页分裂、EXPLAIN 诊断与存储引擎</h3>
+
+      <div class="box box-key">
+        <div class="box-title">🧮 震撼算一遍：为什么 3 层 B+ 树就能装下 2000 万行金融交易？</div>
+        <p>InnoDB 每次和硬盘打交道，按固定大小的<strong>页（Page = 16 KB = 16,384 字节）</strong>读写：</p>
+        <ol>
+          <li><strong>非叶子节点（只存路标）</strong>：假设主键是 <code>BIGINT</code>（8 字节）+ 指向子节点的页指针（6 字节）= <strong>14 字节/条</strong>。一页 16 KB 能装 <code>16384 ÷ 14 ≈ <strong>1170 个叉</strong></code>！</li>
+          <li><strong>叶子节点（存整行数据）</strong>：假设每条交易记录占 <strong>1 KB</strong>，那么 1 个叶子页能装 <strong>16 行数据</strong>。</li>
+          <li><strong>算一棵 3 层 B+ 树总容量</strong>：
+            <br>第 1 层（1 个根页）→ 指出 1170 个第 2 层页 → 共指出 <code>1170 × 1170 ≈ 137 万</code> 个叶子页 → 每个叶子页装 16 行 → 总计 <code>137 万 × 16 ≈ <strong>2190 万行数据！</strong></code>
+          </li>
+          <li><strong>为什么快到离谱？</strong> 第 1、2 层索引页常驻内存缓冲池（Buffer Pool），查找 2000 万行数据里的任意 1 笔交易，往往只需要 <strong>1~3 次磁盘 I/O（不到 1 毫秒）</strong>！</li>
+        </ol>
+      </div>
+
+      <h4>① 为什么建表规范强制用「自增 ID / 趋势递增雪花 ID」做主键，严禁随机 UUID？</h4>
+      <div class="grid-2">
+        <div class="card" style="border-left:4px solid var(--emerald)">
+          <h4>✅ 自增主键（1, 2, 3, 4...）</h4>
+          <p>聚簇索引叶子节点按主键严格从小到大排列。新来的数据永远<strong>顺序追加在最后一页末尾</strong>，写满一页再平滑开下一页，<strong>零数据搬运、页面紧凑无空洞</strong>！</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--crimson)">
+          <h4>❌ 随机 UUID（如 <code>9f8c2a...</code>）</h4>
+          <p>① 每次插入的新主键大小随机，必须硬塞进中间某个早已写满的旧页里 → 触发<strong>页分裂（Page Split）</strong>（强行把一页劈成两半、挪动一半数据并改写指针，性能暴跌 + 产生大量存储碎片）；<br>② UUID 占 36 字节（比 BIGINT 8 字节大 4.5 倍），而<strong>每个二级索引的叶子都要存一份主键值</strong>，会导致整库所有二级索引体积膨胀数倍！</p>
+        </div>
+      </div>
+
+      <h4>② 真实工作必备：3 分钟看懂 <code>EXPLAIN</code> SQL 性能诊断报告</h4>
+      <p>在任意一条 <code>SELECT</code> 前面加上关键字 <code>EXPLAIN</code>（如 <code>EXPLAIN SELECT * FROM fx_trades WHERE org_id = 1;</code>），MySQL 会不真跑数据而是把“执行计划”吐给你看，重点盯死下面 4 列：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>EXPLAIN 关键列</th><th>含义与重点取值（性能从优到劣排！）</th></tr></thead>
+          <tbody>
+            <tr><td><strong><code>type</code>（访问类型，最重要！）</strong></td><td>
+              <strong><code>const</code></strong>（主键/唯一索引等值查 1 行，极致快） &gt;
+              <strong><code>eq_ref</code></strong>（JOIN 时匹配主键） &gt;
+              <strong><code>ref</code></strong>（普通非唯一索引等值查） &gt;
+              <strong><code>range</code></strong>（索引范围扫描 <code>&gt;, BETWEEN, IN</code>） &gt;
+              <strong><code>index</code></strong>（扫整棵索引树） &gt;
+              <span style="color:var(--crimson);font-weight:700"><strong><code>ALL</code></strong>（全表扫描！生产大表绝对红牌警告！）</span>
+              <br><small>💡 后端工程底线：线上核心 SQL 至少优化到 <strong><code>range</code> 或 <code>ref</code></strong> 级别！</small>
+            </td></tr>
+            <tr><td><strong><code>key</code> &amp; <code>rows</code></strong></td><td><code>key</code> 显示真正命中的索引名（为 <code>NULL</code> 说明没走索引！）；<code>rows</code> 显示优化器预估需要扫描的行数（越小越好）。</td></tr>
+            <tr><td><strong><code>Extra</code>（额外信息）</strong></td><td>
+              • <strong style="color:var(--emerald)"><code>Using index</code></strong>：完美命中<strong>覆盖索引</strong>（无需回表）！<br>
+              • <strong style="color:var(--emerald)"><code>Using index condition</code></strong>：触发<strong>索引下推（ICP）</strong>（在引擎层先过滤完条件再回表，大幅减少回表次数）！<br>
+              • <strong style="color:var(--crimson)"><code>Using filesort</code> / <code>Using temporary</code></strong>：没用到索引排序而动用了外部文件排序或创建了临时表，需加联合索引优化！
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>③ MySQL 两大存储引擎必考对比：InnoDB vs MyISAM</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>对比维度</th><th>InnoDB（MySQL 5.5+ 默认，金融唯一选择）</th><th>MyISAM（老旧引擎，了解区别用于选择题）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>事务 ACID</strong></td><td style="color:var(--emerald);font-weight:700">✓ 完整支持事务（COMMIT / ROLLBACK）</td><td style="color:var(--crimson)">✗ 不支持事务</td></tr>
+            <tr><td><strong>锁粒度</strong></td><td><strong>行级锁</strong>（+ 表锁），高并发读写性能极强</td><td><strong>仅表级锁</strong>（写一行锁整张表！）</td></tr>
+            <tr><td><strong>外键 &amp; 崩溃恢复</strong></td><td>✓ 支持外键；靠 <strong>Redo Log</strong> 支持安全崩溃恢复</td><td>✗ 不支持外键；断电易损坏表数据</td></tr>
+            <tr><td><strong>索引实现</strong></td><td><strong>聚簇索引</strong>（主键树叶子直接放整行数据）</td><td><strong>非聚簇索引</strong>（索引和数据分开存，叶子存行地址指针）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <!-- Lesson 4 Quiz -->
       <div class="quiz-box">
         <div class="quiz-box-title"><span>📝 第 4 课随堂自测（索引与 B+ 树）</span><span>4 题</span></div>
@@ -1346,6 +1508,74 @@ body.recite-mode .hero strong, body.recite-mode .q-stem strong {
       </div>
       <p><strong>顺带记 1 个锁考点</strong>：<strong>两段锁协议（2PL）</strong>把事务分“只加锁不解锁”和“只解锁不加锁”两阶段，能保证并发调度等价于串行（可串行化），但<strong>不能避免死锁</strong>（死锁靠超时回滚或等待图死锁检测解除）。</p>
 
+      <h3>5.4 【深度精讲】手推 MVCC ReadView 算法、锁矩阵、真实死锁与 2PC 日志防崩</h3>
+
+      <h4>① 真正看懂 MVCC：手把手推演 ReadView 可见性公式！</h4>
+      <p>假设某行账户数据经历了 3 个事务修改，现在内存与 Undo Log 里挂着一条<strong>版本链</strong>（从新到旧）：</p>
+      <div class="box box-key">
+        <div class="box-title">🔗 账户 A 的 Undo Log 版本链（当前时刻：trx 90 已提交，trx 100 已提交，trx 101 正在修改尚未提交）</div>
+        <p style="font-family:monospace;font-size:13.5px;margin-bottom:8px">
+          <strong>[最新] 余额=600 (trx_id=101, 未提交)</strong> ──→ <strong>余额=800 (trx_id=100, 已提交)</strong> ──→ <strong>[最旧] 余额=1000 (trx_id=90, 已提交)</strong>
+        </p>
+        <p>此时，事务 <strong>T（<code>creator_trx_id = 102</code>）</strong> 来查余额！它生成了 <strong>ReadView（4 个核心字段）</strong>：</p>
+        <ul>
+          <li><code>m_ids</code>：生成快照那一刻，系统里<strong>所有还没提交的活跃事务 ID 列表</strong>；</li>
+          <li><code>min_trx_id</code>：<code>m_ids</code> 里的最小值；<code>max_trx_id</code>：系统下一个即将分配的事务 ID；<code>creator_trx_id</code>：我自己的 ID（102）。</li>
+        </ul>
+        <p><strong>可见性判定铁律（拿着版本链上每个节点的 <code>trx_id</code>，从新到旧依次比对）</strong>：</p>
+        <ol>
+          <li>如果 <code>trx_id == creator_trx_id</code> → 是我自己改的 → <strong>可见 ✓</strong>；</li>
+          <li>如果 <code>trx_id &lt; min_trx_id</code> → 说明这个版本在我拍照前早就提交了 → <strong>可见 ✓</strong>；</li>
+          <li>如果 <code>trx_id &gt;= max_trx_id</code> → 说明是我拍照之后才新开的未来事务写的 → <strong>不可见 ✗</strong>，继续顺着指针往旧版本翻！</li>
+          <li>如果 <code>min_trx_id ≤ trx_id &lt; max_trx_id</code>：查它是否在 <code>m_ids</code> 里 — <strong>在里面</strong>说明拍照时对方还没提交（不可见 ✗，继续往旧翻）；<strong>不在里面</strong>说明拍照时对方已经提交（可见 ✓）！</li>
+        </ol>
+        <p style="margin-bottom:0"><strong>👉 实战套用（瞬间悟透 RC 和 RR！）</strong>：假设事务 102 刚开启第一次查时，100 和 101 都还没提交（<code>m_ids = [100, 101, 102]</code>, <code>min=100</code>）：
+        <br>• 翻 101（在 <code>m_ids</code> 中，不可见）→ 翻 100（在 <code>m_ids</code> 中，不可见）→ 翻到 90（<code>90 &lt; 100</code>，可见！）→ <strong>读到 1000！</strong>
+        <br>• 随后 100 提交了！事务 102 <strong>第二次再查</strong>：
+        <br>&nbsp;&nbsp;— 在 <strong>RC 级别</strong>：重新生成新 ReadView，此时 <code>m_ids = [101, 102]</code>，100 不在里面了 → 100 变成可见 → <strong>读到 800（不可重复读）</strong>！
+        <br>&nbsp;&nbsp;— 在 <strong>RR 级别</strong>：<strong>继续复用第一次那张老 ReadView（<code>m_ids = [100, 101, 102]</code>）</strong> → 100 依然被判定不可见 → 依然顺链翻到 90 → <strong>读到 1000（可重复读）！</strong></p>
+      </div>
+
+      <h4>② 数据库锁全景：S 锁 / X 锁兼容矩阵 + 意向锁 + 真实死锁演练</h4>
+      <div class="grid-2">
+        <div class="card">
+          <h4>锁类型与兼容矩阵</h4>
+          <div class="table-wrap" style="margin:6px 0">
+            <table>
+              <thead><tr><th>已有 \ 新请求</th><th>S 锁（读/共享锁）</th><th>X 锁（写/排他锁）</th></tr></thead>
+              <tbody>
+                <tr><td><strong>S 锁</strong></td><td style="color:var(--emerald);font-weight:700">✓ 兼容（大家一起读）</td><td style="color:var(--crimson)">✗ 冲突阻塞</td></tr>
+                <tr><td><strong>X 锁</strong></td><td style="color:var(--crimson)">✗ 冲突阻塞</td><td style="color:var(--crimson)">✗ 冲突阻塞</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><small><strong>意向锁（IS / IX，表级标记）</strong>：事务给某一行加 X 锁前，先在表上挂一个“IX 牌子”。这样以后有人想加整张表锁时，瞄一眼牌子就知道“表里有人在改行”，无需逐行扫描 1000 万行！</small></p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--crimson)">
+          <h4>💀 真实数据库死锁怎么发生的？（转账经典案例）</h4>
+          <ul>
+            <li><strong>T1（A 转给 B）</strong>：先锁 <code>id=1</code>（成功） → 接着去锁 <code>id=2</code>（被 T2 占着，<strong>死等！</strong>）</li>
+            <li><strong>T2（B 转给 A）</strong>：先锁 <code>id=2</code>（成功） → 接着去锁 <code>id=1</code>（被 T1 占着，<strong>死等！</strong>）</li>
+          </ul>
+          <p><strong>金融开发根治法</strong>：任何多账户转账事务，代码里<strong>强制先按账户 ID 从小到大排序后再加锁</strong>（不管是 A→B 还是 B→A，统统先锁 <code>min(A,B)</code> 再锁 <code>max(A,B)</code>），直接破坏死锁的“循环等待”条件！</p>
+        </div>
+      </div>
+
+      <h4>③ 为什么 Redo Log 和 Binlog 必须做「两阶段提交（2PC）」？（反证法 30 秒秒懂！）</h4>
+      <p>假设把账户 A 的余额从 <code>1000</code> 改成 <code>800</code>，要同时写 InnoDB 的 <strong>Redo Log</strong>（本机崩溃恢复用）和 Server 层的 <strong>Binlog</strong>（同步给从库/灾备库用）。如果不用两阶段提交，会发生什么灾难？</p>
+      <ul>
+        <li><strong>灾难 A（先直接写完 Redo，再写 Binlog — 中间突然断电！）</strong>：重启后主库看 Redo Log 把余额恢复成了 <strong>800</strong>；但 Binlog 没来得及写，所以从库同步不到这条修改，从库余额依然是 <strong>1000</strong> → <strong>主从账目不一致！</strong></li>
+        <li><strong>灾难 B（先写完 Binlog，再写 Redo — 中间突然断电！）</strong>：重启后主库看 Redo Log 没记录，余额还是 <strong>1000</strong>；但 Binlog 已经写完了，从库同步过去变成了 <strong>800</strong> → <strong>主从反向不一致！</strong></li>
+        <li><strong>✅ MySQL 内部两阶段提交（2PC）完美解法</strong>：
+          <ol>
+            <li><strong>Prepare 阶段</strong>：先写 Redo Log 并标为 <code>PREPARE</code> 状态落盘；</li>
+            <li><strong>写 Binlog 阶段</strong>：写 Binlog 并刷盘；</li>
+            <li><strong>Commit 阶段</strong>：把 Redo Log 标为 <code>COMMIT</code>，事务彻底完成！</li>
+          </ol>
+          <small>👉 <strong>断电恢复铁律</strong>：重启时若发现 Redo 是 <code>PREPARE</code> 状态，就去查 Binlog 里有没有对应完整记录 — <strong>Binlog 有则自动提交，Binlog 没有则自动回滚</strong>，确保主库与从库永远 100% 一致！</small>
+        </li>
+      </ul>
+
       <!-- Lesson 5 Quiz -->
       <div class="quiz-box">
         <div class="quiz-box-title"><span>📝 第 5 课随堂自测（事务 ACID 与并发控制）</span><span>4 题</span></div>
@@ -1460,6 +1690,29 @@ body.recite-mode .hero strong, body.recite-mode .q-stem strong {
         </table>
       </div>
       <p><strong>缓存与数据库一致性主流做法（Cache-Aside 旁路缓存）</strong>：读时先查缓存，未命中再查库回填缓存；写时<strong>先更新数据库，再删除缓存</strong>（而不是直接改缓存，防止并发乱序覆盖脏数据）。</p>
+
+      <h3>6.3 【深度精讲】缓存双写并发惨案推演 &amp; 分库分表四大痛点</h3>
+      <h4>① 为什么必须「先改数据库，再删缓存」，不能「先删缓存，再改数据库」？</h4>
+      <p>看下面这张 2 个并发线程的真实时间轴，你立刻就能彻底理解原因：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>时刻</th><th>错误顺序：「先删缓存，再改 DB」惨案演示</th><th>正确顺序：「先改 DB，再删缓存」</th></tr></thead>
+          <tbody>
+            <tr><td>T1</td><td>写线程 A：<strong>先删掉 Redis 里的余额缓存</strong>（旧值=1000）</td><td>写线程 A：<strong>先把 DB 余额从 1000 改成 800</strong></td></tr>
+            <tr class="warn-row"><td>T2</td><td>读线程 B 刚好进来：查缓存未命中 → 去 DB 查到<strong>还没来得及改的旧值 1000</strong> → <strong>把旧值 1000 重新写回 Redis！</strong></td><td>（即使此时读线程 B 进来，缓存还在，最多读 1 毫秒旧值；或缓存刚好失效也会去 DB 读到新值 800）</td></tr>
+            <tr><td>T3</td><td>写线程 A：把 DB 余额改成 800（写库比读库慢）</td><td>写线程 A：<strong>删除 Redis 缓存</strong> → 之后所有请求都会从 DB 加载最新 800！</td></tr>
+            <tr class="warn-row"><td><strong>结局</strong></td><td><strong>💥 致命事故：DB 里是 800，但 Redis 里长期存着假余额 1000，直到过期！</strong></td><td><strong>✅ 极高概率安全！</strong>（若担心极端第3步删缓存失败，可通过 <strong>Canal 订阅 MySQL Binlog 异步重试删缓存</strong> 彻底兜底！）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>② 分库分表之后，原来的 SQL 会遇到哪 4 个新难题？（高阶架构必懂）</h4>
+      <ul>
+        <li><strong>难题 1 — 跨库 JOIN 废了</strong>：订单表按 <code>org_id</code> 散在 16 个库里，无法再用一条 SQL 直接 <code>JOIN</code> 另一个库里的表 → 解法：<strong>字段适度冗余（反范式）</strong>、或小表做<strong>全局广播表</strong>（每个库都存一份机构字典表）、或在后端应用层分两次查完内存组装。</li>
+        <li><strong>难题 2 — 数据库自增主键会撞车</strong>：16 张分表各自从 1 开始自增，单号全重复！→ 解法：改用<strong>全局分布式唯一 ID（如雪花算法 Snowflake）</strong>。</li>
+        <li><strong>难题 3 — 跨分片排序分页（深分页）巨慢</strong>：查 <code>ORDER BY amount DESC LIMIT 10000, 10</code>，必须去 16 个分片各查前 10010 条拉回中间件归并排序再丢掉前 10000 条！→ 解法：<strong>禁止跳页深分页</strong>，改用<strong>游标分页</strong>（记录上一页最后一条的 <code>last_id</code>，下一页查 <code>WHERE id &lt; last_id LIMIT 10</code>）。</li>
+        <li><strong>难题 4 — 跨库分布式事务</strong>：A 账户在库 1、B 账户在库 2，本地 ACID 事务管不了跨库 → 解法：使用 <strong>TCC、事务消息或原生分布式数据库（OceanBase / TiDB / GaussDB）</strong>！</li>
+      </ul>
     </section>
 
     <!-- ======================== FINAL EXAM ======================== -->
