@@ -1,10 +1,11 @@
-const CACHE_NAME = "pboc-2027-cs-v2";
+const CACHE_NAME = "pboc-2027-cs-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./handbook.html",
   "./db.html",
   "./backend.html",
+  "./cs-core.html",
   "./manifest.json",
   "./icon.svg"
 ];

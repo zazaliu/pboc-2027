@@ -269,6 +269,7 @@ body {
 .b-main { background: var(--accent-soft); color: var(--accent); }
 .b-db { background: var(--emerald-soft); color: var(--emerald); }
 .b-be { background: var(--purple-soft); color: var(--purple); }
+.b-cs { background: var(--amber-soft); color: var(--amber); }
 .book-desc {
   margin: 6px 0 10px;
   font-size: 13.2px;
@@ -379,7 +380,7 @@ body {
     </div>
   </section>
 
-  <div class="sec-label">📚 三册联动复习库（点卡片直接进入）</div>
+  <div class="sec-label">📚 四册联动复习库（点卡片直接进入）</div>
 
   <!-- Card 1: Main Handbook -->
   <article class="book-card">
@@ -432,6 +433,24 @@ body {
     </div>
   </article>
 
+  <!-- Card 4: CS Core Basics -->
+  <article class="book-card">
+    <div class="book-head">
+      <a class="book-title" href="./cs-core.html">💻 专题 03：计算机核心基础深度精讲（五科基本盘）</a>
+      <span class="book-badge b-cs">五科深讲</span>
+    </div>
+    <p class="book-desc">计网/数据结构/OS/信息安全与国密/计组原理级打穿：跨网段 ARP 封包、TCP 拥塞曲线、二叉树还原与八大排序、进程五态/PV/银行家、国密 SM1-SM9 与 SQLi/XSS/CSRF 修复代码、钟表补码/Cache/RAID + 交互子网计算器、页面置换演示器 + 35 题自测。</p>
+    <div class="prog-row"><span id="p-cs-txt">课程 0/5 · 随堂/联考答对 0/35</span><span id="p-cs-pct">0%</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="p-cs-bar"></div></div>
+    <div class="book-links">
+      <a class="btn-primary" href="./cs-core.html">进入五科深讲</a>
+      <a class="btn-ghost" href="./cs-core.html#c1-subnet">🎮 子网计算器</a>
+      <a class="btn-ghost" href="./cs-core.html#c3-mem">🎬 页面置换演示</a>
+      <a class="btn-ghost" href="./cs-core.html#c4-gm">🔐 国密与攻防</a>
+      <a class="btn-ghost" href="./cs-core.html#final-exam">🎯 15题五科联考</a>
+    </div>
+  </article>
+
   <!-- Phone Install Guide & Progress Sync -->
   <details class="util-box">
     <summary>📱 手机变成「独立复习 App」&amp; 电脑/手机进度同步</summary>
@@ -454,25 +473,25 @@ body {
 
 <script>
 const DAILY_PLAN = {
-  "12.07": { txt: "确认是否完成笔试确认！学完 第1章 计算机网络（1.1–1.3：分层 + 子网划分手算）", href: "./handbook.html#ch-1" },
-  "12.08": { txt: "学完 第1章 计算机网络（1.4–1.5：TCP 握手挥手/拥塞控制 + HTTP/HTTPS）+ 资料分析1篇", href: "./handbook.html#ch-1" },
+  "12.07": { txt: "确认是否完成笔试确认！学完 计算机网络前半（推荐直接看《专题03》第1课：封包/ARP + 交互子网划分）", href: "./cs-core.html#lesson-1" },
+  "12.08": { txt: "学完 计算机网络后半（《专题03》第1课：TCP 握手挥手/拥塞控制 + HTTPS）+ 资料分析1篇", href: "./cs-core.html#c1-tcp" },
   "12.09": { txt: "学完 数据库前半（建议直接看《专题01》第0-3课：SQL + JOIN + 范式）+ 判断10题", href: "./db.html#lesson-0" },
   "12.10": { txt: "【12:00前确认笔试截止！】学完 数据库后半（《专题01》第4-6课：B+树 + ACID/MVCC + Redis）", href: "./db.html#lesson-4" },
-  "12.11": { txt: "学完 第3章 数据结构（3.1–3.3：复杂度、栈队、二叉树遍历还原、哈夫曼WPL）", href: "./handbook.html#ch-3" },
-  "12.12": { txt: "【周末5h】上午：第3章 图论+八大排序表；下午：第4章 操作系统（调度、PV、死锁/银行家）", href: "./handbook.html#ch-3" },
-  "12.13": { txt: "【周末5h】上午：第4章 内存分页/LRU置换/epoll；下午：第5章 信息安全与国密 SM2/3/4/9", href: "./handbook.html#ch-5" },
-  "12.14": { txt: "学完 第6章 计算机组成原理（原反补移码、Cache 映射、RAID 级别、流水线/DMA）", href: "./handbook.html#ch-6" },
+  "12.11": { txt: "学完 数据结构前半（《专题03》第2课：栈队合法性、二叉树遍历还原 SVG、哈夫曼WPL）", href: "./cs-core.html#lesson-2" },
+  "12.12": { txt: "【周末5h】上午：《专题03》第2课 图论+八大排序表；下午：《专题03》第3课 操作系统（调度、PV、死锁/银行家）", href: "./cs-core.html#c2-graph" },
+  "12.13": { txt: "【周末5h】上午：《专题03》第3课 分页+交互页面置换器；下午：《专题03》第4课 信息安全与国密 SM1-SM9/攻防代码", href: "./cs-core.html#c3-mem" },
+  "12.14": { txt: "学完 计算机组成原理（《专题03》第5课：钟表补码/IEEE 754、Cache 手算、RAID 图、流水线/DMA）", href: "./cs-core.html#lesson-5" },
   "12.15": { txt: "学完 第7章 软件工程（开发模型、白盒/黑盒测试覆盖、UML、设计模式）", href: "./handbook.html#ch-7" },
   "12.16": { txt: "学完 第7章 程序读程（7.3：C/C++/Java/Python 坑点 + 4道读程手推）", href: "./handbook.html#ch-7" },
   "12.17": { txt: "学完 第8章 央行支付清算/CIPS、数字人民币与外汇交易中心 CFETS 专属业务", href: "./handbook.html#ch-8" },
   "12.18": { txt: "学完 第9章 分布式/容灾/K8s（搭配《专题02》后端金融架构全景一起刷透！）", href: "./backend.html#lesson-0" },
   "12.19": { txt: "【周末5.5h】上午：第10章 央行3号令数据合规 + 第11章 大模型；下午：背主观母题 1–3", href: "./handbook.html#ch-10" },
   "12.20": { txt: "【周末5.5h】上午：背主观母题 4–5；下午：严格卡 120 分钟全真模拟 + 复盘错题", href: "./handbook.html#essay-4" },
-  "12.21": { txt: "二刷手算题：子网划分 + 二叉树还原 + 范式拆分 + 银行家算法 + LRU 置换", href: "./handbook.html#ch-1" },
+  "12.21": { txt: "二刷手算题：《专题03》子网计算器 + 页面置换器 + 二叉树/范式/银行家 + 15题五科联考", href: "./cs-core.html#final-exam" },
   "12.22": { txt: "二刷必背表：国密 + 等保2.0 + 央行3号令 + 八大排序表 + 数据库隔离级别/MVCC", href: "./handbook.html#part-4" },
   "12.23": { txt: "二刷背诵 主观母题 1–3 骨架（拆业务 → 选架构 → 点技术 → 兜风险）", href: "./handbook.html#essay-1" },
   "12.24": { txt: "二刷背诵 主观母题 4–5 骨架 + 央行支付/数字人民币/CFETS 关键词", href: "./handbook.html#essay-4" },
-  "12.25": { txt: "打印准考证！通读 第四篇：考前10分钟一页纸速记总表 + 刷数据库/后端压轴测验", href: "./handbook.html#part-4" },
+  "12.25": { txt: "打印准考证！通读 第四篇：考前10分钟一页纸速记总表 + 刷数据库/后端/五科联考压轴测验", href: "./handbook.html#part-4" },
   "12.26": { txt: "【考前周六】上午：120分钟节奏演练；下午：仅扫速记总表与5道大题小标题，22:30早睡！", href: "./handbook.html#part-4" },
   "12.27": { txt: "🎯 考试日！带好身份证、准考证、2B铅笔、黑色签字笔，提前40分钟到场，祝一战上岸！", href: "./handbook.html#part-4" }
 };
@@ -538,6 +557,25 @@ function refreshStats() {
   document.getElementById("p-be-txt").textContent = `课程 ${beLCnt}/8 · 测验答对 ${beRight}/12`;
   document.getElementById("p-be-pct").textContent = Math.min(100, bePct) + "%";
   document.getElementById("p-be-bar").style.width = Math.min(100, bePct) + "%";
+
+  // CS Core progress
+  const csL = loadJson("pboc_cs_lessons_v1");
+  const csQ = loadJson("pboc_cs_quiz_v1");
+  const csLCnt = Object.values(csL).filter(Boolean).length;
+  const csQAns = {
+    c1q1:"C",c1q2:"B",c1q3:"A",c1q4:"D",
+    c2q1:"B",c2q2:"C",c2q3:"D",c2q4:"A",
+    c3q1:"C",c3q2:"A",c3q3:"D",c3q4:"B",
+    c4q1:"B",c4q2:"C",c4q3:"A",c4q4:"D",
+    c5q1:"A",c5q2:"C",c5q3:"B",c5q4:"D",
+    f1:"B",f2:"A",f3:"C",f4:"D",f5:"B",f6:"A",f7:"C",f8:"B",f9:"D",f10:"A",f11:"C",f12:"B",f13:"D",f14:"A",f15:"C"
+  };
+  let csRight = 0;
+  for (const [k, v] of Object.entries(csQAns)) if (csQ[k] === v) csRight++;
+  const csPct = Math.round(((csLCnt / 5) * 0.6 + (csRight / 35) * 0.4) * 100);
+  document.getElementById("p-cs-txt").textContent = `课程 ${csLCnt}/5 · 随堂/联考答对 ${csRight}/35`;
+  document.getElementById("p-cs-pct").textContent = Math.min(100, csPct) + "%";
+  document.getElementById("p-cs-bar").style.width = Math.min(100, csPct) + "%";
 }
 
 document.getElementById("today-check-btn").addEventListener("click", () => {
@@ -561,7 +599,7 @@ applyTheme(localStorage.getItem("pboc2027_theme_v1") || "light");
 themeBtn.addEventListener("click", () => applyTheme(htmlEl.dataset.theme === "dark" ? "light" : "dark"));
 
 // Sync export/import
-const SYNC_KEYS = ["pboc2027_plan_done_v1","pboc2027_mastered_v1","pboc_db_lessons_v1","pboc_db_quiz_v1","pboc_be_lessons_v1","pboc_be_quiz_v1"];
+const SYNC_KEYS = ["pboc2027_plan_done_v1","pboc2027_mastered_v1","pboc_db_lessons_v1","pboc_db_quiz_v1","pboc_be_lessons_v1","pboc_be_quiz_v1","pboc_cs_lessons_v1","pboc_cs_quiz_v1"];
 window.exportProgress = function() {
   const out = {};
   SYNC_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v) out[k] = v; });
